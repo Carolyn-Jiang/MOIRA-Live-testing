@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-11-30T09:32:50.278729-05:00",
+  "updated_at": "2026-11-30T09:44:51.136444-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -7120,25 +7120,25 @@
       ],
       "tokens_coverage": "complete",
       "shared_tokens": {
-        "input_tokens": 555786,
+        "input_tokens": 625435,
         "cached_input_tokens": 0,
-        "output_tokens": 8909,
-        "total_tokens": 564695,
+        "output_tokens": 32689,
+        "total_tokens": 658124,
         "training_tokens": 0,
-        "inference_tokens": 564695
+        "inference_tokens": 658124
       },
       "shared_tokens_coverage": "complete"
     }
   ],
   "data_status": {
-    "published_batches": 112,
+    "published_batches": 113,
     "expected_release_points": 830,
-    "last_release_at": "2026-11-27T12:30:00-05:00",
+    "last_release_at": "2026-11-30T09:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-11",
-    "spent_usd": 59.05333975,
+    "spent_usd": 59.11924735,
     "reserved_usd": 0.5299683000000002,
     "warning_usd": 20,
     "limit_usd": 100,
