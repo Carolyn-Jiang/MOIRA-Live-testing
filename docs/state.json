@@ -1,8 +1,8 @@
 {
   "schema": "moira.live-testing.website/1",
-  "status": "pending",
+  "status": "live",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-01T15:37:57.477232-05:00",
+  "updated_at": "2026-12-02T08:43:11.109678-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -8118,25 +8118,25 @@
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": 4188269,
+          "input_tokens": 4200854,
           "cached_input_tokens": 14208,
-          "output_tokens": 253065,
-          "total_tokens": 4441334,
+          "output_tokens": 253768,
+          "total_tokens": 4454622,
           "training_tokens": 3912241,
-          "inference_tokens": 529093,
+          "inference_tokens": 542381,
           "recorded_tokens": {
-            "input_tokens": 4188269,
+            "input_tokens": 4200854,
             "cached_input_tokens": 14208,
-            "output_tokens": 253065,
-            "total_tokens": 4441334,
+            "output_tokens": 253768,
+            "total_tokens": 4454622,
             "training_tokens": 3912241,
-            "inference_tokens": 529093,
-            "direction_decision_tokens": 105335,
+            "inference_tokens": 542381,
+            "direction_decision_tokens": 115925,
             "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 62329,
+            "relationship_monitor_tokens": 65027,
             "loo_attribution_tokens": 277276,
             "other_inference_tokens": 84153,
-            "trading_tokens": 105335
+            "trading_tokens": 115925
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8152,13 +8152,13 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 2.00235989,
+          "estimated_cost_usd": 2.00851869,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 105335,
-          "direction_decision_tokens": 105335,
+          "trading_tokens": 115925,
+          "direction_decision_tokens": 115925,
           "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 62329,
+          "relationship_monitor_tokens": 65027,
           "loo_attribution_tokens": 277276,
           "other_inference_tokens": 84153
         }
@@ -8183,7 +8183,7 @@
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 0.48932379000000004,
+    "spent_usd": 0.49548259,
     "reserved_usd": 0.0,
     "warning_usd": 20,
     "limit_usd": 100,
