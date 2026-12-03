@@ -2,54 +2,54 @@
   "schema": "moira.live-testing.website/1",
   "status": "live",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-02T15:38:36.750125-05:00",
+  "updated_at": "2026-12-03T09:39:05.322759-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
     "final_settlement": "2027-05-24T10:30:00-04:00"
   },
   "next_release": {
-    "timestamp": "2026-12-03T09:30:00-05:00",
+    "timestamp": "2026-12-03T10:30:00-05:00",
     "session_label": "NYSE regular session",
     "note": "Next actual observation node; exchange holidays and overnight gaps follow the verified calendar."
   },
   "all_time": {
-    "completed_rounds": 128,
+    "completed_rounds": 129,
     "rows": [
       {
         "model_id": "moira2-top5",
         "cumulative_return": 0.09050912118658494,
-        "sharpe_ratio": 0.1650783550799308,
+        "sharpe_ratio": 0.1644247871853889,
         "max_drawdown": 0.02152383360328114
       },
       {
         "model_id": "moira2-top1",
         "cumulative_return": 0.0577671632900123,
-        "sharpe_ratio": 0.11930565303387516,
+        "sharpe_ratio": 0.1188393475070135,
         "max_drawdown": 0.022855033282319637
       },
       {
         "model_id": "codex",
-        "cumulative_return": -0.010866184271505985,
-        "sharpe_ratio": 0.0016158227980808979,
+        "cumulative_return": 0.004628466231818118,
+        "sharpe_ratio": 0.009846323927235197,
         "max_drawdown": 0.13333114524673018
       },
       {
         "model_id": "moira2-top3",
         "cumulative_return": -0.007590065436367199,
-        "sharpe_ratio": -0.012035230203160847,
+        "sharpe_ratio": -0.011988850361194821,
         "max_drawdown": 0.055507166968377986
       },
       {
         "model_id": "moira",
-        "cumulative_return": -0.06222382766407264,
-        "sharpe_ratio": -0.09009010925891676,
+        "cumulative_return": -0.054351305177605,
+        "sharpe_ratio": -0.07685506023844625,
         "max_drawdown": 0.08206138183249301
       },
       {
         "model_id": "finmem",
         "cumulative_return": -0.11493941930716645,
-        "sharpe_ratio": -0.21996536921969403,
+        "sharpe_ratio": -0.21907641388578372,
         "max_drawdown": 0.12639495858520333
       }
     ],
@@ -572,6 +572,10 @@
           {
             "step": 128,
             "equity": 0.989133815728494
+          },
+          {
+            "step": 129,
+            "equity": 1.0046284662318181
           }
         ]
       },
@@ -1092,6 +1096,10 @@
           },
           {
             "step": 128,
+            "equity": 0.8850605806928336
+          },
+          {
+            "step": 129,
             "equity": 0.8850605806928336
           }
         ]
@@ -1614,6 +1622,10 @@
           {
             "step": 128,
             "equity": 0.9377761723359274
+          },
+          {
+            "step": 129,
+            "equity": 0.945648694822395
           }
         ]
       },
@@ -2134,6 +2146,10 @@
           },
           {
             "step": 128,
+            "equity": 1.0577671632900123
+          },
+          {
+            "step": 129,
             "equity": 1.0577671632900123
           }
         ]
@@ -2656,6 +2672,10 @@
           {
             "step": 128,
             "equity": 0.9924099345636328
+          },
+          {
+            "step": 129,
+            "equity": 0.9924099345636328
           }
         ]
       },
@@ -3177,6 +3197,10 @@
           {
             "step": 128,
             "equity": 1.090509121186585
+          },
+          {
+            "step": 129,
+            "equity": 1.090509121186585
           }
         ]
       }
@@ -3310,7 +3334,8 @@
       "2026-12-02T11:30:00-05:00",
       "2026-12-02T12:30:00-05:00",
       "2026-12-02T14:30:00-05:00",
-      "2026-12-02T15:30:00-05:00"
+      "2026-12-02T15:30:00-05:00",
+      "2026-12-03T09:30:00-05:00"
     ]
   },
   "weeks": [
@@ -7637,42 +7662,42 @@
       "label": "Week of 2026-11-30",
       "start": "2026-11-30T00:00:00-05:00",
       "end": "2026-12-07T00:00:00-05:00",
-      "completed_rounds": 18,
+      "completed_rounds": 19,
       "rows": [
         {
           "model_id": "moira2-top3",
           "cumulative_return": 0.018417075344842937,
-          "sharpe_ratio": 0.42221646306191296,
+          "sharpe_ratio": 0.40956164933614253,
           "max_drawdown": 0.00795403172769027
+        },
+        {
+          "model_id": "moira",
+          "cumulative_return": 0.013407936552484845,
+          "sharpe_ratio": 0.21465990588267014,
+          "max_drawdown": 0.010211270287097007
         },
         {
           "model_id": "moira2-top5",
           "cumulative_return": 0.017008476142895024,
-          "sharpe_ratio": 0.20326284117381826,
+          "sharpe_ratio": 0.1979198242768737,
           "max_drawdown": 0.008455708806969442
-        },
-        {
-          "model_id": "moira",
-          "cumulative_return": 0.004971318586261653,
-          "sharpe_ratio": 0.10001131951885303,
-          "max_drawdown": 0.010211270287097007
         },
         {
           "model_id": "moira2-top1",
           "cumulative_return": 0.001539636316909343,
-          "sharpe_ratio": 0.024463446438289904,
+          "sharpe_ratio": 0.023847403223584897,
           "max_drawdown": 0.016419365337794978
         },
         {
           "model_id": "codex",
-          "cumulative_return": -0.01941170488588917,
-          "sharpe_ratio": -0.13806016800037726,
+          "cumulative_return": -0.004050918833646611,
+          "sharpe_ratio": -0.021485395386754445,
           "max_drawdown": 0.04585034904614327
         },
         {
           "model_id": "finmem",
           "cumulative_return": -0.01736723632221171,
-          "sharpe_ratio": -0.38703990685721085,
+          "sharpe_ratio": -0.3757346315142594,
           "max_drawdown": 0.018504102297429825
         }
       ],
@@ -7755,6 +7780,10 @@
             {
               "step": 18,
               "equity": 0.9805882951141108
+            },
+            {
+              "step": 19,
+              "equity": 0.9959490811663534
             }
           ]
         },
@@ -7835,6 +7864,10 @@
             },
             {
               "step": 18,
+              "equity": 0.9826327636777883
+            },
+            {
+              "step": 19,
               "equity": 0.9826327636777883
             }
           ]
@@ -7917,6 +7950,10 @@
             {
               "step": 18,
               "equity": 1.0049713185862617
+            },
+            {
+              "step": 19,
+              "equity": 1.0134079365524848
             }
           ]
         },
@@ -7997,6 +8034,10 @@
             },
             {
               "step": 18,
+              "equity": 1.0015396363169093
+            },
+            {
+              "step": 19,
               "equity": 1.0015396363169093
             }
           ]
@@ -8079,6 +8120,10 @@
             {
               "step": 18,
               "equity": 1.018417075344843
+            },
+            {
+              "step": 19,
+              "equity": 1.018417075344843
             }
           ]
         },
@@ -8160,6 +8205,10 @@
             {
               "step": 18,
               "equity": 1.017008476142895
+            },
+            {
+              "step": 19,
+              "equity": 1.017008476142895
             }
           ]
         }
@@ -8183,30 +8232,31 @@
         "2026-12-02T11:30:00-05:00",
         "2026-12-02T12:30:00-05:00",
         "2026-12-02T14:30:00-05:00",
-        "2026-12-02T15:30:00-05:00"
+        "2026-12-02T15:30:00-05:00",
+        "2026-12-03T09:30:00-05:00"
       ],
       "tokens": [
         {
           "model_id": "codex",
-          "input_tokens": 360311,
+          "input_tokens": 386193,
           "cached_input_tokens": 0,
-          "output_tokens": 2326,
-          "total_tokens": 362637,
+          "output_tokens": 2438,
+          "total_tokens": 388631,
           "training_tokens": 0,
-          "inference_tokens": 362637,
+          "inference_tokens": 388631,
           "recorded_tokens": {
-            "input_tokens": 360311,
+            "input_tokens": 386193,
             "cached_input_tokens": 0,
-            "output_tokens": 2326,
-            "total_tokens": 362637,
+            "output_tokens": 2438,
+            "total_tokens": 388631,
             "training_tokens": 0,
-            "inference_tokens": 362637,
-            "direction_decision_tokens": 362637,
+            "inference_tokens": 388631,
+            "direction_decision_tokens": 388631,
             "pair_reselection_tokens": 0,
             "relationship_monitor_tokens": 0,
             "loo_attribution_tokens": 0,
             "other_inference_tokens": 0,
-            "trading_tokens": 362637
+            "trading_tokens": 388631
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8222,11 +8272,11 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 0.9239985000000001,
+          "estimated_cost_usd": 0.989822,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 362637,
-          "direction_decision_tokens": 362637,
+          "trading_tokens": 388631,
+          "direction_decision_tokens": 388631,
           "pair_reselection_tokens": 0,
           "relationship_monitor_tokens": 0,
           "loo_attribution_tokens": 0,
@@ -8234,25 +8284,25 @@
         },
         {
           "model_id": "finmem",
-          "input_tokens": 120837,
+          "input_tokens": 126146,
           "cached_input_tokens": 0,
-          "output_tokens": 4397,
-          "total_tokens": 125234,
+          "output_tokens": 4550,
+          "total_tokens": 130696,
           "training_tokens": 0,
-          "inference_tokens": 125234,
+          "inference_tokens": 130696,
           "recorded_tokens": {
-            "input_tokens": 120837,
+            "input_tokens": 126146,
             "cached_input_tokens": 0,
-            "output_tokens": 4397,
-            "total_tokens": 125234,
+            "output_tokens": 4550,
+            "total_tokens": 130696,
             "training_tokens": 0,
-            "inference_tokens": 125234,
-            "direction_decision_tokens": 101465,
+            "inference_tokens": 130696,
+            "direction_decision_tokens": 104954,
             "pair_reselection_tokens": 0,
             "relationship_monitor_tokens": 0,
             "loo_attribution_tokens": 0,
-            "other_inference_tokens": 23769,
-            "trading_tokens": 101465
+            "other_inference_tokens": 25742,
+            "trading_tokens": 104954
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8268,37 +8318,37 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 0.04895237,
+          "estimated_cost_usd": 0.05078806,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 101465,
-          "direction_decision_tokens": 101465,
+          "trading_tokens": 104954,
+          "direction_decision_tokens": 104954,
           "pair_reselection_tokens": 0,
           "relationship_monitor_tokens": 0,
           "loo_attribution_tokens": 0,
-          "other_inference_tokens": 23769
+          "other_inference_tokens": 25742
         },
         {
           "model_id": "moira",
-          "input_tokens": 3004838,
+          "input_tokens": 3011712,
           "cached_input_tokens": 271488,
-          "output_tokens": 129735,
-          "total_tokens": 3134573,
+          "output_tokens": 130076,
+          "total_tokens": 3141788,
           "training_tokens": 2927137,
-          "inference_tokens": 207436,
+          "inference_tokens": 214651,
           "recorded_tokens": {
-            "input_tokens": 3004838,
+            "input_tokens": 3011712,
             "cached_input_tokens": 271488,
-            "output_tokens": 129735,
-            "total_tokens": 3134573,
+            "output_tokens": 130076,
+            "total_tokens": 3141788,
             "training_tokens": 2927137,
-            "inference_tokens": 207436,
-            "direction_decision_tokens": 123781,
+            "inference_tokens": 214651,
+            "direction_decision_tokens": 128094,
             "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 83655,
+            "relationship_monitor_tokens": 86557,
             "loo_attribution_tokens": 0,
             "other_inference_tokens": 0,
-            "trading_tokens": 123781
+            "trading_tokens": 128094
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8314,37 +8364,37 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 1.3280648,
+          "estimated_cost_usd": 1.33136,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 123781,
-          "direction_decision_tokens": 123781,
+          "trading_tokens": 128094,
+          "direction_decision_tokens": 128094,
           "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 83655,
+          "relationship_monitor_tokens": 86557,
           "loo_attribution_tokens": 0,
           "other_inference_tokens": 0
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": 3223948,
+          "input_tokens": 3260876,
           "cached_input_tokens": 14848,
-          "output_tokens": 147836,
-          "total_tokens": 3371784,
+          "output_tokens": 148378,
+          "total_tokens": 3409254,
           "training_tokens": 2912057,
-          "inference_tokens": 459727,
+          "inference_tokens": 497197,
           "recorded_tokens": {
-            "input_tokens": 3223948,
+            "input_tokens": 3260876,
             "cached_input_tokens": 14848,
-            "output_tokens": 147836,
-            "total_tokens": 3371784,
+            "output_tokens": 148378,
+            "total_tokens": 3409254,
             "training_tokens": 2912057,
-            "inference_tokens": 459727,
-            "direction_decision_tokens": 112975,
+            "inference_tokens": 497197,
+            "direction_decision_tokens": 118489,
             "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 82944,
-            "loo_attribution_tokens": 95908,
-            "other_inference_tokens": 167900,
-            "trading_tokens": 112975
+            "relationship_monitor_tokens": 87364,
+            "loo_attribution_tokens": 99310,
+            "other_inference_tokens": 192034,
+            "trading_tokens": 118489
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8360,37 +8410,37 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 1.36405584,
+          "estimated_cost_usd": 1.37317806,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 112975,
-          "direction_decision_tokens": 112975,
+          "trading_tokens": 118489,
+          "direction_decision_tokens": 118489,
           "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 82944,
-          "loo_attribution_tokens": 95908,
-          "other_inference_tokens": 167900
+          "relationship_monitor_tokens": 87364,
+          "loo_attribution_tokens": 99310,
+          "other_inference_tokens": 192034
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": 6011042,
+          "input_tokens": 6056227,
           "cached_input_tokens": 89472,
-          "output_tokens": 356076,
-          "total_tokens": 6367118,
+          "output_tokens": 357320,
+          "total_tokens": 6413547,
           "training_tokens": 5636203,
-          "inference_tokens": 730915,
+          "inference_tokens": 777344,
           "recorded_tokens": {
-            "input_tokens": 6011042,
+            "input_tokens": 6056227,
             "cached_input_tokens": 89472,
-            "output_tokens": 356076,
-            "total_tokens": 6367118,
+            "output_tokens": 357320,
+            "total_tokens": 6413547,
             "training_tokens": 5636203,
-            "inference_tokens": 730915,
-            "direction_decision_tokens": 135192,
+            "inference_tokens": 777344,
+            "direction_decision_tokens": 140021,
             "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 87250,
-            "loo_attribution_tokens": 315191,
-            "other_inference_tokens": 193282,
-            "trading_tokens": 135192
+            "relationship_monitor_tokens": 90247,
+            "loo_attribution_tokens": 329657,
+            "other_inference_tokens": 217419,
+            "trading_tokens": 140021
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8406,37 +8456,37 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 2.82698696,
+          "estimated_cost_usd": 2.84053437,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 135192,
-          "direction_decision_tokens": 135192,
+          "trading_tokens": 140021,
+          "direction_decision_tokens": 140021,
           "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 87250,
-          "loo_attribution_tokens": 315191,
-          "other_inference_tokens": 193282
+          "relationship_monitor_tokens": 90247,
+          "loo_attribution_tokens": 329657,
+          "other_inference_tokens": 217419
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": 4377522,
+          "input_tokens": 4411857,
           "cached_input_tokens": 14208,
-          "output_tokens": 264104,
-          "total_tokens": 4641626,
+          "output_tokens": 266225,
+          "total_tokens": 4678082,
           "training_tokens": 3912241,
-          "inference_tokens": 729385,
+          "inference_tokens": 765841,
           "recorded_tokens": {
-            "input_tokens": 4377522,
+            "input_tokens": 4411857,
             "cached_input_tokens": 14208,
-            "output_tokens": 264104,
-            "total_tokens": 4641626,
+            "output_tokens": 266225,
+            "total_tokens": 4678082,
             "training_tokens": 3912241,
-            "inference_tokens": 729385,
-            "direction_decision_tokens": 149134,
+            "inference_tokens": 765841,
+            "direction_decision_tokens": 156092,
             "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 82945,
-            "loo_attribution_tokens": 409026,
-            "other_inference_tokens": 88280,
-            "trading_tokens": 149134
+            "relationship_monitor_tokens": 87371,
+            "loo_attribution_tokens": 433408,
+            "other_inference_tokens": 88970,
+            "trading_tokens": 156092
           },
           "token_coverage": {
             "input_tokens": "complete",
@@ -8452,38 +8502,38 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 2.0946092,
+          "estimated_cost_usd": 2.1115505,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
-          "trading_tokens": 149134,
-          "direction_decision_tokens": 149134,
+          "trading_tokens": 156092,
+          "direction_decision_tokens": 156092,
           "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 82945,
-          "loo_attribution_tokens": 409026,
-          "other_inference_tokens": 88280
+          "relationship_monitor_tokens": 87371,
+          "loo_attribution_tokens": 433408,
+          "other_inference_tokens": 88970
         }
       ],
       "tokens_coverage": "complete",
       "shared_tokens": {
-        "input_tokens": 813749,
+        "input_tokens": 853182,
         "cached_input_tokens": 0,
-        "output_tokens": 97414,
-        "total_tokens": 911163,
+        "output_tokens": 111294,
+        "total_tokens": 964476,
         "training_tokens": 0,
-        "inference_tokens": 911163
+        "inference_tokens": 964476
       },
       "shared_tokens_coverage": "complete"
     }
   ],
   "data_status": {
-    "published_batches": 130,
+    "published_batches": 131,
     "expected_release_points": 830,
-    "last_release_at": "2026-12-02T15:30:00-05:00",
+    "last_release_at": "2026-12-03T09:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 0.9605967,
+    "spent_usd": 1.10914322,
     "reserved_usd": 0.0,
     "warning_usd": 20,
     "limit_usd": 100,
