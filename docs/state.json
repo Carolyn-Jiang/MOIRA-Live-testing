@@ -2,14 +2,14 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-04T14:32:06.737590-05:00",
+  "updated_at": "2026-12-04T15:31:31.054447-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
     "final_settlement": "2027-05-24T10:30:00-04:00"
   },
   "next_release": {
-    "timestamp": "2026-12-04T15:30:00-05:00",
+    "timestamp": "2026-12-07T09:30:00-05:00",
     "session_label": "NYSE regular session",
     "note": "Next actual observation node; exchange holidays and overnight gaps follow the verified calendar."
   },
@@ -8915,25 +8915,25 @@
       ],
       "tokens_coverage": "complete",
       "shared_tokens": {
-        "input_tokens": 975589,
+        "input_tokens": 977761,
         "cached_input_tokens": 0,
-        "output_tokens": 152178,
-        "total_tokens": 1127767,
+        "output_tokens": 153022,
+        "total_tokens": 1130783,
         "training_tokens": 0,
-        "inference_tokens": 1127767
+        "inference_tokens": 1130783
       },
       "shared_tokens_coverage": "complete"
     }
   ],
   "data_status": {
-    "published_batches": 140,
+    "published_batches": 141,
     "expected_release_points": 830,
-    "last_release_at": "2026-12-04T14:30:00-05:00",
+    "last_release_at": "2026-12-04T15:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 1.78983924,
+    "spent_usd": 1.79205844,
     "reserved_usd": 0.0,
     "warning_usd": 20,
     "limit_usd": 100,
