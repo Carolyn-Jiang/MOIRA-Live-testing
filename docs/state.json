@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-04T15:31:31.054447-05:00",
+  "updated_at": "2026-12-04T16:00:40.395078-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -8684,24 +8684,24 @@
         },
         {
           "model_id": "finmem",
-          "input_tokens": 156533,
+          "input_tokens": 176635,
           "cached_input_tokens": 0,
-          "output_tokens": 5798,
-          "total_tokens": 162331,
+          "output_tokens": 5948,
+          "total_tokens": 182583,
           "training_tokens": 0,
-          "inference_tokens": 162331,
+          "inference_tokens": 182583,
           "recorded_tokens": {
-            "input_tokens": 156533,
+            "input_tokens": 176635,
             "cached_input_tokens": 0,
-            "output_tokens": 5798,
-            "total_tokens": 162331,
+            "output_tokens": 5948,
+            "total_tokens": 182583,
             "training_tokens": 0,
-            "inference_tokens": 162331,
+            "inference_tokens": 182583,
             "direction_decision_tokens": 131638,
             "pair_reselection_tokens": 0,
             "relationship_monitor_tokens": 0,
             "loo_attribution_tokens": 0,
-            "other_inference_tokens": 30693,
+            "other_inference_tokens": 50945,
             "trading_tokens": 131638
           },
           "token_coverage": {
@@ -8718,7 +8718,7 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 0.06360289,
+          "estimated_cost_usd": 0.07188369,
           "cost_coverage": "complete",
           "reserved_cost_usd": 0.0,
           "trading_tokens": 131638,
@@ -8726,7 +8726,7 @@
           "pair_reselection_tokens": 0,
           "relationship_monitor_tokens": 0,
           "loo_attribution_tokens": 0,
-          "other_inference_tokens": 30693
+          "other_inference_tokens": 50945
         },
         {
           "model_id": "moira",
@@ -8933,7 +8933,7 @@
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 1.79205844,
+    "spent_usd": 1.80033924,
     "reserved_usd": 0.0,
     "warning_usd": 20,
     "limit_usd": 100,
