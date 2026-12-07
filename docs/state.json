@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-07T11:36:44.260422-05:00",
+  "updated_at": "2026-12-07T11:53:01.532525-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -9080,11 +9080,11 @@
           "training_tokens": null,
           "inference_tokens": 0,
           "recorded_tokens": {
-            "input_tokens": 2434739,
+            "input_tokens": 2754163,
             "cached_input_tokens": 5888,
-            "output_tokens": 147893,
-            "total_tokens": 2582632,
-            "training_tokens": 2582632,
+            "output_tokens": 166756,
+            "total_tokens": 2920919,
+            "training_tokens": 2920919,
             "inference_tokens": 0,
             "direction_decision_tokens": 0,
             "pair_reselection_tokens": 0,
@@ -9107,9 +9107,9 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 1.13751823,
+          "estimated_cost_usd": 1.28969765,
           "cost_coverage": "partial",
-          "reserved_cost_usd": 0.0088256,
+          "reserved_cost_usd": 0.0097424,
           "trading_tokens": 0,
           "direction_decision_tokens": 0,
           "pair_reselection_tokens": 0,
@@ -9172,11 +9172,11 @@
           "training_tokens": null,
           "inference_tokens": 0,
           "recorded_tokens": {
-            "input_tokens": 3235328,
+            "input_tokens": 3555290,
             "cached_input_tokens": 12416,
-            "output_tokens": 198033,
-            "total_tokens": 3433361,
-            "training_tokens": 3433361,
+            "output_tokens": 221562,
+            "total_tokens": 3776852,
+            "training_tokens": 3776852,
             "inference_tokens": 0,
             "direction_decision_tokens": 0,
             "pair_reselection_tokens": 0,
@@ -9199,7 +9199,7 @@
             "other_inference_tokens": "complete",
             "trading_tokens": "complete"
           },
-          "estimated_cost_usd": 1.51896515,
+          "estimated_cost_usd": 1.6810337,
           "cost_coverage": "partial",
           "reserved_cost_usd": 0.021294800000000003,
           "trading_tokens": 0,
@@ -9223,15 +9223,15 @@
     }
   ],
   "data_status": {
-    "published_batches": 141,
+    "published_batches": 142,
     "expected_release_points": 830,
-    "last_release_at": "2026-12-04T15:30:00-05:00",
+    "last_release_at": "2026-12-07T11:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 8.69013163,
-    "reserved_usd": 0.2283811999999994,
+    "spent_usd": 9.0854236,
+    "reserved_usd": 0.229298,
     "warning_usd": 20,
     "limit_usd": 100,
     "status": "ok"
