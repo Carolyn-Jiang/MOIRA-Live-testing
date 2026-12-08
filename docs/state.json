@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-08T11:31:30.713640-05:00",
+  "updated_at": "2026-12-08T11:38:35.626527-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -9380,7 +9380,7 @@
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 11.20872501,
+    "spent_usd": 11.21374581,
     "reserved_usd": 0.3721128,
     "warning_usd": 20,
     "limit_usd": 100,
