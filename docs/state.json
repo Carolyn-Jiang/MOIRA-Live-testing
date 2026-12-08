@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-08T15:36:10.822870-05:00",
+  "updated_at": "2026-12-08T15:47:36.735950-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -9373,14 +9373,14 @@
     }
   ],
   "data_status": {
-    "published_batches": 148,
+    "published_batches": 149,
     "expected_release_points": 830,
-    "last_release_at": "2026-12-08T14:30:00-05:00",
+    "last_release_at": "2026-12-08T15:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 11.30265141,
+    "spent_usd": 11.31496501,
     "reserved_usd": 0.3721128,
     "warning_usd": 20,
     "limit_usd": 100,
