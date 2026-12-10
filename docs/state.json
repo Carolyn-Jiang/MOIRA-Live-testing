@@ -2,14 +2,14 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-10T10:11:43.573448-05:00",
+  "updated_at": "2026-12-10T11:37:48.493920-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
     "final_settlement": "2027-05-24T10:30:00-04:00"
   },
   "next_release": {
-    "timestamp": "2026-12-10T10:30:00-05:00",
+    "timestamp": "2026-12-10T12:30:00-05:00",
     "session_label": "NYSE regular session",
     "note": "Next actual observation node; exchange holidays and overnight gaps follow the verified calendar."
   },
@@ -10075,7 +10075,7 @@
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 12.52457033,
+    "spent_usd": 12.66105753,
     "reserved_usd": 0.3721128,
     "warning_usd": 20,
     "limit_usd": 100,
