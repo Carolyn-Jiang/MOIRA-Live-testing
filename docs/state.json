@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-11T14:40:13.096428-05:00",
+  "updated_at": "2026-12-11T14:56:40.974895-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -14,42 +14,42 @@
     "note": "Next actual observation node; exchange holidays and overnight gaps follow the verified calendar."
   },
   "all_time": {
-    "completed_rounds": 159,
+    "completed_rounds": 160,
     "rows": [
       {
         "model_id": "moira2-top5",
-        "cumulative_return": 0.08949012190804839,
-        "sharpe_ratio": 0.13369939968358896,
+        "cumulative_return": 0.0888000984304127,
+        "sharpe_ratio": 0.13227932895253006,
         "max_drawdown": 0.025473106926692246
       },
       {
         "model_id": "moira2-top1",
-        "cumulative_return": 0.05844150184828156,
-        "sharpe_ratio": 0.09770990106758672,
+        "cumulative_return": 0.05777114286907392,
+        "sharpe_ratio": 0.09631885010137246,
         "max_drawdown": 0.02395609149403144
       },
       {
         "model_id": "codex",
-        "cumulative_return": 0.05207237501863515,
-        "sharpe_ratio": 0.030248908248308122,
+        "cumulative_return": 0.04375829972087564,
+        "sharpe_ratio": 0.026497645025402684,
         "max_drawdown": 0.13333114524673018
       },
       {
         "model_id": "moira2-top3",
-        "cumulative_return": 0.008790763524628487,
-        "sharpe_ratio": 0.01585582638234866,
+        "cumulative_return": 0.006587611347576461,
+        "sharpe_ratio": 0.012340735513949246,
         "max_drawdown": 0.055507166968377986
       },
       {
         "model_id": "moira",
-        "cumulative_return": -0.03995831439717357,
-        "sharpe_ratio": -0.04826326362789142,
+        "cumulative_return": -0.04205500085205993,
+        "sharpe_ratio": -0.05080166954495676,
         "max_drawdown": 0.08206138183249301
       },
       {
         "model_id": "finmem",
         "cumulative_return": -0.10144293624801648,
-        "sharpe_ratio": -0.1592516803652491,
+        "sharpe_ratio": -0.15874371858947237,
         "max_drawdown": 0.13280804454198536
       }
     ],
@@ -696,6 +696,10 @@
           {
             "step": 159,
             "equity": 1.0520723750186352
+          },
+          {
+            "step": 160,
+            "equity": 1.0437582997208756
           }
         ]
       },
@@ -1340,6 +1344,10 @@
           },
           {
             "step": 159,
+            "equity": 0.8985570637519835
+          },
+          {
+            "step": 160,
             "equity": 0.8985570637519835
           }
         ]
@@ -1986,6 +1994,10 @@
           {
             "step": 159,
             "equity": 0.9600416856028264
+          },
+          {
+            "step": 160,
+            "equity": 0.9579449991479401
           }
         ]
       },
@@ -2631,6 +2643,10 @@
           {
             "step": 159,
             "equity": 1.0584415018482816
+          },
+          {
+            "step": 160,
+            "equity": 1.057771142869074
           }
         ]
       },
@@ -3276,6 +3292,10 @@
           {
             "step": 159,
             "equity": 1.0087907635246285
+          },
+          {
+            "step": 160,
+            "equity": 1.0065876113475765
           }
         ]
       },
@@ -3921,6 +3941,10 @@
           {
             "step": 159,
             "equity": 1.0894901219080484
+          },
+          {
+            "step": 160,
+            "equity": 1.0888000984304127
           }
         ]
       }
@@ -4085,7 +4109,8 @@
       "2026-12-11T09:30:00-05:00",
       "2026-12-11T10:30:00-05:00",
       "2026-12-11T11:30:00-05:00",
-      "2026-12-11T12:30:00-05:00"
+      "2026-12-11T12:30:00-05:00",
+      "2026-12-11T14:30:00-05:00"
     ]
   },
   "weeks": [
@@ -9070,42 +9095,42 @@
       "label": "Week of 2026-12-07",
       "start": "2026-12-07T00:00:00-05:00",
       "end": "2026-12-14T00:00:00-05:00",
-      "completed_rounds": 19,
+      "completed_rounds": 20,
       "rows": [
         {
+          "model_id": "finmem",
+          "cumulative_return": 0.023941882248366797,
+          "sharpe_ratio": 0.3546142577318509,
+          "max_drawdown": 0.0062002632408409974
+        },
+        {
           "model_id": "moira2-top3",
-          "cumulative_return": 0.022431586533732784,
-          "sharpe_ratio": 0.39246900727490514,
+          "cumulative_return": 0.020198643432739027,
+          "sharpe_ratio": 0.33454390820538593,
           "max_drawdown": 0.005121719197579089
         },
         {
           "model_id": "moira",
-          "cumulative_return": 0.021850852330305814,
-          "sharpe_ratio": 0.39028029986016277,
+          "cumulative_return": 0.019619177525841858,
+          "sharpe_ratio": 0.33148635261380943,
           "max_drawdown": 0.004211195816727353
         },
         {
-          "model_id": "finmem",
-          "cumulative_return": 0.023941882248366797,
-          "sharpe_ratio": 0.3645945411885453,
-          "max_drawdown": 0.0062002632408409974
-        },
-        {
           "model_id": "codex",
-          "cumulative_return": 0.032480629349428636,
-          "sharpe_ratio": 0.18763961174733973,
-          "max_drawdown": 0.015642377431902332
+          "cumulative_return": 0.024321379187825176,
+          "sharpe_ratio": 0.13507288815522261,
+          "max_drawdown": 0.01602819756314855
         },
         {
           "model_id": "moira2-top5",
-          "cumulative_return": -0.01055165395181401,
-          "sharpe_ratio": -0.12873230855633935,
+          "cumulative_return": -0.01117831643819367,
+          "sharpe_ratio": -0.13326731640138956,
           "max_drawdown": 0.025473106926692246
         },
         {
           "model_id": "moira2-top1",
-          "cumulative_return": -0.012577982573095614,
-          "sharpe_ratio": -0.1585011565511411,
+          "cumulative_return": -0.013203361693711835,
+          "sharpe_ratio": -0.16254136650335682,
           "max_drawdown": 0.023956091494031106
         }
       ],
@@ -9192,6 +9217,10 @@
             {
               "step": 19,
               "equity": 1.0324806293494286
+            },
+            {
+              "step": 20,
+              "equity": 1.0243213791878252
             }
           ]
         },
@@ -9276,6 +9305,10 @@
             },
             {
               "step": 19,
+              "equity": 1.0239418822483668
+            },
+            {
+              "step": 20,
               "equity": 1.0239418822483668
             }
           ]
@@ -9362,6 +9395,10 @@
             {
               "step": 19,
               "equity": 1.0218508523303058
+            },
+            {
+              "step": 20,
+              "equity": 1.0196191775258419
             }
           ]
         },
@@ -9447,6 +9484,10 @@
             {
               "step": 19,
               "equity": 0.9874220174269044
+            },
+            {
+              "step": 20,
+              "equity": 0.9867966383062882
             }
           ]
         },
@@ -9532,6 +9573,10 @@
             {
               "step": 19,
               "equity": 1.0224315865337328
+            },
+            {
+              "step": 20,
+              "equity": 1.020198643432739
             }
           ]
         },
@@ -9617,6 +9662,10 @@
             {
               "step": 19,
               "equity": 0.989448346048186
+            },
+            {
+              "step": 20,
+              "equity": 0.9888216835618063
             }
           ]
         }
@@ -9641,14 +9690,15 @@
         "2026-12-11T09:30:00-05:00",
         "2026-12-11T10:30:00-05:00",
         "2026-12-11T11:30:00-05:00",
-        "2026-12-11T12:30:00-05:00"
+        "2026-12-11T12:30:00-05:00",
+        "2026-12-11T14:30:00-05:00"
       ],
       "distributions": [
         {
           "model_id": "codex",
-          "total": 19,
+          "total": 20,
           "direction_counts": {
-            "LS": 14,
+            "LS": 15,
             "SL": 0,
             "F": 5
           },
@@ -9665,7 +9715,7 @@
                 "AMD",
                 "NVDA"
               ],
-              "count": 4
+              "count": 5
             },
             {
               "symbols": [
@@ -9713,10 +9763,10 @@
         },
         {
           "model_id": "finmem",
-          "total": 19,
+          "total": 20,
           "direction_counts": {
             "LS": 2,
-            "SL": 11,
+            "SL": 12,
             "F": 6
           },
           "pair_counts": [
@@ -9725,15 +9775,15 @@
                 "JPM",
                 "WMT"
               ],
-              "count": 19
+              "count": 20
             }
           ]
         },
         {
           "model_id": "moira",
-          "total": 19,
+          "total": 20,
           "direction_counts": {
-            "LS": 6,
+            "LS": 7,
             "SL": 10,
             "F": 3
           },
@@ -9750,17 +9800,17 @@
                 "JPM",
                 "WMT"
               ],
-              "count": 5
+              "count": 6
             }
           ]
         },
         {
           "model_id": "moira2-top1",
-          "total": 19,
+          "total": 20,
           "direction_counts": {
             "LS": 3,
             "SL": 8,
-            "F": 8
+            "F": 9
           },
           "pair_counts": [
             {
@@ -9775,7 +9825,7 @@
                 "GOOG",
                 "WMT"
               ],
-              "count": 5
+              "count": 6
             },
             {
               "symbols": [
@@ -9788,10 +9838,10 @@
         },
         {
           "model_id": "moira2-top3",
-          "total": 19,
+          "total": 20,
           "direction_counts": {
             "LS": 9,
-            "SL": 10,
+            "SL": 11,
             "F": 0
           },
           "pair_counts": [
@@ -9807,17 +9857,17 @@
                 "JPM",
                 "WMT"
               ],
-              "count": 5
+              "count": 6
             }
           ]
         },
         {
           "model_id": "moira2-top5",
-          "total": 19,
+          "total": 20,
           "direction_counts": {
             "LS": 5,
             "SL": 8,
-            "F": 6
+            "F": 7
           },
           "pair_counts": [
             {
@@ -9832,7 +9882,7 @@
                 "GOOG",
                 "WMT"
               ],
-              "count": 5
+              "count": 6
             },
             {
               "symbols": [
@@ -9847,14 +9897,14 @@
     }
   ],
   "data_status": {
-    "published_batches": 156,
+    "published_batches": 157,
     "expected_release_points": 830,
-    "last_release_at": "2026-12-11T12:30:00-05:00",
+    "last_release_at": "2026-12-11T14:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 13.154062375,
+    "spent_usd": 13.188512995,
     "reserved_usd": 0.3721128,
     "warning_usd": 20,
     "limit_usd": 100,
