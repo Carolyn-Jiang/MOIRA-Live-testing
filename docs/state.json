@@ -2,7 +2,7 @@
   "schema": "moira.live-testing.website/1",
   "status": "pending",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-11T15:31:44.388522-05:00",
+  "updated_at": "2026-12-11T15:51:18.614562-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -14,42 +14,42 @@
     "note": "Next actual observation node; exchange holidays and overnight gaps follow the verified calendar."
   },
   "all_time": {
-    "completed_rounds": 160,
+    "completed_rounds": 161,
     "rows": [
       {
         "model_id": "moira2-top5",
         "cumulative_return": 0.0888000984304127,
-        "sharpe_ratio": 0.13227932895253006,
+        "sharpe_ratio": 0.13186324885987924,
         "max_drawdown": 0.025473106926692246
       },
       {
         "model_id": "moira2-top1",
         "cumulative_return": 0.05777114286907392,
-        "sharpe_ratio": 0.09631885010137246,
+        "sharpe_ratio": 0.09601834894132232,
         "max_drawdown": 0.02395609149403144
       },
       {
         "model_id": "codex",
-        "cumulative_return": 0.04375829972087564,
-        "sharpe_ratio": 0.026497645025402684,
+        "cumulative_return": 0.04634206421343268,
+        "sharpe_ratio": 0.027544776973541876,
         "max_drawdown": 0.13333114524673018
       },
       {
         "model_id": "moira2-top3",
-        "cumulative_return": 0.006587611347576461,
-        "sharpe_ratio": 0.012340735513949246,
+        "cumulative_return": 0.008476439002252478,
+        "sharpe_ratio": 0.015247388648466895,
         "max_drawdown": 0.055507166968377986
       },
       {
         "model_id": "moira",
         "cumulative_return": -0.04205500085205993,
-        "sharpe_ratio": -0.05080166954495676,
+        "sharpe_ratio": -0.05064423533919661,
         "max_drawdown": 0.08206138183249301
       },
       {
         "model_id": "finmem",
         "cumulative_return": -0.10144293624801648,
-        "sharpe_ratio": -0.15874371858947237,
+        "sharpe_ratio": -0.15824058745217515,
         "max_drawdown": 0.13280804454198536
       }
     ],
@@ -700,6 +700,10 @@
           {
             "step": 160,
             "equity": 1.0437582997208756
+          },
+          {
+            "step": 161,
+            "equity": 1.0463420642134327
           }
         ]
       },
@@ -1348,6 +1352,10 @@
           },
           {
             "step": 160,
+            "equity": 0.8985570637519835
+          },
+          {
+            "step": 161,
             "equity": 0.8985570637519835
           }
         ]
@@ -1998,6 +2006,10 @@
           {
             "step": 160,
             "equity": 0.9579449991479401
+          },
+          {
+            "step": 161,
+            "equity": 0.9579449991479401
           }
         ]
       },
@@ -2646,6 +2658,10 @@
           },
           {
             "step": 160,
+            "equity": 1.057771142869074
+          },
+          {
+            "step": 161,
             "equity": 1.057771142869074
           }
         ]
@@ -3296,6 +3312,10 @@
           {
             "step": 160,
             "equity": 1.0065876113475765
+          },
+          {
+            "step": 161,
+            "equity": 1.0084764390022525
           }
         ]
       },
@@ -3945,6 +3965,10 @@
           {
             "step": 160,
             "equity": 1.0888000984304127
+          },
+          {
+            "step": 161,
+            "equity": 1.0888000984304127
           }
         ]
       }
@@ -4110,7 +4134,8 @@
       "2026-12-11T10:30:00-05:00",
       "2026-12-11T11:30:00-05:00",
       "2026-12-11T12:30:00-05:00",
-      "2026-12-11T14:30:00-05:00"
+      "2026-12-11T14:30:00-05:00",
+      "2026-12-11T15:30:00-05:00"
     ]
   },
   "weeks": [
@@ -9095,42 +9120,42 @@
       "label": "Week of 2026-12-07",
       "start": "2026-12-07T00:00:00-05:00",
       "end": "2026-12-14T00:00:00-05:00",
-      "completed_rounds": 20,
+      "completed_rounds": 21,
       "rows": [
+        {
+          "model_id": "moira2-top3",
+          "cumulative_return": 0.022113011729403276,
+          "sharpe_ratio": 0.3566658241798122,
+          "max_drawdown": 0.005121719197579089
+        },
         {
           "model_id": "finmem",
           "cumulative_return": 0.023941882248366797,
-          "sharpe_ratio": 0.3546142577318509,
+          "sharpe_ratio": 0.3454145584155499,
           "max_drawdown": 0.0062002632408409974
-        },
-        {
-          "model_id": "moira2-top3",
-          "cumulative_return": 0.020198643432739027,
-          "sharpe_ratio": 0.33454390820538593,
-          "max_drawdown": 0.005121719197579089
         },
         {
           "model_id": "moira",
           "cumulative_return": 0.019619177525841858,
-          "sharpe_ratio": 0.33148635261380943,
+          "sharpe_ratio": 0.323014338811841,
           "max_drawdown": 0.004211195816727353
         },
         {
           "model_id": "codex",
-          "cumulative_return": 0.024321379187825176,
-          "sharpe_ratio": 0.13507288815522261,
+          "cumulative_return": 0.026857028685625783,
+          "sharpe_ratio": 0.14507238990349308,
           "max_drawdown": 0.01602819756314855
         },
         {
           "model_id": "moira2-top5",
           "cumulative_return": -0.01117831643819367,
-          "sharpe_ratio": -0.13326731640138956,
+          "sharpe_ratio": -0.1301605349230678,
           "max_drawdown": 0.025473106926692246
         },
         {
           "model_id": "moira2-top1",
           "cumulative_return": -0.013203361693711835,
-          "sharpe_ratio": -0.16254136650335682,
+          "sharpe_ratio": -0.15871772432822104,
           "max_drawdown": 0.023956091494031106
         }
       ],
@@ -9221,6 +9246,10 @@
             {
               "step": 20,
               "equity": 1.0243213791878252
+            },
+            {
+              "step": 21,
+              "equity": 1.0268570286856258
             }
           ]
         },
@@ -9309,6 +9338,10 @@
             },
             {
               "step": 20,
+              "equity": 1.0239418822483668
+            },
+            {
+              "step": 21,
               "equity": 1.0239418822483668
             }
           ]
@@ -9399,6 +9432,10 @@
             {
               "step": 20,
               "equity": 1.0196191775258419
+            },
+            {
+              "step": 21,
+              "equity": 1.0196191775258419
             }
           ]
         },
@@ -9487,6 +9524,10 @@
             },
             {
               "step": 20,
+              "equity": 0.9867966383062882
+            },
+            {
+              "step": 21,
               "equity": 0.9867966383062882
             }
           ]
@@ -9577,6 +9618,10 @@
             {
               "step": 20,
               "equity": 1.020198643432739
+            },
+            {
+              "step": 21,
+              "equity": 1.0221130117294033
             }
           ]
         },
@@ -9666,6 +9711,10 @@
             {
               "step": 20,
               "equity": 0.9888216835618063
+            },
+            {
+              "step": 21,
+              "equity": 0.9888216835618063
             }
           ]
         }
@@ -9691,16 +9740,17 @@
         "2026-12-11T10:30:00-05:00",
         "2026-12-11T11:30:00-05:00",
         "2026-12-11T12:30:00-05:00",
-        "2026-12-11T14:30:00-05:00"
+        "2026-12-11T14:30:00-05:00",
+        "2026-12-11T15:30:00-05:00"
       ],
       "distributions": [
         {
           "model_id": "codex",
-          "total": 20,
+          "total": 21,
           "direction_counts": {
             "LS": 15,
             "SL": 0,
-            "F": 5
+            "F": 6
           },
           "pair_counts": [
             {
@@ -9708,7 +9758,7 @@
                 "NVDA",
                 "AMD"
               ],
-              "count": 6
+              "count": 7
             },
             {
               "symbols": [
@@ -9763,10 +9813,10 @@
         },
         {
           "model_id": "finmem",
-          "total": 20,
+          "total": 21,
           "direction_counts": {
             "LS": 2,
-            "SL": 12,
+            "SL": 13,
             "F": 6
           },
           "pair_counts": [
@@ -9775,16 +9825,16 @@
                 "JPM",
                 "WMT"
               ],
-              "count": 20
+              "count": 21
             }
           ]
         },
         {
           "model_id": "moira",
-          "total": 20,
+          "total": 21,
           "direction_counts": {
             "LS": 7,
-            "SL": 10,
+            "SL": 11,
             "F": 3
           },
           "pair_counts": [
@@ -9801,16 +9851,23 @@
                 "WMT"
               ],
               "count": 6
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "WMT"
+              ],
+              "count": 1
             }
           ]
         },
         {
           "model_id": "moira2-top1",
-          "total": 20,
+          "total": 21,
           "direction_counts": {
             "LS": 3,
             "SL": 8,
-            "F": 9
+            "F": 10
           },
           "pair_counts": [
             {
@@ -9833,15 +9890,22 @@
                 "WMT"
               ],
               "count": 5
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "WMT"
+              ],
+              "count": 1
             }
           ]
         },
         {
           "model_id": "moira2-top3",
-          "total": 20,
+          "total": 21,
           "direction_counts": {
             "LS": 9,
-            "SL": 11,
+            "SL": 12,
             "F": 0
           },
           "pair_counts": [
@@ -9858,16 +9922,23 @@
                 "WMT"
               ],
               "count": 6
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "WMT"
+              ],
+              "count": 1
             }
           ]
         },
         {
           "model_id": "moira2-top5",
-          "total": 20,
+          "total": 21,
           "direction_counts": {
             "LS": 5,
             "SL": 8,
-            "F": 7
+            "F": 8
           },
           "pair_counts": [
             {
@@ -9890,6 +9961,13 @@
                 "WMT"
               ],
               "count": 5
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "WMT"
+              ],
+              "count": 1
             }
           ]
         }
@@ -9897,14 +9975,14 @@
     }
   ],
   "data_status": {
-    "published_batches": 157,
+    "published_batches": 158,
     "expected_release_points": 830,
-    "last_release_at": "2026-12-11T14:30:00-05:00",
+    "last_release_at": "2026-12-11T15:30:00-05:00",
     "coverage": "partial"
   },
   "budget": {
     "month": "2026-12",
-    "spent_usd": 13.19186042,
+    "spent_usd": 13.226669225,
     "reserved_usd": 0.3721128,
     "warning_usd": 20,
     "limit_usd": 100,
