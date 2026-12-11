@@ -57,7 +57,7 @@ export function validateState(state){
   if(state.updated_at!==null)timestamp(state.updated_at);validateView(state.all_time);if(state.all_time.completed_rounds&&state.updated_at===null)fail('Verified results require a publication timestamp');
   if(state.next_release!==null){keys(state.next_release,['timestamp','session_label','note']);const at=timestamp(state.next_release.timestamp);if(at<timestamp(PERIOD.start)||at>timestamp(PERIOD.last_release))fail('Next release outside evaluation period');text(state.next_release.session_label);text(state.next_release.note,1500)}
   if(!Array.isArray(state.weeks))fail('Weekly views required');const weekIds=new Set();let total=0;
-  for(const week of state.weeks){keys(week,['week_id','label','start','end','completed_rounds','rows','series','tokens'],['tokens_coverage','shared_tokens','shared_tokens_coverage','timestamps']);if(typeof week.week_id!=='string'||!/^\d{4}-W\d{2}$/.test(week.week_id)||weekIds.has(week.week_id))fail('Unique calendar week required');weekIds.add(week.week_id);text(week.label,100);if(timestamp(week.start)>=timestamp(week.end))fail('Invalid reporting week');if(timestamp(week.start)<timestamp('2026-11-02T00:00:00-05:00')||timestamp(week.start)>timestamp(PERIOD.final_settlement))fail('Reporting week outside evaluation period');validateView({completed_rounds:week.completed_rounds,rows:week.rows,series:week.series,...(week.timestamps!==undefined?{timestamps:week.timestamps}:{})});validateTokens(week.tokens);if(week.tokens_coverage!==undefined&&!COVERAGE.includes(week.tokens_coverage))fail('Invalid usage coverage');if(week.shared_tokens!==undefined)validateSharedTokens(week.shared_tokens);if(week.shared_tokens_coverage!==undefined&&!COVERAGE.includes(week.shared_tokens_coverage))fail('Invalid shared usage coverage');total+=week.completed_rounds}
+  for(const week of state.weeks){keys(week,['week_id','label','start','end','completed_rounds','rows','series'],['distributions','tokens','tokens_coverage','shared_tokens','shared_tokens_coverage','timestamps']);if(typeof week.week_id!=='string'||!/^\d{4}-W\d{2}$/.test(week.week_id)||weekIds.has(week.week_id))fail('Unique calendar week required');weekIds.add(week.week_id);text(week.label,100);if(timestamp(week.start)>=timestamp(week.end))fail('Invalid reporting week');if(timestamp(week.start)<timestamp('2026-11-02T00:00:00-05:00')||timestamp(week.start)>timestamp(PERIOD.final_settlement))fail('Reporting week outside evaluation period');validateView({completed_rounds:week.completed_rounds,rows:week.rows,series:week.series,...(week.timestamps!==undefined?{timestamps:week.timestamps}:{})});if(week.distributions!==undefined)validateDistributions(week.distributions);else validateTokens(week.tokens);if(week.tokens_coverage!==undefined&&!COVERAGE.includes(week.tokens_coverage))fail('Invalid usage coverage');if(week.shared_tokens!==undefined)validateSharedTokens(week.shared_tokens);if(week.shared_tokens_coverage!==undefined&&!COVERAGE.includes(week.shared_tokens_coverage))fail('Invalid shared usage coverage');total+=week.completed_rounds}
   if(total!==state.all_time.completed_rounds)fail('Weekly settlements must cover the all-time record');
   if(state.all_time.timestamps!==undefined){let offset=0;for(const week of state.weeks){if(!week.completed_rounds)continue;const dates=week.timestamps;if(!dates||dates.some((at,i)=>timestamp(at)!==timestamp(state.all_time.timestamps[offset+i])))fail('Weekly dates must match the same all-time settlement intervals');if(dates.slice(1).some(at=>timestamp(at)<timestamp(week.start)||timestamp(at)>=timestamp(week.end)))fail('Weekly settlements must use their actual New York exit week');offset+=week.completed_rounds}if(state.all_time.timestamps.some(at=>timestamp(at)>timestamp(state.updated_at)))fail('Future settlement dates cannot be published')}else if(state.weeks.some(week=>week.timestamps?.length))fail('Weekly dates require the shared all-time timeline');
   if(state.data_status!==undefined){keys(state.data_status,['published_batches','expected_release_points','last_release_at','coverage']);count(state.data_status.published_batches);if(state.data_status.expected_release_points!==null){count(state.data_status.expected_release_points);if(state.data_status.published_batches>state.data_status.expected_release_points)fail('Published batches exceed schedule')};if(state.data_status.last_release_at!==null)timestamp(state.data_status.last_release_at);if(!['pending',...COVERAGE].includes(state.data_status.coverage))fail('Invalid data coverage')}
@@ -78,8 +78,24 @@ export function formatNY(value){return new Intl.DateTimeFormat('en-US',{timeZone
 
 function el(document,tag,textValue,className){const node=document.createElement(tag);if(textValue!==undefined)node.textContent=textValue;if(className)node.className=className;return node}
 function modelCell(document,id){const model=BY_ID.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',model.name));cell.append(label,el(document,'small',model.backbone,'model-subtitle'));return cell}
-function tokenNode(document,row,field,tag){const partial=row.token_coverage?.[field]==='partial',value=formatTokenField(row,field),node=el(document,tag,value,'number'+(partial?' token-partial':row[field]==null?' unavailable':''));if(partial){node.setAttribute('title','Recorded subtotal; some provider usage is unavailable.');node.setAttribute('aria-label',`${value}. Recorded subtotal; some provider usage is unavailable.`)}return node}
-function usageModelCell(document,row){const cell=modelCell(document,row.model_id),details=el(document,'details'),summary=el(document,'summary'),list=el(document,'dl');summary.setAttribute('title','Expand token and cost breakdown');summary.append(...cell.children);for(const[field,label]of BREAKDOWN_FIELDS){const item=el(document,'div');item.dataset.tokenField=field;item.append(el(document,'dt',label),tokenNode(document,row,field,'dd'));list.append(item)}if(Object.hasOwn(row,'reserved_cost_usd')){const item=el(document,'div');item.append(el(document,'dt','Conservative reservation (USD)'),el(document,'dd',row.reserved_cost_usd===null?'Unavailable':`$${row.reserved_cost_usd.toFixed(4)}`,'number'));list.append(item)}details.append(summary,list);cell.replaceChildren(details);return cell}
+function validateDistributions(rows){
+  if(!Array.isArray(rows)||rows.length!==IDS.length)fail('Six model distributions required');
+  const symbols=new Set(['NVDA','GOOG','META','MSFT','JPM','AMZN','AAPL','AMD','WMT','TSLA']);
+  rows.forEach((row,i)=>{
+    keys(row,['model_id','total','direction_counts','pair_counts']);
+    if(row.model_id!==IDS[i]||!Array.isArray(row.pair_counts))fail('Invalid distribution');
+    count(row.total);keys(row.direction_counts,['LS','SL','F']);
+    const counts=Object.values(row.direction_counts);counts.forEach(count);
+    const seen=new Set();let total=0;
+    for(const entry of row.pair_counts){
+      keys(entry,['symbols','count']);count(entry.count);
+      const pair=entry.symbols;
+      if(!Array.isArray(pair)||pair.length!==2||pair[0]===pair[1]||!pair.every(s=>symbols.has(s))||seen.has(pair.join('/'))||!entry.count)fail('Invalid ordered pair');
+      seen.add(pair.join('/'));total+=entry.count;
+    }
+    if(total!==row.total||counts.reduce((a,b)=>a+b,0)!==total)fail('Decision totals differ');
+  });
+}
 function svgEl(document,tag,attributes={},textValue){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attributes))node.setAttribute(key,String(value));if(textValue!==undefined)node.textContent=textValue;return node}
 export function renderChart(document,container,legend,view){
   legend.replaceChildren();container.replaceChildren();
@@ -102,18 +118,20 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
   function ranking(view){const body=get('rankings');body.replaceChildren();const rows=view.completed_rounds?rankRows(view.rows):MODEL_REGISTRY.map(model=>({model_id:model.id}));for(const [i,row]of rows.entries()){const tr=el(document,'tr');tr.append(el(document,'td',view.completed_rounds?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));for(const field of ['cumulative_return','sharpe_ratio','max_drawdown']){const cell=el(document,'td',view.completed_rounds?(field==='cumulative_return'?formatReturn(row[field]):field==='sharpe_ratio'?formatSharpe(row[field]):formatDrawdown(row[field])):'Awaiting data','number'+(view.completed_rounds?'':' unavailable'));if(view.completed_rounds&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');tr.append(cell)}body.append(tr)}}
   function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=week||current.all_time;get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} verified settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';ranking(view);renderChart(document,get('return-chart'),get('chart-legend'),view)}
   function usage(){
-    const week=current?.weeks.find(week=>week.week_id===usageId),body=get('token-usage');body.replaceChildren();
-    const rows=week?.tokens||MODEL_REGISTRY.map(model=>({model_id:model.id,...Object.fromEntries(TOKEN_FIELDS.map(field=>[field,null]))}));
-    for(const model of MODEL_REGISTRY){
-      const row=rows.find(row=>row.model_id===model.id),tr=el(document,'tr');tr.append(usageModelCell(document,row));
-      for(const field of DISPLAY_TOKEN_FIELDS)tr.append(tokenNode(document,row,field,'td'));
-      const value=row.estimated_cost_usd??null,coverage=row.cost_coverage||'unavailable';
-      const cost=el(document,'td',formatEstimatedCost(value,coverage),'number'+(value===null?' unavailable':''));
-      cost.setAttribute('title',coverage==='partial'?'Estimate uses available API records; some usage is incomplete. Conservative reservations are shown separately.':'Estimated API cost in USD for this reporting week; conservative reservations are separate.');
-      tr.append(cost);body.append(tr);
+    const week=current?.weeks.find(week=>week.week_id===usageId);
+    const body=get('decision-distribution');
+    body.replaceChildren();
+    get('usage-status').textContent=week?.distributions?'Count (% of model decisions)':'Awaiting verified decision counts.';
+    for(const row of week?.distributions||[]){
+      const share=n=>row.total?n+' ('+(100*n/row.total).toFixed(1)+'%)':String(n);
+      const tr=el(document,'tr');
+      tr.append(modelCell(document,row.model_id),el(document,'td',String(row.total)));
+      for(const key of ['LS','SL','F'])tr.append(el(document,'td',share(row.direction_counts[key])));
+      const cell=el(document,'td');
+      for(const entry of row.pair_counts)cell.append(el(document,'div',entry.symbols.join('/')+' · '+share(entry.count)));
+      if(!row.total)cell.textContent='—';
+      tr.append(cell);body.append(tr);
     }
-    const measured=rows.some(row=>TOKEN_FIELDS.some(field=>row[field]!==null||row.recorded_tokens?.[field]!=null));get('usage-status').textContent=measured?`${week.label} · ${week.tokens_coverage||'verified available counts'}${week.tokens_coverage==='partial'?' coverage':''}`:'No measured token usage has been published.';
-    const shared=get('shared-usage');if(shared){const counts=week?.shared_tokens;shared.textContent=counts?`Shared news processing · Input ${formatTokens(counts.input_tokens)} · Cached ${formatTokens(counts.cached_input_tokens)} · Output ${formatTokens(counts.output_tokens)} · Total ${formatTokens(counts.total_tokens)} · Inference ${formatTokens(counts.inference_tokens)}${week.shared_tokens_coverage?` · ${week.shared_tokens_coverage} coverage`:''}`:'Shared news processing: token counts unavailable.'}
   }
   function clock(){const node=get('ny-clock');node.textContent=formatNY(now());node.dateTime=new Date(now()).toISOString()}
   function render(state){const oldView=viewId,oldUsage=usageId;current=state;const selector=get('performance-view'),usageSelector=get('usage-week');selector.replaceChildren(option('all-time','All time'),...state.weeks.map(week=>option(week.week_id,week.label)));viewId=state.weeks.some(week=>week.week_id===oldView)?oldView:'all-time';selector.value=viewId;usageId=state.weeks.some(week=>week.week_id===oldUsage)?oldUsage:state.weeks.at(-1)?.week_id||'';usageSelector.replaceChildren(...(state.weeks.length?state.weeks.map(week=>option(week.week_id,week.label)):[option('','Awaiting reporting weeks')]));usageSelector.value=usageId;usageSelector.disabled=!state.weeks.length;

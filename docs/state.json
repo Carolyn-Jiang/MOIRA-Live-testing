@@ -4892,294 +4892,242 @@
         "2026-11-06T14:30:00-05:00",
         "2026-11-06T15:30:00-05:00"
       ],
-      "tokens": [
+      "distributions": [
         {
           "model_id": "codex",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": 0,
-          "inference_tokens": null,
-          "recorded_tokens": {
-            "input_tokens": 1863530,
-            "cached_input_tokens": 0,
-            "output_tokens": 3745,
-            "total_tokens": 1867275,
-            "training_tokens": 0,
-            "inference_tokens": 1867275,
-            "direction_decision_tokens": 1030775,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 836500,
-            "trading_tokens": 1030775
+          "total": 30,
+          "direction_counts": {
+            "LS": 29,
+            "SL": 0,
+            "F": 1
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "complete",
-            "inference_tokens": "partial",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "partial",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 4.07090575,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.0052405,
-          "trading_tokens": 1030775,
-          "direction_decision_tokens": 1030775,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": null
+          "pair_counts": [
+            {
+              "symbols": [
+                "MSFT",
+                "META"
+              ],
+              "count": 6
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "GOOG"
+              ],
+              "count": 5
+            },
+            {
+              "symbols": [
+                "WMT",
+                "AMZN"
+              ],
+              "count": 5
+            },
+            {
+              "symbols": [
+                "AMD",
+                "TSLA"
+              ],
+              "count": 3
+            },
+            {
+              "symbols": [
+                "AMD",
+                "AAPL"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "AMD",
+                "NVDA"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "AMD"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "AAPL",
+                "META"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "AAPL",
+                "TSLA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "GOOG"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "AAPL"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "WMT",
+                "NVDA"
+              ],
+              "count": 1
+            }
+          ]
         },
         {
           "model_id": "finmem",
-          "input_tokens": 872066,
-          "cached_input_tokens": null,
-          "output_tokens": 5513,
-          "total_tokens": 877579,
-          "training_tokens": 0,
-          "inference_tokens": 877579,
-          "recorded_tokens": {
-            "input_tokens": 872066,
-            "cached_input_tokens": 1920,
-            "output_tokens": 5513,
-            "total_tokens": 877579,
-            "training_tokens": 0,
-            "inference_tokens": 877579,
-            "direction_decision_tokens": 774830,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 102749,
-            "trading_tokens": 774830
+          "total": 30,
+          "direction_counts": {
+            "LS": 15,
+            "SL": 8,
+            "F": 7
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "partial",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "partial",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "partial"
-          },
-          "estimated_cost_usd": 0.35313901,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": null,
-          "direction_decision_tokens": null,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 102749
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira",
-          "input_tokens": 5484407,
-          "cached_input_tokens": 423936,
-          "output_tokens": 168264,
-          "total_tokens": 5652671,
-          "training_tokens": 2727069,
-          "inference_tokens": 2925602,
-          "recorded_tokens": {
-            "input_tokens": 5484407,
-            "cached_input_tokens": 423936,
-            "output_tokens": 168264,
-            "total_tokens": 5652671,
-            "training_tokens": 2727069,
-            "inference_tokens": 2925602,
-            "direction_decision_tokens": 1164735,
-            "pair_reselection_tokens": 174270,
-            "relationship_monitor_tokens": 975915,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 610682,
-            "trading_tokens": 1339005
+          "total": 30,
+          "direction_counts": {
+            "LS": 11,
+            "SL": 12,
+            "F": 7
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.3358044,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 1339005,
-          "direction_decision_tokens": 1164735,
-          "pair_reselection_tokens": 174270,
-          "relationship_monitor_tokens": 975915,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 610682
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 12
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 12
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "WMT"
+              ],
+              "count": 6
+            }
+          ]
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": null,
-          "inference_tokens": null,
-          "recorded_tokens": {
-            "input_tokens": 7863751,
-            "cached_input_tokens": 438144,
-            "output_tokens": 231604,
-            "total_tokens": 8095355,
-            "training_tokens": 3495416,
-            "inference_tokens": 4599939,
-            "direction_decision_tokens": 1144344,
-            "pair_reselection_tokens": 157651,
-            "relationship_monitor_tokens": 969188,
-            "loo_attribution_tokens": 1115171,
-            "other_inference_tokens": 1213585,
-            "trading_tokens": 1301995
+          "total": 30,
+          "direction_counts": {
+            "LS": 9,
+            "SL": 14,
+            "F": 7
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "partial",
-            "inference_tokens": "partial",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "partial",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 3.21491132,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.15605000000000002,
-          "trading_tokens": 1301995,
-          "direction_decision_tokens": 1144344,
-          "pair_reselection_tokens": 157651,
-          "relationship_monitor_tokens": 969188,
-          "loo_attribution_tokens": 1115171,
-          "other_inference_tokens": null
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 19
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 11
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": null,
-          "inference_tokens": 5403374,
-          "recorded_tokens": {
-            "input_tokens": 10832912,
-            "cached_input_tokens": 335488,
-            "output_tokens": 332606,
-            "total_tokens": 11165518,
-            "training_tokens": 5762144,
-            "inference_tokens": 5403374,
-            "direction_decision_tokens": 1192824,
-            "pair_reselection_tokens": 157504,
-            "relationship_monitor_tokens": 969217,
-            "loo_attribution_tokens": 1939117,
-            "other_inference_tokens": 1144712,
-            "trading_tokens": 1350328
+          "total": 30,
+          "direction_counts": {
+            "LS": 8,
+            "SL": 16,
+            "F": 6
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "partial",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 4.62786118,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.007562,
-          "trading_tokens": 1350328,
-          "direction_decision_tokens": 1192824,
-          "pair_reselection_tokens": 157504,
-          "relationship_monitor_tokens": 969217,
-          "loo_attribution_tokens": 1939117,
-          "other_inference_tokens": 1144712
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 19
+            },
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 6
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "WMT"
+              ],
+              "count": 5
+            }
+          ]
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": null,
-          "inference_tokens": 6323205,
-          "recorded_tokens": {
-            "input_tokens": 12521905,
-            "cached_input_tokens": 571008,
-            "output_tokens": 322010,
-            "total_tokens": 12843915,
-            "training_tokens": 6520710,
-            "inference_tokens": 6323205,
-            "direction_decision_tokens": 1238627,
-            "pair_reselection_tokens": 157455,
-            "relationship_monitor_tokens": 969051,
-            "loo_attribution_tokens": 2938835,
-            "other_inference_tokens": 1019237,
-            "trading_tokens": 1396082
+          "total": 30,
+          "direction_counts": {
+            "LS": 9,
+            "SL": 13,
+            "F": 8
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "partial",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 5.25063774,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.007562,
-          "trading_tokens": 1396082,
-          "direction_decision_tokens": 1238627,
-          "pair_reselection_tokens": 157455,
-          "relationship_monitor_tokens": 969051,
-          "loo_attribution_tokens": 2938835,
-          "other_inference_tokens": 1019237
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 19
+            },
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 6
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "WMT"
+              ],
+              "count": 5
+            }
+          ]
         }
-      ],
-      "tokens_coverage": "partial",
-      "shared_tokens": {
-        "input_tokens": 423861,
-        "cached_input_tokens": 0,
-        "output_tokens": 145988,
-        "total_tokens": 569849,
-        "training_tokens": 0,
-        "inference_tokens": 569849
-      },
-      "shared_tokens_coverage": "complete"
+      ]
     },
     {
       "week_id": "2026-W46",
@@ -6034,294 +5982,158 @@
         "2026-11-13T14:30:00-05:00",
         "2026-11-13T15:30:00-05:00"
       ],
-      "tokens": [
+      "distributions": [
         {
           "model_id": "codex",
-          "input_tokens": 357543,
-          "cached_input_tokens": 0,
-          "output_tokens": 1891,
-          "total_tokens": 359434,
-          "training_tokens": 0,
-          "inference_tokens": 359434,
-          "recorded_tokens": {
-            "input_tokens": 357543,
-            "cached_input_tokens": 0,
-            "output_tokens": 1891,
-            "total_tokens": 359434,
-            "training_tokens": 0,
-            "inference_tokens": 359434,
-            "direction_decision_tokens": 359434,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 359434
+          "total": 30,
+          "direction_counts": {
+            "LS": 28,
+            "SL": 0,
+            "F": 2
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.9127315,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 359434,
-          "direction_decision_tokens": 359434,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "AMD",
+                "NVDA"
+              ],
+              "count": 22
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "GOOG"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "META"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "META"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "MSFT"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "TSLA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "NVDA"
+              ],
+              "count": 1
+            }
+          ]
         },
         {
           "model_id": "finmem",
-          "input_tokens": 135782,
-          "cached_input_tokens": 1920,
-          "output_tokens": 4445,
-          "total_tokens": 140227,
-          "training_tokens": 0,
-          "inference_tokens": 140227,
-          "recorded_tokens": {
-            "input_tokens": 135782,
-            "cached_input_tokens": 1920,
-            "output_tokens": 4445,
-            "total_tokens": 140227,
-            "training_tokens": 0,
-            "inference_tokens": 140227,
-            "direction_decision_tokens": 87752,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 52475,
-            "trading_tokens": 87752
+          "total": 30,
+          "direction_counts": {
+            "LS": 10,
+            "SL": 3,
+            "F": 17
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.05544205,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 87752,
-          "direction_decision_tokens": 87752,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 52475
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira",
-          "input_tokens": 3794169,
-          "cached_input_tokens": 228352,
-          "output_tokens": 176304,
-          "total_tokens": 3970473,
-          "training_tokens": 3804611,
-          "inference_tokens": 165862,
-          "recorded_tokens": {
-            "input_tokens": 3794169,
-            "cached_input_tokens": 228352,
-            "output_tokens": 176304,
-            "total_tokens": 3970473,
-            "training_tokens": 3804611,
-            "inference_tokens": 165862,
-            "direction_decision_tokens": 99534,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 66328,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 99534
+          "total": 30,
+          "direction_counts": {
+            "LS": 4,
+            "SL": 18,
+            "F": 8
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.7312484,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 99534,
-          "direction_decision_tokens": 99534,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 66328,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": 2542695,
-          "cached_input_tokens": 5760,
-          "output_tokens": 108378,
-          "total_tokens": 2651073,
-          "training_tokens": 2204302,
-          "inference_tokens": 446771,
-          "recorded_tokens": {
-            "input_tokens": 2542695,
-            "cached_input_tokens": 5760,
-            "output_tokens": 108378,
-            "total_tokens": 2651073,
-            "training_tokens": 2204302,
-            "inference_tokens": 446771,
-            "direction_decision_tokens": 93542,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 69580,
-            "loo_attribution_tokens": 86454,
-            "other_inference_tokens": 197195,
-            "trading_tokens": 93542
+          "total": 30,
+          "direction_counts": {
+            "LS": 4,
+            "SL": 17,
+            "F": 9
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.98626938,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 93542,
-          "direction_decision_tokens": 93542,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 69580,
-          "loo_attribution_tokens": 86454,
-          "other_inference_tokens": 197195
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": 4341707,
-          "cached_input_tokens": 19584,
-          "output_tokens": 276029,
-          "total_tokens": 4617736,
-          "training_tokens": 4072663,
-          "inference_tokens": 545073,
-          "recorded_tokens": {
-            "input_tokens": 4341707,
-            "cached_input_tokens": 19584,
-            "output_tokens": 276029,
-            "total_tokens": 4617736,
-            "training_tokens": 4072663,
-            "inference_tokens": 545073,
-            "direction_decision_tokens": 110308,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 69560,
-            "loo_attribution_tokens": 286177,
-            "other_inference_tokens": 79028,
-            "trading_tokens": 110308
+          "total": 30,
+          "direction_counts": {
+            "LS": 4,
+            "SL": 19,
+            "F": 7
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.09252428,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 110308,
-          "direction_decision_tokens": 110308,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 69560,
-          "loo_attribution_tokens": 286177,
-          "other_inference_tokens": 79028
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": 8767415,
-          "cached_input_tokens": 104192,
-          "output_tokens": 558120,
-          "total_tokens": 9325535,
-          "training_tokens": 8595953,
-          "inference_tokens": 729582,
-          "recorded_tokens": {
-            "input_tokens": 8767415,
-            "cached_input_tokens": 104192,
-            "output_tokens": 558120,
-            "total_tokens": 9325535,
-            "training_tokens": 8595953,
-            "inference_tokens": 729582,
-            "direction_decision_tokens": 127579,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 69584,
-            "loo_attribution_tokens": 514312,
-            "other_inference_tokens": 18107,
-            "trading_tokens": 127579
+          "total": 30,
+          "direction_counts": {
+            "LS": 3,
+            "SL": 19,
+            "F": 8
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 4.26973379,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 127579,
-          "direction_decision_tokens": 127579,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 69584,
-          "loo_attribution_tokens": 514312,
-          "other_inference_tokens": 18107
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         }
-      ],
-      "tokens_coverage": "complete",
-      "shared_tokens": {
-        "input_tokens": 1258251,
-        "cached_input_tokens": 0,
-        "output_tokens": 157199,
-        "total_tokens": 1415450,
-        "training_tokens": 0,
-        "inference_tokens": 1415450
-      },
-      "shared_tokens_coverage": "complete"
+      ]
     },
     {
       "week_id": "2026-W47",
@@ -7176,294 +6988,207 @@
         "2026-11-20T14:30:00-05:00",
         "2026-11-20T15:30:00-05:00"
       ],
-      "tokens": [
+      "distributions": [
         {
           "model_id": "codex",
-          "input_tokens": 562736,
-          "cached_input_tokens": 0,
-          "output_tokens": 3539,
-          "total_tokens": 566275,
-          "training_tokens": 0,
-          "inference_tokens": 566275,
-          "recorded_tokens": {
-            "input_tokens": 562736,
-            "cached_input_tokens": 0,
-            "output_tokens": 3539,
-            "total_tokens": 566275,
-            "training_tokens": 0,
-            "inference_tokens": 566275,
-            "direction_decision_tokens": 566275,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 566275
+          "total": 30,
+          "direction_counts": {
+            "LS": 30,
+            "SL": 0,
+            "F": 0
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.442176,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 566275,
-          "direction_decision_tokens": 566275,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "AMD",
+                "NVDA"
+              ],
+              "count": 18
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "AMD"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "META",
+                "GOOG"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "AMD"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "NVDA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "META",
+                "AAPL"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "GOOG"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "NVDA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "AMD"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "WMT",
+                "AMD"
+              ],
+              "count": 1
+            }
+          ]
         },
         {
           "model_id": "finmem",
-          "input_tokens": 179490,
-          "cached_input_tokens": 0,
-          "output_tokens": 5279,
-          "total_tokens": 184769,
-          "training_tokens": 0,
-          "inference_tokens": 184769,
-          "recorded_tokens": {
-            "input_tokens": 179490,
-            "cached_input_tokens": 0,
-            "output_tokens": 5279,
-            "total_tokens": 184769,
-            "training_tokens": 0,
-            "inference_tokens": 184769,
-            "direction_decision_tokens": 122939,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 61830,
-            "trading_tokens": 122939
+          "total": 30,
+          "direction_counts": {
+            "LS": 19,
+            "SL": 11,
+            "F": 0
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.06942242,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 122939,
-          "direction_decision_tokens": 122939,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 61830
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira",
-          "input_tokens": 1768564,
-          "cached_input_tokens": 129152,
-          "output_tokens": 99899,
-          "total_tokens": 1868463,
-          "training_tokens": 1580332,
-          "inference_tokens": 288131,
-          "recorded_tokens": {
-            "input_tokens": 1768564,
-            "cached_input_tokens": 129152,
-            "output_tokens": 99899,
-            "total_tokens": 1868463,
-            "training_tokens": 1580332,
-            "inference_tokens": 288131,
-            "direction_decision_tokens": 164923,
-            "pair_reselection_tokens": 11945,
-            "relationship_monitor_tokens": 111263,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 176868
+          "total": 30,
+          "direction_counts": {
+            "LS": 8,
+            "SL": 17,
+            "F": 5
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.8285184,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 176868,
-          "direction_decision_tokens": 164923,
-          "pair_reselection_tokens": 11945,
-          "relationship_monitor_tokens": 111263,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 19
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 11
+            }
+          ]
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": 4987176,
-          "cached_input_tokens": 162048,
-          "output_tokens": 298515,
-          "total_tokens": 5285691,
-          "training_tokens": 4599766,
-          "inference_tokens": 685925,
-          "recorded_tokens": {
-            "input_tokens": 4987176,
-            "cached_input_tokens": 162048,
-            "output_tokens": 298515,
-            "total_tokens": 5285691,
-            "training_tokens": 4599766,
-            "inference_tokens": 685925,
-            "direction_decision_tokens": 149294,
-            "pair_reselection_tokens": 36404,
-            "relationship_monitor_tokens": 109063,
-            "loo_attribution_tokens": 124363,
-            "other_inference_tokens": 266801,
-            "trading_tokens": 185698
+          "total": 30,
+          "direction_counts": {
+            "LS": 9,
+            "SL": 20,
+            "F": 1
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.21137974,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 185698,
-          "direction_decision_tokens": 149294,
-          "pair_reselection_tokens": 36404,
-          "relationship_monitor_tokens": 109063,
-          "loo_attribution_tokens": 124363,
-          "other_inference_tokens": 266801
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 17
+            },
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 13
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": 4838374,
-          "cached_input_tokens": 96128,
-          "output_tokens": 328488,
-          "total_tokens": 5166862,
-          "training_tokens": 4296084,
-          "inference_tokens": 870778,
-          "recorded_tokens": {
-            "input_tokens": 4838374,
-            "cached_input_tokens": 96128,
-            "output_tokens": 328488,
-            "total_tokens": 5166862,
-            "training_tokens": 4296084,
-            "inference_tokens": 870778,
-            "direction_decision_tokens": 180761,
-            "pair_reselection_tokens": 11795,
-            "relationship_monitor_tokens": 116123,
-            "loo_attribution_tokens": 373213,
-            "other_inference_tokens": 188886,
-            "trading_tokens": 192556
+          "total": 30,
+          "direction_counts": {
+            "LS": 10,
+            "SL": 16,
+            "F": 4
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.31491875,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 192556,
-          "direction_decision_tokens": 180761,
-          "pair_reselection_tokens": 11795,
-          "relationship_monitor_tokens": 116123,
-          "loo_attribution_tokens": 373213,
-          "other_inference_tokens": 188886
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 19
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 11
+            }
+          ]
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": 7503258,
-          "cached_input_tokens": 118016,
-          "output_tokens": 501280,
-          "total_tokens": 8004538,
-          "training_tokens": 6956928,
-          "inference_tokens": 1047610,
-          "recorded_tokens": {
-            "input_tokens": 7503258,
-            "cached_input_tokens": 118016,
-            "output_tokens": 501280,
-            "total_tokens": 8004538,
-            "training_tokens": 6956928,
-            "inference_tokens": 1047610,
-            "direction_decision_tokens": 199388,
-            "pair_reselection_tokens": 36427,
-            "relationship_monitor_tokens": 109060,
-            "loo_attribution_tokens": 595363,
-            "other_inference_tokens": 107372,
-            "trading_tokens": 235815
+          "total": 30,
+          "direction_counts": {
+            "LS": 7,
+            "SL": 21,
+            "F": 2
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 3.64955437,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 235815,
-          "direction_decision_tokens": 199388,
-          "pair_reselection_tokens": 36427,
-          "relationship_monitor_tokens": 109060,
-          "loo_attribution_tokens": 595363,
-          "other_inference_tokens": 107372
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 17
+            },
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 13
+            }
+          ]
         }
-      ],
-      "tokens_coverage": "complete",
-      "shared_tokens": {
-        "input_tokens": 1139019,
-        "cached_input_tokens": 0,
-        "output_tokens": 165193,
-        "total_tokens": 1304212,
-        "training_tokens": 0,
-        "inference_tokens": 1304212
-      },
-      "shared_tokens_coverage": "complete"
+      ]
     },
     {
       "week_id": "2026-W48",
@@ -8118,294 +7843,179 @@
         "2026-11-27T11:30:00-05:00",
         "2026-11-27T12:30:00-05:00"
       ],
-      "tokens": [
+      "distributions": [
         {
           "model_id": "codex",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": 0,
-          "inference_tokens": null,
-          "recorded_tokens": {
-            "input_tokens": 236375,
-            "cached_input_tokens": 0,
-            "output_tokens": 1433,
-            "total_tokens": 237808,
-            "training_tokens": 0,
-            "inference_tokens": 237808,
-            "direction_decision_tokens": 237808,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 237808
+          "total": 22,
+          "direction_counts": {
+            "LS": 22,
+            "SL": 0,
+            "F": 0
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "complete",
-            "inference_tokens": "partial",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "partial",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.6052465,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.280935,
-          "trading_tokens": 237808,
-          "direction_decision_tokens": 237808,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": null
+          "pair_counts": [
+            {
+              "symbols": [
+                "NVDA",
+                "AMD"
+              ],
+              "count": 5
+            },
+            {
+              "symbols": [
+                "AMD",
+                "NVDA"
+              ],
+              "count": 4
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "NVDA"
+              ],
+              "count": 3
+            },
+            {
+              "symbols": [
+                "WMT",
+                "NVDA"
+              ],
+              "count": 3
+            },
+            {
+              "symbols": [
+                "AAPL",
+                "NVDA"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "META",
+                "GOOG"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "AMZN"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "WMT",
+                "AMD"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "WMT",
+                "AMZN"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "WMT",
+                "TSLA"
+              ],
+              "count": 1
+            }
+          ]
         },
         {
           "model_id": "finmem",
-          "input_tokens": 81258,
-          "cached_input_tokens": 0,
-          "output_tokens": 2332,
-          "total_tokens": 83590,
-          "training_tokens": 0,
-          "inference_tokens": 83590,
-          "recorded_tokens": {
-            "input_tokens": 81258,
-            "cached_input_tokens": 0,
-            "output_tokens": 2332,
-            "total_tokens": 83590,
-            "training_tokens": 0,
-            "inference_tokens": 83590,
-            "direction_decision_tokens": 51888,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 31702,
-            "trading_tokens": 51888
+          "total": 22,
+          "direction_counts": {
+            "LS": 3,
+            "SL": 10,
+            "F": 9
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.03248437,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 51888,
-          "direction_decision_tokens": 51888,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 31702
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 22
+            }
+          ]
         },
         {
           "model_id": "moira",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": null,
-          "inference_tokens": 110145,
-          "recorded_tokens": {
-            "input_tokens": 2223108,
-            "cached_input_tokens": 170368,
-            "output_tokens": 103559,
-            "total_tokens": 2326667,
-            "training_tokens": 2216522,
-            "inference_tokens": 110145,
-            "direction_decision_tokens": 64742,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 45403,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 64742
+          "total": 22,
+          "direction_counts": {
+            "LS": 7,
+            "SL": 8,
+            "F": 7
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "partial",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.0038272,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.0094936,
-          "trading_tokens": 64742,
-          "direction_decision_tokens": 64742,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 45403,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 22
+            }
+          ]
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": 4902329,
-          "cached_input_tokens": 12032,
-          "output_tokens": 263798,
-          "total_tokens": 5166127,
-          "training_tokens": 4827937,
-          "inference_tokens": 338190,
-          "recorded_tokens": {
-            "input_tokens": 4902329,
-            "cached_input_tokens": 12032,
-            "output_tokens": 263798,
-            "total_tokens": 5166127,
-            "training_tokens": 4827937,
-            "inference_tokens": 338190,
-            "direction_decision_tokens": 58745,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 44082,
-            "loo_attribution_tokens": 61177,
-            "other_inference_tokens": 174186,
-            "trading_tokens": 58745
+          "total": 22,
+          "direction_counts": {
+            "LS": 15,
+            "SL": 6,
+            "F": 1
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.17765561,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 58745,
-          "direction_decision_tokens": 58745,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 44082,
-          "loo_attribution_tokens": 61177,
-          "other_inference_tokens": 174186
+          "pair_counts": [
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 22
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": 3511262,
-          "cached_input_tokens": 19200,
-          "output_tokens": 213478,
-          "total_tokens": 3724740,
-          "training_tokens": 3227713,
-          "inference_tokens": 497027,
-          "recorded_tokens": {
-            "input_tokens": 3511262,
-            "cached_input_tokens": 19200,
-            "output_tokens": 213478,
-            "total_tokens": 3724740,
-            "training_tokens": 3227713,
-            "inference_tokens": 497027,
-            "direction_decision_tokens": 70597,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 47106,
-            "loo_attribution_tokens": 205003,
-            "other_inference_tokens": 174321,
-            "trading_tokens": 70597
+          "total": 22,
+          "direction_counts": {
+            "LS": 7,
+            "SL": 10,
+            "F": 5
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.62296301,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 70597,
-          "direction_decision_tokens": 70597,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 47106,
-          "loo_attribution_tokens": 205003,
-          "other_inference_tokens": 174321
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 22
+            }
+          ]
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": null,
-          "inference_tokens": 421116,
-          "recorded_tokens": {
-            "input_tokens": 7638909,
-            "cached_input_tokens": 11776,
-            "output_tokens": 481669,
-            "total_tokens": 8120578,
-            "training_tokens": 7699462,
-            "inference_tokens": 421116,
-            "direction_decision_tokens": 76797,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 44067,
-            "loo_attribution_tokens": 290017,
-            "other_inference_tokens": 10235,
-            "trading_tokens": 76797
+          "total": 22,
+          "direction_counts": {
+            "LS": 11,
+            "SL": 9,
+            "F": 2
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "partial",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 3.70140532,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.06312519999999999,
-          "trading_tokens": 76797,
-          "direction_decision_tokens": 76797,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 44067,
-          "loo_attribution_tokens": 290017,
-          "other_inference_tokens": 10235
+          "pair_counts": [
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 22
+            }
+          ]
         }
-      ],
-      "tokens_coverage": "partial",
-      "shared_tokens": {
-        "input_tokens": 1102123,
-        "cached_input_tokens": 0,
-        "output_tokens": 134030,
-        "total_tokens": 1236153,
-        "training_tokens": 0,
-        "inference_tokens": 1236153
-      },
-      "shared_tokens_coverage": "complete"
+      ]
     },
     {
       "week_id": "2026-W49",
@@ -9260,294 +8870,200 @@
         "2026-12-04T14:30:00-05:00",
         "2026-12-04T15:30:00-05:00"
       ],
-      "tokens": [
+      "distributions": [
         {
           "model_id": "codex",
-          "input_tokens": 491364,
-          "cached_input_tokens": 0,
-          "output_tokens": 3133,
-          "total_tokens": 494497,
-          "training_tokens": 0,
-          "inference_tokens": 494497,
-          "recorded_tokens": {
-            "input_tokens": 491364,
-            "cached_input_tokens": 0,
-            "output_tokens": 3133,
-            "total_tokens": 494497,
-            "training_tokens": 0,
-            "inference_tokens": 494497,
-            "direction_decision_tokens": 494497,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 494497
+          "total": 30,
+          "direction_counts": {
+            "LS": 30,
+            "SL": 0,
+            "F": 0
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.2596875,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 494497,
-          "direction_decision_tokens": 494497,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "AMD",
+                "NVDA"
+              ],
+              "count": 14
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "NVDA"
+              ],
+              "count": 4
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "NVDA"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "AAPL",
+                "AMD"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "AAPL",
+                "NVDA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "GOOG"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "META"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "TSLA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "META",
+                "GOOG"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "META",
+                "NVDA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "MSFT",
+                "NVDA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "NVDA",
+                "AMD"
+              ],
+              "count": 1
+            }
+          ]
         },
         {
           "model_id": "finmem",
-          "input_tokens": 176635,
-          "cached_input_tokens": 0,
-          "output_tokens": 5948,
-          "total_tokens": 182583,
-          "training_tokens": 0,
-          "inference_tokens": 182583,
-          "recorded_tokens": {
-            "input_tokens": 176635,
-            "cached_input_tokens": 0,
-            "output_tokens": 5948,
-            "total_tokens": 182583,
-            "training_tokens": 0,
-            "inference_tokens": 182583,
-            "direction_decision_tokens": 131638,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 50945,
-            "trading_tokens": 131638
+          "total": 30,
+          "direction_counts": {
+            "LS": 6,
+            "SL": 16,
+            "F": 8
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.07188369,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 131638,
-          "direction_decision_tokens": 131638,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 50945
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira",
-          "input_tokens": 3071997,
-          "cached_input_tokens": 271488,
-          "output_tokens": 132545,
-          "total_tokens": 3204542,
-          "training_tokens": 2927137,
-          "inference_tokens": 277405,
-          "recorded_tokens": {
-            "input_tokens": 3071997,
-            "cached_input_tokens": 271488,
-            "output_tokens": 132545,
-            "total_tokens": 3204542,
-            "training_tokens": 2927137,
-            "inference_tokens": 277405,
-            "direction_decision_tokens": 165461,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 111944,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 0,
-            "trading_tokens": 165461
+          "total": 30,
+          "direction_counts": {
+            "LS": 13,
+            "SL": 13,
+            "F": 4
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.3594244,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 165461,
-          "direction_decision_tokens": 165461,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 111944,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 0
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": 3406282,
-          "cached_input_tokens": 14848,
-          "output_tokens": 152584,
-          "total_tokens": 3558866,
-          "training_tokens": 2912057,
-          "inference_tokens": 646809,
-          "recorded_tokens": {
-            "input_tokens": 3406282,
-            "cached_input_tokens": 14848,
-            "output_tokens": 152584,
-            "total_tokens": 3558866,
-            "training_tokens": 2912057,
-            "inference_tokens": 646809,
-            "direction_decision_tokens": 150033,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 109954,
-            "loo_attribution_tokens": 129852,
-            "other_inference_tokens": 256970,
-            "trading_tokens": 150033
+          "total": 30,
+          "direction_counts": {
+            "LS": 10,
+            "SL": 10,
+            "F": 10
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 1.42053734,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 150033,
-          "direction_decision_tokens": 150033,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 109954,
-          "loo_attribution_tokens": 129852,
-          "other_inference_tokens": 256970
+          "pair_counts": [
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": 6288969,
-          "cached_input_tokens": 89472,
-          "output_tokens": 366715,
-          "total_tokens": 6655684,
-          "training_tokens": 5636203,
-          "inference_tokens": 1019481,
-          "recorded_tokens": {
-            "input_tokens": 6288969,
-            "cached_input_tokens": 89472,
-            "output_tokens": 366715,
-            "total_tokens": 6655684,
-            "training_tokens": 5636203,
-            "inference_tokens": 1019481,
-            "direction_decision_tokens": 180847,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 116757,
-            "loo_attribution_tokens": 439432,
-            "other_inference_tokens": 282445,
-            "trading_tokens": 180847
+          "total": 30,
+          "direction_counts": {
+            "LS": 15,
+            "SL": 9,
+            "F": 6
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.93110615,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 180847,
-          "direction_decision_tokens": 180847,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 116757,
-          "loo_attribution_tokens": 439432,
-          "other_inference_tokens": 282445
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": 4653959,
-          "cached_input_tokens": 14208,
-          "output_tokens": 280153,
-          "total_tokens": 4934112,
-          "training_tokens": 3912241,
-          "inference_tokens": 1021871,
-          "recorded_tokens": {
-            "input_tokens": 4653959,
-            "cached_input_tokens": 14208,
-            "output_tokens": 280153,
-            "total_tokens": 4934112,
-            "training_tokens": 3912241,
-            "inference_tokens": 1021871,
-            "direction_decision_tokens": 198681,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 109961,
-            "loo_attribution_tokens": 618768,
-            "other_inference_tokens": 94461,
-            "trading_tokens": 198681
+          "total": 30,
+          "direction_counts": {
+            "LS": 11,
+            "SL": 12,
+            "F": 7
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 2.22919353,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 198681,
-          "direction_decision_tokens": 198681,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 109961,
-          "loo_attribution_tokens": 618768,
-          "other_inference_tokens": 94461
+          "pair_counts": [
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 30
+            }
+          ]
         }
-      ],
-      "tokens_coverage": "complete",
-      "shared_tokens": {
-        "input_tokens": 977761,
-        "cached_input_tokens": 0,
-        "output_tokens": 153022,
-        "total_tokens": 1130783,
-        "training_tokens": 0,
-        "inference_tokens": 1130783
-      },
-      "shared_tokens_coverage": "complete"
+      ]
     },
     {
       "week_id": "2026-W50",
@@ -10127,294 +9643,207 @@
         "2026-12-11T11:30:00-05:00",
         "2026-12-11T12:30:00-05:00"
       ],
-      "tokens": [
+      "distributions": [
         {
           "model_id": "codex",
-          "input_tokens": 234881,
-          "cached_input_tokens": 0,
-          "output_tokens": 2468,
-          "total_tokens": 237349,
-          "training_tokens": 0,
-          "inference_tokens": 237349,
-          "recorded_tokens": {
-            "input_tokens": 234881,
-            "cached_input_tokens": 0,
-            "output_tokens": 2468,
-            "total_tokens": 237349,
-            "training_tokens": 0,
-            "inference_tokens": 237349,
-            "direction_decision_tokens": 229034,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 8315,
-            "trading_tokens": 229034
+          "total": 19,
+          "direction_counts": {
+            "LS": 14,
+            "SL": 0,
+            "F": 5
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "complete",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "complete"
-          },
-          "estimated_cost_usd": 0.6118480000000001,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": 229034,
-          "direction_decision_tokens": 229034,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 8315
+          "pair_counts": [
+            {
+              "symbols": [
+                "NVDA",
+                "AMD"
+              ],
+              "count": 6
+            },
+            {
+              "symbols": [
+                "AMD",
+                "NVDA"
+              ],
+              "count": 4
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "NVDA"
+              ],
+              "count": 3
+            },
+            {
+              "symbols": [
+                "META",
+                "NVDA"
+              ],
+              "count": 2
+            },
+            {
+              "symbols": [
+                "AMZN",
+                "GOOG"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "META"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "TSLA"
+              ],
+              "count": 1
+            },
+            {
+              "symbols": [
+                "META",
+                "TSLA"
+              ],
+              "count": 1
+            }
+          ]
         },
         {
           "model_id": "finmem",
-          "input_tokens": 137539,
-          "cached_input_tokens": 0,
-          "output_tokens": 3538,
-          "total_tokens": 141077,
-          "training_tokens": 0,
-          "inference_tokens": 141077,
-          "recorded_tokens": {
-            "input_tokens": 137539,
-            "cached_input_tokens": 0,
-            "output_tokens": 3538,
-            "total_tokens": 141077,
-            "training_tokens": 0,
-            "inference_tokens": 141077,
-            "direction_decision_tokens": 99464,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 0,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 41613,
-            "trading_tokens": 99464
+          "total": 19,
+          "direction_counts": {
+            "LS": 2,
+            "SL": 11,
+            "F": 6
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "partial",
-            "pair_reselection_tokens": "complete",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "partial"
-          },
-          "estimated_cost_usd": 0.040144885,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": null,
-          "direction_decision_tokens": null,
-          "pair_reselection_tokens": 0,
-          "relationship_monitor_tokens": 0,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 41613
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 19
+            }
+          ]
         },
         {
           "model_id": "moira",
-          "input_tokens": 3460350,
-          "cached_input_tokens": 297882,
-          "output_tokens": 166196,
-          "total_tokens": 3626546,
-          "training_tokens": 3272175,
-          "inference_tokens": 354371,
-          "recorded_tokens": {
-            "input_tokens": 3460350,
-            "cached_input_tokens": 297882,
-            "output_tokens": 166196,
-            "total_tokens": 3626546,
-            "training_tokens": 3272175,
-            "inference_tokens": 354371,
-            "direction_decision_tokens": 160415,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 138963,
-            "loo_attribution_tokens": 0,
-            "other_inference_tokens": 54993,
-            "trading_tokens": 160415
+          "total": 19,
+          "direction_counts": {
+            "LS": 6,
+            "SL": 10,
+            "F": 3
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "partial",
-            "pair_reselection_tokens": "partial",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "partial"
-          },
-          "estimated_cost_usd": 1.51936809,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": null,
-          "direction_decision_tokens": null,
-          "pair_reselection_tokens": null,
-          "relationship_monitor_tokens": 138963,
-          "loo_attribution_tokens": 0,
-          "other_inference_tokens": 54993
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 14
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 5
+            }
+          ]
         },
         {
           "model_id": "moira2-top1",
-          "input_tokens": 4918622,
-          "cached_input_tokens": 40951,
-          "output_tokens": 278977,
-          "total_tokens": 5197599,
-          "training_tokens": 4635683,
-          "inference_tokens": 561916,
-          "recorded_tokens": {
-            "input_tokens": 4918622,
-            "cached_input_tokens": 40951,
-            "output_tokens": 278977,
-            "total_tokens": 5197599,
-            "training_tokens": 4635683,
-            "inference_tokens": 561916,
-            "direction_decision_tokens": 151386,
-            "pair_reselection_tokens": 7832,
-            "relationship_monitor_tokens": 137509,
-            "loo_attribution_tokens": 118215,
-            "other_inference_tokens": 146974,
-            "trading_tokens": 159218
+          "total": 19,
+          "direction_counts": {
+            "LS": 3,
+            "SL": 8,
+            "F": 8
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "partial",
-            "pair_reselection_tokens": "partial",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "partial"
-          },
-          "estimated_cost_usd": 2.21531464,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": null,
-          "direction_decision_tokens": null,
-          "pair_reselection_tokens": null,
-          "relationship_monitor_tokens": 137509,
-          "loo_attribution_tokens": 118215,
-          "other_inference_tokens": 146974
+          "pair_counts": [
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 9
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "WMT"
+              ],
+              "count": 5
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 5
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
-          "input_tokens": 4308111,
-          "cached_input_tokens": 43597,
-          "output_tokens": 249615,
-          "total_tokens": 4557726,
-          "training_tokens": 3663313,
-          "inference_tokens": 894413,
-          "recorded_tokens": {
-            "input_tokens": 4308111,
-            "cached_input_tokens": 43597,
-            "output_tokens": 249615,
-            "total_tokens": 4557726,
-            "training_tokens": 3663313,
-            "inference_tokens": 894413,
-            "direction_decision_tokens": 168344,
-            "pair_reselection_tokens": 0,
-            "relationship_monitor_tokens": 141143,
-            "loo_attribution_tokens": 368512,
-            "other_inference_tokens": 216414,
-            "trading_tokens": 168344
+          "total": 19,
+          "direction_counts": {
+            "LS": 9,
+            "SL": 10,
+            "F": 0
           },
-          "token_coverage": {
-            "input_tokens": "complete",
-            "cached_input_tokens": "complete",
-            "output_tokens": "complete",
-            "total_tokens": "complete",
-            "training_tokens": "complete",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "partial",
-            "pair_reselection_tokens": "partial",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "partial"
-          },
-          "estimated_cost_usd": 1.93217015,
-          "cost_coverage": "complete",
-          "reserved_cost_usd": 0.0,
-          "trading_tokens": null,
-          "direction_decision_tokens": null,
-          "pair_reselection_tokens": null,
-          "relationship_monitor_tokens": 141143,
-          "loo_attribution_tokens": 368512,
-          "other_inference_tokens": 216414
+          "pair_counts": [
+            {
+              "symbols": [
+                "GOOG",
+                "JPM"
+              ],
+              "count": 14
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 5
+            }
+          ]
         },
         {
           "model_id": "moira2-top5",
-          "input_tokens": null,
-          "cached_input_tokens": null,
-          "output_tokens": null,
-          "total_tokens": null,
-          "training_tokens": null,
-          "inference_tokens": 836676,
-          "recorded_tokens": {
-            "input_tokens": 4364584,
-            "cached_input_tokens": 84989,
-            "output_tokens": 248944,
-            "total_tokens": 4613528,
-            "training_tokens": 3776852,
-            "inference_tokens": 836676,
-            "direction_decision_tokens": 178912,
-            "pair_reselection_tokens": 7860,
-            "relationship_monitor_tokens": 137548,
-            "loo_attribution_tokens": 422856,
-            "other_inference_tokens": 89500,
-            "trading_tokens": 186772
+          "total": 19,
+          "direction_counts": {
+            "LS": 5,
+            "SL": 8,
+            "F": 6
           },
-          "token_coverage": {
-            "input_tokens": "partial",
-            "cached_input_tokens": "partial",
-            "output_tokens": "partial",
-            "total_tokens": "partial",
-            "training_tokens": "partial",
-            "inference_tokens": "complete",
-            "direction_decision_tokens": "partial",
-            "pair_reselection_tokens": "partial",
-            "relationship_monitor_tokens": "complete",
-            "loo_attribution_tokens": "complete",
-            "other_inference_tokens": "complete",
-            "trading_tokens": "partial"
-          },
-          "estimated_cost_usd": 1.9723255,
-          "cost_coverage": "partial",
-          "reserved_cost_usd": 0.021294800000000003,
-          "trading_tokens": null,
-          "direction_decision_tokens": null,
-          "pair_reselection_tokens": null,
-          "relationship_monitor_tokens": 137548,
-          "loo_attribution_tokens": 422856,
-          "other_inference_tokens": 89500
+          "pair_counts": [
+            {
+              "symbols": [
+                "META",
+                "JPM"
+              ],
+              "count": 9
+            },
+            {
+              "symbols": [
+                "GOOG",
+                "WMT"
+              ],
+              "count": 5
+            },
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 5
+            }
+          ]
         }
-      ],
-      "tokens_coverage": "partial",
-      "shared_tokens": {
-        "input_tokens": null,
-        "cached_input_tokens": null,
-        "output_tokens": null,
-        "total_tokens": null,
-        "training_tokens": 0,
-        "inference_tokens": null
-      },
-      "shared_tokens_coverage": "partial"
+      ]
     }
   ],
   "data_status": {
