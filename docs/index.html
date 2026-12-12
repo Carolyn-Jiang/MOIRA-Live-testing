@@ -60,9 +60,13 @@
       <p>Each scenario uses the same decisions, entry prices and exit prices. Only the hedge ratio and trading costs vary.</p></div>
       <div class="method-grid">
         <article><h3>Beta hedging</h3>
-          <p>At each decision, we estimate β by regressing the log price of stock A on the log price of stock B, with an intercept, using the latest 20 observations. We size the two legs at entry to keep total gross exposure at 100% of equity.</p>
-          <p><strong>Beta - w/o fallback</strong> uses |β| shares of B for each share of A, even at extreme values.</p>
-          <p><strong>Beta - w fallback</strong> uses the same ratio from 0.5 through 2.0. Outside that range, the strategy holds one share of B per share of A. Equal share counts can have different dollar values.</p>
+          <p>At each decision, we estimate β by ordinary least squares (OLS) using the latest 20 observations of log prices.</p>
+          <div class="formula"><img src="formula-beta-ols.svg" width="225" alt="Log price of A equals alpha plus beta times the log price of B plus a residual."></div>
+          <p><strong>Beta - w/o fallback</strong> sets β<sub>eff</sub> = |β|, even for extreme values. <strong>Beta - w fallback</strong> applies this rule:</p>
+          <div class="formula"><img src="formula-beta-rule.svg" width="231" alt="With fallback, use absolute beta between 0.5 and 2 inclusive, otherwise use 1."></div>
+          <p>For each share of A held long, we short β<sub>eff</sub> shares of B. We size the position to 100% gross exposure at entry. A 1:1 share ratio can give unequal dollar weights.</p>
+          <div class="formula"><img src="formula-beta-return.svg" width="276" alt="Long A and short B gross return equals the change in A minus effective beta times the change in B, divided by the combined gross entry value."></div>
+          <p>ΔP is the exit price minus the entry price. Reversing the trade (SL) reverses the sign of the gross return.</p>
         </article>
         <article><h3>Net returns and drawdown</h3>
           <p>One basis point (bp) equals 0.01%. Consecutive decisions with the same ordered pair and direction form one position, even overnight or across weeks. We charge once to open and once to close. Continuing the position costs nothing, even if β changes. Switching pairs or reversing direction closes the old position and opens a new one. Going flat only closes the existing position.</p>
