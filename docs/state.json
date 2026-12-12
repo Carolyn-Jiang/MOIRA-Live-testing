@@ -1,8 +1,8 @@
 {
   "schema": "moira.live-testing.website/1",
-  "status": "pending",
+  "status": "live",
   "timezone": "America/New_York",
-  "updated_at": "2026-12-12T10:18:05.305794-05:00",
+  "updated_at": "2026-12-12T16:15:40.798853-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
     "last_release": "2027-05-21T15:30:00-04:00",
@@ -10432,7 +10432,7 @@
     }
   ],
   "data_status": {
-    "published_batches": 158,
+    "published_batches": 172,
     "expected_release_points": 830,
     "last_release_at": "2026-12-11T15:30:00-05:00",
     "coverage": "partial"
