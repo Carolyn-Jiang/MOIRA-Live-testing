@@ -131,7 +131,8 @@ footer,footer a{font-size:14px;line-height:1.6}
 .method-grid article{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,28px)}
 .method-grid p,.fee-guide{font-size:16px;line-height:1.6}
 .method-grid p:last-child{margin-bottom:0}
-.method-grid .formula{background:var(--soft);color:var(--green);padding:12px;border-radius:6px;font-size:15px;font-weight:600}
+.method-grid .formula{background:var(--soft);color:var(--green);padding:20px 12px;border-radius:6px;margin:16px 0}
+.method-grid .formula img{display:block;max-width:100%;height:auto;margin:auto}
 .fee-guide{display:grid;grid-template-columns:auto 1fr}
 .fee-guide>*{margin:0;padding:14px 0;border-top:1px solid var(--line)}
 .fee-guide dt{color:var(--green);font-weight:bold;padding-right:22px}
