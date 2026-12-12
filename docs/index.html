@@ -61,27 +61,27 @@
       <div class="method-grid">
         <article><h3>Beta hedging</h3>
           <p>At each decision, we estimate β by ordinary least squares (OLS) using the latest 20 observations of log prices.</p>
-          <div class="formula"><img src="formula-beta-ols.svg" width="225" alt="Log price of A equals alpha plus beta times the log price of B plus a residual."></div>
+          <div class="formula"><img src="formula-beta-ols.svg?v=2" width="225" alt="Log price of A equals alpha plus beta times the log price of B plus a residual."></div>
           <p><strong>Beta - w/o fallback</strong> sets β<sub>eff</sub> = |β|, even for extreme values. <strong>Beta - w fallback</strong> applies this rule:</p>
-          <div class="formula"><img src="formula-beta-rule.svg" width="231" alt="With fallback, use absolute beta between 0.5 and 2 inclusive, otherwise use 1."></div>
+          <div class="formula"><img src="formula-beta-rule.svg?v=2" width="231" alt="With fallback, use absolute beta between 0.5 and 2 inclusive, otherwise use 1."></div>
           <p>For each share of A held long, we short β<sub>eff</sub> shares of B. We size the position to 100% gross exposure at entry. A 1:1 share ratio can give unequal dollar weights.</p>
-          <div class="formula"><img src="formula-beta-return.svg" width="276" alt="Long A and short B gross return equals the change in A minus effective beta times the change in B, divided by the combined gross entry value."></div>
+          <div class="formula"><img src="formula-beta-return.svg?v=2" width="276" alt="Long A and short B gross return equals the change in A minus effective beta times the change in B, divided by the combined gross entry value."></div>
           <p>ΔP is the exit price minus the entry price. Reversing the trade (SL) reverses the sign of the gross return.</p>
         </article>
         <article><h3>Net returns and drawdown</h3>
           <p>One basis point (bp) equals 0.01%. Consecutive decisions with the same ordered pair and direction form one position, even overnight or across weeks. We charge once to open and once to close. Continuing the position costs nothing, even if β changes. Switching pairs or reversing direction closes the old position and opens a new one. Going flat only closes the existing position.</p>
-          <div class="formula"><img src="formula-net.svg" width="236" alt="Net return equals gross return minus the number of charged sides times the one-way cost in basis points divided by 10,000."></div>
+          <div class="formula"><img src="formula-net.svg?v=2" width="236" alt="Net return equals gross return minus the number of charged sides times the one-way cost in basis points divided by 10,000."></div>
           <p>Here <i>n</i><sub>t</sub> counts charged sides and <i>c</i> is the one-way cost in basis points. At 4 bps per side, holding the same position for three intervals costs 4 bps at entry, 0 at the two shared boundaries and 4 bps at exit.</p>
           <p>Cumulative return (CR) compounds net returns from an initial equity of 1. Maximum drawdown (MDD) is the largest percentage decline from a previous peak across settlement points. Weekly views restart at 1.</p>
         </article>
         <article><h3>Annualized Sharpe</h3>
           <p>We use the last settled net asset value (NAV) of each New York trading day. Daily return is the change from the prior day’s closing NAV. Overnight returns count on the exit date. The first day starts at 1.</p>
-          <div class="formula"><img src="formula-sharpe.svg" width="240" alt="Daily excess return equals daily net return minus the daily risk-free rate. Annualized Sharpe equals mean daily excess return divided by its sample standard deviation, multiplied by the square root of 252."></div>
+          <div class="formula"><img src="formula-sharpe.svg?v=2" width="240" alt="Daily excess return equals daily net return minus the daily risk-free rate. Annualized Sharpe equals mean daily excess return divided by its sample standard deviation, multiplied by the square root of 252."></div>
           <p>For daily excess returns <i>e</i><sub>d</sub>, we use the mean and sample standard deviation across trading days (denominator <i>N</i> − 1). Fewer than two days or negligible variation gives N/A. Annualized estimates can vary widely over short periods.</p>
         </article>
         <article><h3>Risk-free rate (RF)</h3>
           <p>RF represents the return available on a low-risk cash investment. We use the <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month U.S. Treasury yield</a> as the reference for short-term U.S. dollar returns.</p>
-          <div class="formula"><img src="formula-rf.svg" width="325" alt="Daily risk-free rate equals one plus 4.37 percent raised to the power of one over 252, minus one, approximately 0.01697 percent."></div>
+          <div class="formula"><img src="formula-rf.svg?v=2" width="325" alt="Daily risk-free rate equals one plus 4.37 percent raised to the power of one over 252, minus one, approximately 0.01697 percent."></div>
           <p>We hold the annual assumption fixed at 4.37% throughout the test. The dashed chart line compounds that rate over elapsed calendar time on a 365-day basis. Sharpe uses 252 trading days per year.</p>
         </article>
       </div>
