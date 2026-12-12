@@ -51,7 +51,7 @@ export function validateTokens(rows){
 }
 export function validateSharedTokens(row){keys(row,TOKEN_FIELDS);validateTokens(MODEL_REGISTRY.map(model=>({model_id:model.id,...row})));return row}
 export function validateState(state){
-  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','budget']);
+  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','budget','beta_fallback']);
   if(state.schema!=='moira.live-testing.website/1'||!STATUSES.includes(state.status)||state.timezone!=='America/New_York')fail('Wrong public feed protocol');
   keys(state.period,Object.keys(PERIOD));for(const field of Object.keys(PERIOD))if(state.period[field]!==PERIOD[field])fail('Evaluation period changed');
   if(state.updated_at!==null)timestamp(state.updated_at);validateView(state.all_time);if(state.all_time.completed_rounds&&state.updated_at===null)fail('Verified results require a publication timestamp');
@@ -60,6 +60,16 @@ export function validateState(state){
   for(const week of state.weeks){keys(week,['week_id','label','start','end','completed_rounds','rows','series'],['distributions','tokens','tokens_coverage','shared_tokens','shared_tokens_coverage','timestamps']);if(typeof week.week_id!=='string'||!/^\d{4}-W\d{2}$/.test(week.week_id)||weekIds.has(week.week_id))fail('Unique calendar week required');weekIds.add(week.week_id);text(week.label,100);if(timestamp(week.start)>=timestamp(week.end))fail('Invalid reporting week');if(timestamp(week.start)<timestamp('2026-11-02T00:00:00-05:00')||timestamp(week.start)>timestamp(PERIOD.final_settlement))fail('Reporting week outside evaluation period');validateView({completed_rounds:week.completed_rounds,rows:week.rows,series:week.series,...(week.timestamps!==undefined?{timestamps:week.timestamps}:{})});if(week.distributions!==undefined)validateDistributions(week.distributions);else validateTokens(week.tokens);if(week.tokens_coverage!==undefined&&!COVERAGE.includes(week.tokens_coverage))fail('Invalid usage coverage');if(week.shared_tokens!==undefined)validateSharedTokens(week.shared_tokens);if(week.shared_tokens_coverage!==undefined&&!COVERAGE.includes(week.shared_tokens_coverage))fail('Invalid shared usage coverage');total+=week.completed_rounds}
   if(total!==state.all_time.completed_rounds)fail('Weekly settlements must cover the all-time record');
   if(state.all_time.timestamps!==undefined){let offset=0;for(const week of state.weeks){if(!week.completed_rounds)continue;const dates=week.timestamps;if(!dates||dates.some((at,i)=>timestamp(at)!==timestamp(state.all_time.timestamps[offset+i])))fail('Weekly dates must match the same all-time settlement intervals');if(dates.slice(1).some(at=>timestamp(at)<timestamp(week.start)||timestamp(at)>=timestamp(week.end)))fail('Weekly settlements must use their actual New York exit week');offset+=week.completed_rounds}if(state.all_time.timestamps.some(at=>timestamp(at)>timestamp(state.updated_at)))fail('Future settlement dates cannot be published')}else if(state.weeks.some(week=>week.timestamps?.length))fail('Weekly dates require the shared all-time timeline');
+  if(state.beta_fallback!==undefined){
+    const alt=state.beta_fallback;
+    keys(alt,['all_time','weeks']);keys(alt.weeks,[...weekIds]);
+    function checkPair(base,hedged){
+      validateView(hedged);
+      if(base.completed_rounds!==hedged.completed_rounds||JSON.stringify(base.timestamps)!==JSON.stringify(hedged.timestamps))fail('Beta views must share one settlement timeline');
+    }
+    checkPair(state.all_time,alt.all_time);
+    for(const week of state.weeks)checkPair(week,alt.weeks[week.week_id]);
+  }
   if(state.data_status!==undefined){keys(state.data_status,['published_batches','expected_release_points','last_release_at','coverage']);count(state.data_status.published_batches);if(state.data_status.expected_release_points!==null){count(state.data_status.expected_release_points);if(state.data_status.published_batches>state.data_status.expected_release_points)fail('Published batches exceed schedule')};if(state.data_status.last_release_at!==null)timestamp(state.data_status.last_release_at);if(!['pending',...COVERAGE].includes(state.data_status.coverage))fail('Invalid data coverage')}
   if(state.budget!==undefined){keys(state.budget,['month','spent_usd','reserved_usd','warning_usd','limit_usd','status']);if(!/^\d{4}-\d{2}$/.test(state.budget.month)||!['ok','warning','blocked','unavailable'].includes(state.budget.status)||state.budget.warning_usd!==20||state.budget.limit_usd!==100)fail('Invalid monthly budget');for(const field of ['spent_usd','reserved_usd'])if(state.budget[field]!==null){number(state.budget[field]);if(state.budget[field]<0)fail('Negative measured spend')}}
   return state;
@@ -130,10 +140,19 @@ export function renderChart(document,container,legend,view){
   container.append(svg);
 }
 export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.now()}={}){
-  const get=id=>document.getElementById(id);let current=null,viewId='all-time',usageId='',inflight=false;
+  const get=id=>document.getElementById(id);let fallback=false,current=null,viewId='all-time',usageId='',inflight=false;
   function option(value,label){const item=el(document,'option',label);item.value=value;return item}
   function ranking(view){const body=get('rankings');body.replaceChildren();const rows=view.completed_rounds?rankRows(view.rows):MODEL_REGISTRY.map(model=>({model_id:model.id}));for(const [i,row]of rows.entries()){const tr=el(document,'tr');tr.append(el(document,'td',view.completed_rounds?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));for(const field of ['cumulative_return','sharpe_ratio','max_drawdown']){const cell=el(document,'td',view.completed_rounds?(field==='cumulative_return'?formatReturn(row[field]):field==='sharpe_ratio'?formatSharpe(row[field]):formatDrawdown(row[field])):'Awaiting data','number'+(view.completed_rounds?'':' unavailable'));if(view.completed_rounds&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');tr.append(cell)}body.append(tr)}}
-  function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=week||current.all_time;get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} verified settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';ranking(view);renderChart(document,get('return-chart'),get('chart-legend'),view)}
+  function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=fallback?(week?current.beta_fallback.weeks[viewId]:current.beta_fallback.all_time):(week||current.all_time);
+    get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} verified settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';ranking(view);renderChart(document,get('return-chart'),get('chart-legend'),view)}
+  function selectBeta(value){
+    fallback=Boolean(current?.beta_fallback&&value);
+    get('beta-raw')?.setAttribute('aria-pressed',String(!fallback));
+    get('beta-safe')?.setAttribute('aria-pressed',String(fallback));
+    performance();
+  }
+  get('beta-raw')?.addEventListener('click',()=>selectBeta(false));
+  get('beta-safe')?.addEventListener('click',()=>selectBeta(true));
   function usage(){
     const week=current?.weeks.find(week=>week.week_id===usageId);
     const body=get('decision-distribution');
@@ -155,7 +174,8 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     const badge=get('status-badge');badge.textContent=state.status[0].toUpperCase()+state.status.slice(1);badge.dataset.status=state.status;get('updated-at').textContent=state.updated_at?`Updated ${formatNY(state.updated_at)} NY`:'Awaiting first publication';get('feed-status').textContent=state.all_time.completed_rounds?'Verified aggregate results. Views refresh automatically once a minute.':'Waiting for verified results. No illustrative returns are shown.';
     get('next-release').textContent=state.next_release?formatNY(state.next_release.timestamp):state.status==='finished'?'Evaluation complete':'Awaiting schedule';get('session-label').textContent=state.next_release?.session_label||'The next market session will be confirmed by the data publisher.';get('session-note').textContent=state.next_release?.note||'Exchange holidays and session changes follow the published calendar.';
     const data=state.data_status;get('published-batches').textContent=data?`${data.published_batches.toLocaleString('en-US')}${data.expected_release_points===null?'':` / ${data.expected_release_points.toLocaleString('en-US')}`}`:'Unavailable';get('latest-release').textContent=data?.last_release_at?`${formatNY(data.last_release_at)} NY`:'Awaiting publication';get('coverage-status').textContent=data?data.coverage[0].toUpperCase()+data.coverage.slice(1):'Unavailable';
-    performance();usage();clock()}
+    if(get('beta-switch'))get('beta-switch').hidden=!state.beta_fallback;
+    selectBeta(fallback);usage();clock()}
   async function refresh(){if(inflight)return;inflight=true;try{const response=await fetcher(feedUrl,{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('Feed unavailable');const next=validateState(await response.json());if(current&&((current.updated_at&&(!next.updated_at||timestamp(next.updated_at)<timestamp(current.updated_at)))||next.all_time.completed_rounds<current.all_time.completed_rounds))throw Error('Older publication rejected');render(next)}catch{get('feed-status').textContent=current?'The latest publication is unavailable. Showing the last verified aggregate results.':'Verified results are temporarily unavailable. No returns have been inferred.';if(!current){ranking({completed_rounds:0});usage();clock()}}finally{inflight=false}}
   get('performance-view').addEventListener('change',event=>{viewId=event.target.value;performance()});get('usage-week').addEventListener('change',event=>{usageId=event.target.value;usage()});
   return {refresh,clock,render:state=>render(validateState(state))};

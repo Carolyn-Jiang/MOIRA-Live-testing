@@ -10,7 +10,7 @@ const initial=()=>({schema:'moira.live-testing.website/1',status:'pending',timez
       cached_input_tokens:null,output_tokens:null,total_tokens:null,training_tokens:null,inference_tokens:null})),tokens_coverage:'unavailable'}],
   data_status:{published_batches:0,expected_release_points:null,last_release_at:null,coverage:'unavailable'}});
 function verified(){const state=initial();state.status='live';state.updated_at='2026-11-02T12:31:00-05:00';state.next_release={timestamp:'2026-11-02T12:30:00-05:00',session_label:'NYSE regular session',note:'Next scheduled data publication. Exchange holidays follow the verified calendar.'};const series=MODEL_REGISTRY.map((model,i)=>({model_id:model.id,points:[{step:0,equity:1},{step:1,equity:1+(i-2)/100},{step:2,equity:1+(i-1)/100}]}));const view={completed_rounds:2,rows:series.map(row=>({model_id:row.model_id,...metrics(row.points)})),series,timestamps:['2026-11-02T10:30:00-05:00','2026-11-02T11:30:00-05:00','2026-11-02T12:30:00-05:00']};state.all_time=structuredClone(view);Object.assign(state.weeks[0],structuredClone(view));state.weeks[0].tokens_coverage='partial';state.weeks[0].tokens[1]={model_id:'finmem',input_tokens:120,cached_input_tokens:20,output_tokens:30,total_tokens:150,training_tokens:0,inference_tokens:150,estimated_cost_usd:.01,cost_coverage:'complete'};state.data_status={published_batches:3,expected_release_points:850,last_release_at:'2026-11-02T11:30:00-05:00',coverage:'partial'};state.budget={month:'2026-11',spent_usd:1.25,reserved_usd:.1,warning_usd:20,limit_usd:100,status:'ok'};return state}
-function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','token-usage','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
+function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['beta-switch','beta-raw','beta-safe','decision-distribution','status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','token-usage','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
 
 test('initial feed is an honest pending six-model roster without invented performance or usage',()=>{const state=initial();assert.equal(validateState(state),state);assert.equal(state.status,'pending');assert.deepEqual(state.all_time,{completed_rounds:0,rows:[],series:[]});assert.ok(state.weeks[0].tokens.every(row=>Object.entries(row).filter(([key])=>key!=='model_id').every(([,value])=>value===null)));assert.equal(MODEL_REGISTRY.length,6);assert.deepEqual(MODEL_REGISTRY.map(model=>model.id),['codex','finmem','moira','moira2-top1','moira2-top3','moira2-top5']);assert.equal(MODEL_REGISTRY[0].backbone,'gpt-6.1-sol');assert.ok(MODEL_REGISTRY.slice(1).every(model=>model.backbone==='gpt-4.1-mini'))});
 
@@ -224,4 +224,33 @@ test('risk-free path compounds by elapsed time and resets for each view',()=>{
   assert.equal(path.attributes['stroke-dasharray'],'7 5');
   assert.ok(path.children[0].textContent.includes(((1.0437**(67/8760)-1)*100).toFixed(3)+'%'));
   assert.equal(nodes.get('chart-legend').children.length,7);
+});
+
+test('Beta switch keeps the selected period and updates rankings and paths together',()=>{
+  const state=JSON.parse(readFileSync(new URL('../docs/state.json',import.meta.url)));
+  const {nodes,document}=fakeDocument(),dashboard=createDashboard(document);
+  const check=(view,safe)=>{
+    assert.equal(nodes.get(safe?'beta-safe':'beta-raw').attributes['aria-pressed'],'true');
+    const ranked=rankRows(view.rows);
+    const trs=nodes.get('rankings').children;
+    assert.deepEqual(trs.map(tr=>tr.children[2].textContent),ranked.map(row=>formatReturn(row.cumulative_return)));
+    const chart=document.createElement('div');
+    renderChart(document,chart,document.createElement('ul'),view);
+    const lines=node=>node.children[0].children.filter(n=>n.tagName==='polyline').map(n=>n.attributes.points);
+    assert.deepEqual(lines(nodes.get('return-chart')),lines(chart));
+  };
+  dashboard.render(state);
+  check(state.all_time,false);
+  nodes.get('beta-safe').events.click();
+  check(state.beta_fallback.all_time,true);
+  for(const week of state.weeks.filter(w=>w.completed_rounds)){
+    nodes.get('performance-view').events.change({target:{value:week.week_id}});
+    dashboard.render(state);
+    check(state.beta_fallback.weeks[week.week_id],true);
+    nodes.get('beta-raw').events.click();
+    check(week,false);
+    nodes.get('beta-safe').events.click();
+  }
+  state.beta_fallback.all_time.rows[0].cumulative_return+=1;
+  assert.throws(()=>validateState(state));
 });

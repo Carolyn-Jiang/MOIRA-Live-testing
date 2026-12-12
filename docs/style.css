@@ -114,3 +114,10 @@ footer,footer a{font-size:14px;line-height:1.6}
 .usage-table dt{color:var(--muted)}
 .usage-table dd{margin:0;white-space:nowrap}
 .usage-table td{vertical-align:top}
+
+.beta-switch:not([hidden]){display:inline-flex;max-width:100%;margin:0 0 10px}
+.beta-switch button{font-size:clamp(12px,3.5vw,14px);font-weight:700;padding:10px clamp(7px,3vw,16px);color:var(--green);background:white;border:1px solid var(--green);cursor:pointer;border-radius:5px 0 0 5px}
+.beta-switch button+button{border-radius:0 5px 5px 0;margin-left:-1px}
+.beta-switch button[aria-pressed=true]{color:white;background:var(--green)}
+.beta-switch button[aria-pressed=false]:hover{background:var(--soft)}
+.beta-switch button:focus-visible{position:relative;outline:2px solid var(--gold);outline-offset:2px;z-index:1}
