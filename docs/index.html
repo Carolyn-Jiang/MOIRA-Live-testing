@@ -7,7 +7,7 @@
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for six financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261212-math">
-  <script type="module" src="app.js?v=20261212-costs"></script>
+  <script type="module" src="app.js?v=20261212-close"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -42,12 +42,13 @@
       </label></div>
       <p id="feed-status" class="feed-status" role="status" aria-live="polite">Waiting for verified results. No illustrative returns are shown.</p>
       <div class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Model legend"></ul></div>
+      <h3 id="board-date" aria-live="polite">Leaderboard</h3>
       <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Model ranking by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / variant</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
       <p class="method-note">Ranked by annualized Sharpe using daily net returns and a 4.37% annual risk-free rate. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
     </section>
 
     <section id="usage" class="section" aria-labelledby="usage-heading">
-      <div class="section-heading"><h2 id="usage-heading">Weekly decisions</h2></div>
+      <div class="section-heading"><div><p class="eyebrow">02 / ACTION DISTRIBUTION</p><h2 id="usage-heading">Weekly decisions</h2></div></div>
       <div class="usage-controls"><label for="usage-week">New York reporting week<select id="usage-week"></select></label><p id="usage-status" class="muted"></p></div>
       <div class="table-panel"><table><caption class="sr-only">Accepted decisions by model, direction and ordered pair</caption>
       <thead><tr><th>Model</th><th>Decisions</th><th>LS</th><th>SL</th><th>Flat</th><th>Ordered pairs</th></tr></thead>
@@ -72,7 +73,7 @@
           <p>One basis point (bp) equals 0.01%. Consecutive decisions with the same ordered pair and direction form one position, even overnight or across weeks. We charge once to open and once to close. Continuing the position costs nothing, even if β changes. Switching pairs or reversing direction closes the old position and opens a new one. Going flat only closes the existing position.</p>
           <div class="formula"><img src="formula-net.svg?v=2" width="236" alt="Net return equals gross return minus the number of charged sides times the one-way cost in basis points divided by 10,000."></div>
           <p>Here <i>n</i><sub>t</sub> counts charged sides and <i>c</i> is the one-way cost in basis points. At 4 bps per side, holding the same position for three intervals costs 4 bps at entry, 0 at the two shared boundaries and 4 bps at exit.</p>
-          <p>Cumulative return (CR) compounds net returns from an initial equity of 1. Maximum drawdown (MDD) is the largest percentage decline from a previous peak across settlement points. Weekly views restart at 1.</p>
+          <p>Cumulative return (CR) compounds net returns from an initial equity of 1. Maximum drawdown (MDD) is the largest percentage decline from a previous peak across daily closing NAVs. Weekly views restart at 1.</p>
         </article>
         <article><h3>Annualized Sharpe</h3>
           <p>We use the last settled net asset value (NAV) of each New York trading day. Daily return is the change from the prior day’s closing NAV. Overnight returns count on the exit date. The first day starts at 1.</p>
@@ -93,6 +94,15 @@
         <dt>8 bps</dt><dd><strong>Small orders.</strong> A $1–$2 minimum commission can materially increase the effective rate on a $1,000–$2,000 order. For example, $1 on $1,250 equals 8 bps.</dd>
         <dt>15 bps</dt><dd><strong>Stress test.</strong> Simulates volatile conditions near the open or close, or short sales in less liquid small- and mid-cap stocks.</dd>
       </dl>
+    </section>
+    <section class="section" id="updates" aria-labelledby="updates-heading">
+      <div class="section-heading"><div><p class="eyebrow">05 / UPDATE SCHEDULE</p><h2 id="updates-heading">When results update</h2></div>
+        <p>All times follow New York local time. Both schedules cover two Beta modes and five one-way cost settings, for ten scenarios.</p></div>
+      <dl class="fee-guide">
+        <dt>Intraday</dt><dd><strong>Return curves.</strong> At each data release, all ten curves incorporate newly verified settlements. The leaderboard stays at the previous close, so its cumulative return can differ from the latest point on the chart.</dd>
+        <dt>16:00 NY</dt><dd><strong>Daily leaderboard.</strong> Each trading day, including shortened sessions, we compound the day’s settled net returns into a single daily return. We update cumulative return, annualized Sharpe and maximum drawdown for all ten scenarios using closing NAVs. Weekly action counts refresh at the same time.</dd>
+      </dl>
+      <p class="method-note">On shortened sessions we use the last scheduled settlement. No extra trade or quote is taken at 16:00. If the final settlement is unverified, the previous leaderboard remains visible. No updates are scheduled on market holidays.</p>
     </section>
   </main>
   <footer class="wrap"><span>MOIRA Live Testing</span><p>Six models. One transparent record.</p><a href="#top">Back to top ↑</a></footer>

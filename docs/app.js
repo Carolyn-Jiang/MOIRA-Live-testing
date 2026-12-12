@@ -53,6 +53,20 @@ export function costView(state,week,safe,bps){
   const rows=series.map(({model_id,points})=>({model_id,...dailyMetrics(points,days)}));
   return {...base,series,rows};
 }
+export function closingView(state,week,safe,bps){
+  const board=state.closing_board;
+  if(!board)return state.cost_paths?{completed_rounds:0,rows:[]}:costView(state,week,safe,bps);
+  const curves=board.paths[safe?'fallback':'raw'][bps];
+  const ids=board.dates.map((_,i)=>i).filter(i=>!week||
+    (timestamp(board.dates[i])>=timestamp(week.start)&&timestamp(board.dates[i])<timestamp(week.end)));
+  if(!ids.length)return {completed_rounds:0,rows:[]};
+  const rows=IDS.map(model_id=>{
+    const path=curves[model_id],initial=ids[0]?path[ids[0]-1]:1;
+    const points=[{equity:1},...ids.map(i=>({equity:path[i]/initial}))];
+    return {model_id,...dailyMetrics(points,[null,...ids])};
+  });
+  return {completed_rounds:ids.length,rows,through:board.dates[ids.at(-1)]};
+}
 export function validateView(view,annual=false){
   keys(view,['completed_rounds','rows','series'],['timestamps']);count(view.completed_rounds);
   if(view.timestamps!==undefined){if(!Array.isArray(view.timestamps)||view.timestamps.length!==(view.completed_rounds?view.completed_rounds+1:0))fail('One actual date per equity point required');let previous=-Infinity;for(const value of view.timestamps){const at=timestamp(value);if(at<=previous||at<timestamp(PERIOD.start)||at>timestamp(PERIOD.final_settlement))fail('Actual settlement dates must increase within the evaluation period');previous=at}}
@@ -81,7 +95,7 @@ export function validateTokens(rows){
 }
 export function validateSharedTokens(row){keys(row,TOKEN_FIELDS);validateTokens(MODEL_REGISTRY.map(model=>({model_id:model.id,...row})));return row}
 export function validateState(state){
-  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','budget','beta_fallback','cost_paths']);
+  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','budget','beta_fallback','cost_paths','closing_board']);
   if(state.schema!=='moira.live-testing.website/1'||!STATUSES.includes(state.status)||state.timezone!=='America/New_York')fail('Wrong public feed protocol');
   keys(state.period,Object.keys(PERIOD));for(const field of Object.keys(PERIOD))if(state.period[field]!==PERIOD[field])fail('Evaluation period changed');
   if(state.updated_at!==null)timestamp(state.updated_at);validateView(state.all_time,!!state.cost_paths);if(state.all_time.completed_rounds&&state.updated_at===null)fail('Verified results require a publication timestamp');
@@ -109,6 +123,24 @@ export function validateState(state){
         keys(curves,IDS);
         for(const curve of Object.values(curves)){
           if(!Array.isArray(curve)||curve.length!==total+1||curve[0]!==1||curve.some(v=>!Number.isFinite(v)||v<=0))fail('Invalid net equity path');
+        }
+      }
+    }
+  }
+  if(state.closing_board!==undefined){
+    const {dates,paths}=state.closing_board;
+    keys(state.closing_board,['dates','paths']);keys(paths,['raw','fallback']);
+    if(!Array.isArray(dates)||!dates.length||dates.length>total)fail('Missing daily closes');
+    const days=new Set(state.all_time.timestamps.slice(1).map(tradingDay));
+    for(const [i,d] of dates.entries()){
+      if(!/T16:00:00-0[45]:00$/.test(d)||!days.has(tradingDay(d))||timestamp(d)>timestamp(state.updated_at)||(i&&timestamp(d)<=timestamp(dates[i-1])))fail('Invalid close date');
+    }
+    for(const scenarios of Object.values(paths)){
+      keys(scenarios,['0','1','4','8','15']);
+      for(const curves of Object.values(scenarios)){
+        keys(curves,IDS);
+        for(const path of Object.values(curves)){
+          if(!Array.isArray(path)||path.length!==dates.length||path.some(v=>!Number.isFinite(v)||v<=0))fail('Invalid daily NAV');
         }
       }
     }
@@ -187,7 +219,10 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
   function option(value,label){const item=el(document,'option',label);item.value=value;return item}
   function ranking(view){const body=get('rankings');body.replaceChildren();const rows=view.completed_rounds?rankRows(view.rows):MODEL_REGISTRY.map(model=>({model_id:model.id}));for(const [i,row]of rows.entries()){const tr=el(document,'tr');tr.append(el(document,'td',view.completed_rounds?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));for(const field of ['cumulative_return','sharpe_ratio','max_drawdown']){const cell=el(document,'td',view.completed_rounds?(field==='cumulative_return'?formatReturn(row[field]):field==='sharpe_ratio'?formatSharpe(row[field]):formatDrawdown(row[field])):'Awaiting data','number'+(view.completed_rounds?'':' unavailable'));if(view.completed_rounds&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');tr.append(cell)}body.append(tr)}}
   function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=costView(current,week,fallback,bps);
-    get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} verified settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';ranking(view);renderChart(document,get('return-chart'),get('chart-legend'),view)}
+    get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} verified settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';const board=closingView(current,week,fallback,bps);
+    ranking(board);
+    if(get('board-date'))get('board-date').textContent=board.through?'Leaderboard · '+formatNY(board.through)+' NY':'Leaderboard · Awaiting the first close for this period';
+    renderChart(document,get('return-chart'),get('chart-legend'),view)}
   function selectBeta(value){
     fallback=Boolean(current?.beta_fallback&&value);
     get('beta-raw')?.setAttribute('aria-pressed',String(!fallback));

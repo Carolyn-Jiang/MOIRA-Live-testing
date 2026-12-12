@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {costView,riskFreeReturn,MODEL_REGISTRY,PERIOD,feedUrl,validateState,validateView,validateTokens,validateSharedTokens,metrics,rankRows,formatReturn,formatSharpe,formatDrawdown,formatTokens,formatTokenField,formatEstimatedCost,formatNY,renderChart,createDashboard} from '../docs/app.js';
+import {closingView,costView,riskFreeReturn,MODEL_REGISTRY,PERIOD,feedUrl,validateState,validateView,validateTokens,validateSharedTokens,metrics,rankRows,formatReturn,formatSharpe,formatDrawdown,formatTokens,formatTokenField,formatEstimatedCost,formatNY,renderChart,createDashboard} from '../docs/app.js';
 
 const initial=()=>({schema:'moira.live-testing.website/1',status:'pending',timezone:'America/New_York',updated_at:null,
   period:structuredClone(PERIOD),next_release:null,all_time:{completed_rounds:0,rows:[],series:[]},
@@ -269,7 +269,7 @@ test('one-way costs refresh both chart and annualized ranks across periods and B
         selector.events.change({target:{value:String(fee)}});
         const view=costView(state,week,safe,fee);
         const trs=nodes.get('rankings').children;
-        assert.deepEqual(trs.map(row=>row.children[3].textContent),rankRows(view.rows).map(row=>formatSharpe(row.sharpe_ratio)));
+        assert.deepEqual(trs.map(row=>row.children[3].textContent),rankRows(closingView(state,week,safe,fee).rows).map(row=>formatSharpe(row.sharpe_ratio)));
         const chart=document.createElement('div');
         renderChart(document,chart,document.createElement('ul'),view);
         assert.deepEqual(nodes.get('return-chart').children[0].children.map(n=>n.attributes.points),chart.children[0].children.map(n=>n.attributes.points));
@@ -280,4 +280,18 @@ test('one-way costs refresh both chart and annualized ranks across periods and B
   assert.equal(selector.value,'15');
   state.cost_paths['4'].raw.codex[1]=-1;
   assert.throws(()=>validateState(state));
+});
+test('intraday curve changes leave all ten closing boards frozen and daily drawdown uses closes',()=>{
+  const state=JSON.parse(readFileSync(new URL('../docs/state.json',import.meta.url)));
+  for(const safe of [true,false])for(const fee of [0,1,4,8,15]){
+    const board=closingView(state,null,safe,fee);
+    const path=state.closing_board.paths[safe?'fallback':'raw'][fee].codex;
+    const peakSeries=[1,...path].map(equity=>({equity}));
+    assert.equal(board.rows.find(r=>r.model_id==='codex').max_drawdown,metrics(peakSeries).max_drawdown);
+    const base=safe?state.beta_fallback:state;
+    if(fee)state.cost_paths[fee][safe?'fallback':'raw'].codex.push(1.2);
+    else base.all_time.series[0].points.push({step:171,equity:1.2});
+    assert.deepEqual(closingView(state,null,safe,fee),board);
+  }
+  assert.equal(closingView(state,{start:'2027-05-24T00:00:00-04:00',end:'2027-05-31T00:00:00-04:00'},true,4).rows.length,0);
 });
