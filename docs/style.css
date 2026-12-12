@@ -121,3 +121,17 @@ footer,footer a{font-size:14px;line-height:1.6}
 .beta-switch button[aria-pressed=true]{color:white;background:var(--green)}
 .beta-switch button[aria-pressed=false]:hover{background:var(--soft)}
 .beta-switch button:focus-visible{position:relative;outline:2px solid var(--gold);outline-offset:2px;z-index:1}
+
+.scenario-controls,.cost-control{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scenario-controls{margin-bottom:12px}
+.scenario-controls .beta-switch{margin:0}
+.cost-control{gap:8px;font-weight:700;font-size:14px}
+.cost-control select{min-width:100px;padding:9px 12px;font-size:14px}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:18px;margin-bottom:32px}
+.method-grid article{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,28px)}
+.method-grid p,.fee-guide{font-size:16px;line-height:1.6}
+.method-grid p:last-child{margin-bottom:0}
+.method-grid .formula{background:var(--soft);color:var(--green);padding:12px;border-radius:6px;font-size:15px;font-weight:600}
+.fee-guide{display:grid;grid-template-columns:auto 1fr}
+.fee-guide>*{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.fee-guide dt{color:var(--green);font-weight:bold;padding-right:22px}

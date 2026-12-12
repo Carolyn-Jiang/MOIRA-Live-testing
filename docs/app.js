@@ -24,14 +24,44 @@ export function timestamp(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2
 function sameModels(rows){if(rows.length!==IDS.length||new Set(rows.map(row=>row.model_id)).size!==IDS.length||rows.some(row=>!BY_ID.has(row.model_id)))fail('All six distinct registered models are required')}
 function near(a,b){return Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a),Math.abs(b))}
 export function metrics(points){const returns=points.slice(1).map((point,i)=>point.equity/points[i].equity-1),mean=returns.reduce((a,b)=>a+b,0)/returns.length;const variance=returns.length>1?returns.reduce((sum,value)=>sum+(value-mean)**2,0)/(returns.length-1):0,deviation=Math.sqrt(variance),scale=Math.max(0,...returns.map(Math.abs));let peak=1,drawdown=0;for(const point of points){peak=Math.max(peak,point.equity);drawdown=Math.max(drawdown,1-point.equity/peak)}return {cumulative_return:points.at(-1).equity-1,sharpe_ratio:deviation>Math.max(1e-15,scale*1e-12)?mean/deviation:null,max_drawdown:drawdown}}
-export function validateView(view){
+const tradingDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const tradingDay=at=>tradingDate.format(timestamp(at));
+function dailyMetrics(points,days){
+  const result=metrics(points);
+  const excess=[];
+  let previous=1;
+  for(let i=1;i<points.length;i++){
+    if(days[i]===days[i+1])continue;
+    excess.push(points[i].equity/previous-(1+riskFreeRate)**(1/252));
+    previous=points[i].equity;
+  }
+  const mean=excess.reduce((a,b)=>a+b,0)/excess.length;
+  const sd=excess.length>1?Math.sqrt(excess.reduce((a,b)=>a+(b-mean)**2,0)/(excess.length-1)):0;
+  result.sharpe_ratio=sd>1e-14?mean*Math.sqrt(252)/sd:null;
+  return result;
+}
+export function costView(state,week,safe,bps){
+  const base=safe?(week?state.beta_fallback.weeks[week.week_id]:state.beta_fallback.all_time):(week||state.all_time);
+  if(!bps||!base.completed_rounds)return base;
+  const paths=state.cost_paths[bps][safe?'fallback':'raw'];
+  const start=week?state.all_time.timestamps.indexOf(base.timestamps[0]):0;
+  const days=base.timestamps.map(tradingDay);
+  const series=IDS.map(model_id=>{
+    const curve=paths[model_id];
+    return {model_id,points:days.map((_,step)=>({step,equity:curve[start+step]/curve[start]}))};
+  });
+  const rows=series.map(({model_id,points})=>({model_id,...dailyMetrics(points,days)}));
+  return {...base,series,rows};
+}
+export function validateView(view,annual=false){
   keys(view,['completed_rounds','rows','series'],['timestamps']);count(view.completed_rounds);
   if(view.timestamps!==undefined){if(!Array.isArray(view.timestamps)||view.timestamps.length!==(view.completed_rounds?view.completed_rounds+1:0))fail('One actual date per equity point required');let previous=-Infinity;for(const value of view.timestamps){const at=timestamp(value);if(at<=previous||at<timestamp(PERIOD.start)||at>timestamp(PERIOD.final_settlement))fail('Actual settlement dates must increase within the evaluation period');previous=at}}
   if(!Array.isArray(view.rows)||!Array.isArray(view.series))fail('Verified rows and paths required');
   if(view.completed_rounds===0){if(view.rows.length||view.series.length)fail('No returns before verified settlement');return view}
   sameModels(view.rows);sameModels(view.series);
   for(const row of view.rows){keys(row,['model_id','cumulative_return','sharpe_ratio','max_drawdown']);number(row.cumulative_return);number(row.max_drawdown);if(row.cumulative_return<=-1||row.max_drawdown<0||row.max_drawdown>=1)fail('Invalid return or nonnegative drawdown');if(row.sharpe_ratio!==null)number(row.sharpe_ratio)}
-  for(const series of view.series){keys(series,['model_id','points']);if(!Array.isArray(series.points)||series.points.length!==view.completed_rounds+1)fail('Each completed interval needs an equity point');for(const [i,point]of series.points.entries()){keys(point,['step','equity']);if(point.step!==i)fail('Consecutive local settlement steps required');number(point.equity);if(point.equity<=0||(i===0&&point.equity!==1))fail('Every view starts at equity one')};const actual=metrics(series.points),row=view.rows.find(row=>row.model_id===series.model_id);for(const field of ['cumulative_return','max_drawdown'])if(!near(row[field],actual[field]))fail('Metrics differ from the published aggregate path');if((actual.sharpe_ratio===null)!==(row.sharpe_ratio===null)||(actual.sharpe_ratio!==null&&!near(actual.sharpe_ratio,row.sharpe_ratio)))fail('Sharpe differs from completed interval returns')}
+  const days=annual?view.timestamps.map(tradingDay):null;
+  for(const series of view.series){keys(series,['model_id','points']);if(!Array.isArray(series.points)||series.points.length!==view.completed_rounds+1)fail('Each completed interval needs an equity point');for(const [i,point]of series.points.entries()){keys(point,['step','equity']);if(point.step!==i)fail('Consecutive local settlement steps required');number(point.equity);if(point.equity<=0||(i===0&&point.equity!==1))fail('Every view starts at equity one')};const actual=annual?dailyMetrics(series.points,days):metrics(series.points),row=view.rows.find(row=>row.model_id===series.model_id);for(const field of ['cumulative_return','max_drawdown'])if(!near(row[field],actual[field]))fail('Metrics differ from the published aggregate path');if((actual.sharpe_ratio===null)!==(row.sharpe_ratio===null)||(actual.sharpe_ratio!==null&&!near(actual.sharpe_ratio,row.sharpe_ratio)))fail('Sharpe differs from completed interval returns')}
   return view;
 }
 export function validateTokens(rows){
@@ -51,24 +81,37 @@ export function validateTokens(rows){
 }
 export function validateSharedTokens(row){keys(row,TOKEN_FIELDS);validateTokens(MODEL_REGISTRY.map(model=>({model_id:model.id,...row})));return row}
 export function validateState(state){
-  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','budget','beta_fallback']);
+  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','budget','beta_fallback','cost_paths']);
   if(state.schema!=='moira.live-testing.website/1'||!STATUSES.includes(state.status)||state.timezone!=='America/New_York')fail('Wrong public feed protocol');
   keys(state.period,Object.keys(PERIOD));for(const field of Object.keys(PERIOD))if(state.period[field]!==PERIOD[field])fail('Evaluation period changed');
-  if(state.updated_at!==null)timestamp(state.updated_at);validateView(state.all_time);if(state.all_time.completed_rounds&&state.updated_at===null)fail('Verified results require a publication timestamp');
+  if(state.updated_at!==null)timestamp(state.updated_at);validateView(state.all_time,!!state.cost_paths);if(state.all_time.completed_rounds&&state.updated_at===null)fail('Verified results require a publication timestamp');
   if(state.next_release!==null){keys(state.next_release,['timestamp','session_label','note']);const at=timestamp(state.next_release.timestamp);if(at<timestamp(PERIOD.start)||at>timestamp(PERIOD.last_release))fail('Next release outside evaluation period');text(state.next_release.session_label);text(state.next_release.note,1500)}
   if(!Array.isArray(state.weeks))fail('Weekly views required');const weekIds=new Set();let total=0;
-  for(const week of state.weeks){keys(week,['week_id','label','start','end','completed_rounds','rows','series'],['distributions','tokens','tokens_coverage','shared_tokens','shared_tokens_coverage','timestamps']);if(typeof week.week_id!=='string'||!/^\d{4}-W\d{2}$/.test(week.week_id)||weekIds.has(week.week_id))fail('Unique calendar week required');weekIds.add(week.week_id);text(week.label,100);if(timestamp(week.start)>=timestamp(week.end))fail('Invalid reporting week');if(timestamp(week.start)<timestamp('2026-11-02T00:00:00-05:00')||timestamp(week.start)>timestamp(PERIOD.final_settlement))fail('Reporting week outside evaluation period');validateView({completed_rounds:week.completed_rounds,rows:week.rows,series:week.series,...(week.timestamps!==undefined?{timestamps:week.timestamps}:{})});if(week.distributions!==undefined)validateDistributions(week.distributions);else validateTokens(week.tokens);if(week.tokens_coverage!==undefined&&!COVERAGE.includes(week.tokens_coverage))fail('Invalid usage coverage');if(week.shared_tokens!==undefined)validateSharedTokens(week.shared_tokens);if(week.shared_tokens_coverage!==undefined&&!COVERAGE.includes(week.shared_tokens_coverage))fail('Invalid shared usage coverage');total+=week.completed_rounds}
+  for(const week of state.weeks){keys(week,['week_id','label','start','end','completed_rounds','rows','series'],['distributions','tokens','tokens_coverage','shared_tokens','shared_tokens_coverage','timestamps']);if(typeof week.week_id!=='string'||!/^\d{4}-W\d{2}$/.test(week.week_id)||weekIds.has(week.week_id))fail('Unique calendar week required');weekIds.add(week.week_id);text(week.label,100);if(timestamp(week.start)>=timestamp(week.end))fail('Invalid reporting week');if(timestamp(week.start)<timestamp('2026-11-02T00:00:00-05:00')||timestamp(week.start)>timestamp(PERIOD.final_settlement))fail('Reporting week outside evaluation period');validateView({completed_rounds:week.completed_rounds,rows:week.rows,series:week.series,...(week.timestamps!==undefined?{timestamps:week.timestamps}:{})},!!state.cost_paths);if(week.distributions!==undefined)validateDistributions(week.distributions);else validateTokens(week.tokens);if(week.tokens_coverage!==undefined&&!COVERAGE.includes(week.tokens_coverage))fail('Invalid usage coverage');if(week.shared_tokens!==undefined)validateSharedTokens(week.shared_tokens);if(week.shared_tokens_coverage!==undefined&&!COVERAGE.includes(week.shared_tokens_coverage))fail('Invalid shared usage coverage');total+=week.completed_rounds}
   if(total!==state.all_time.completed_rounds)fail('Weekly settlements must cover the all-time record');
   if(state.all_time.timestamps!==undefined){let offset=0;for(const week of state.weeks){if(!week.completed_rounds)continue;const dates=week.timestamps;if(!dates||dates.some((at,i)=>timestamp(at)!==timestamp(state.all_time.timestamps[offset+i])))fail('Weekly dates must match the same all-time settlement intervals');if(dates.slice(1).some(at=>timestamp(at)<timestamp(week.start)||timestamp(at)>=timestamp(week.end)))fail('Weekly settlements must use their actual New York exit week');offset+=week.completed_rounds}if(state.all_time.timestamps.some(at=>timestamp(at)>timestamp(state.updated_at)))fail('Future settlement dates cannot be published')}else if(state.weeks.some(week=>week.timestamps?.length))fail('Weekly dates require the shared all-time timeline');
   if(state.beta_fallback!==undefined){
     const alt=state.beta_fallback;
     keys(alt,['all_time','weeks']);keys(alt.weeks,[...weekIds]);
     function checkPair(base,hedged){
-      validateView(hedged);
+      validateView(hedged,!!state.cost_paths);
       if(base.completed_rounds!==hedged.completed_rounds||JSON.stringify(base.timestamps)!==JSON.stringify(hedged.timestamps))fail('Beta views must share one settlement timeline');
     }
     checkPair(state.all_time,alt.all_time);
     for(const week of state.weeks)checkPair(week,alt.weeks[week.week_id]);
+  }
+  if(state.cost_paths!==undefined){
+    if(!state.beta_fallback)fail('Missing Beta results');
+    keys(state.cost_paths,['1','4','8','15']);
+    for(const scenarios of Object.values(state.cost_paths)){
+      keys(scenarios,['raw','fallback']);
+      for(const curves of Object.values(scenarios)){
+        keys(curves,IDS);
+        for(const curve of Object.values(curves)){
+          if(!Array.isArray(curve)||curve.length!==total+1||curve[0]!==1||curve.some(v=>!Number.isFinite(v)||v<=0))fail('Invalid net equity path');
+        }
+      }
+    }
   }
   if(state.data_status!==undefined){keys(state.data_status,['published_batches','expected_release_points','last_release_at','coverage']);count(state.data_status.published_batches);if(state.data_status.expected_release_points!==null){count(state.data_status.expected_release_points);if(state.data_status.published_batches>state.data_status.expected_release_points)fail('Published batches exceed schedule')};if(state.data_status.last_release_at!==null)timestamp(state.data_status.last_release_at);if(!['pending',...COVERAGE].includes(state.data_status.coverage))fail('Invalid data coverage')}
   if(state.budget!==undefined){keys(state.budget,['month','spent_usd','reserved_usd','warning_usd','limit_usd','status']);if(!/^\d{4}-\d{2}$/.test(state.budget.month)||!['ok','warning','blocked','unavailable'].includes(state.budget.status)||state.budget.warning_usd!==20||state.budget.limit_usd!==100)fail('Invalid monthly budget');for(const field of ['spent_usd','reserved_usd'])if(state.budget[field]!==null){number(state.budget[field]);if(state.budget[field]<0)fail('Negative measured spend')}}
@@ -140,10 +183,10 @@ export function renderChart(document,container,legend,view){
   container.append(svg);
 }
 export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.now()}={}){
-  const get=id=>document.getElementById(id);let fallback=false,current=null,viewId='all-time',usageId='',inflight=false;
+  const get=id=>document.getElementById(id);let bps=0,fallback=false,current=null,viewId='all-time',usageId='',inflight=false;
   function option(value,label){const item=el(document,'option',label);item.value=value;return item}
   function ranking(view){const body=get('rankings');body.replaceChildren();const rows=view.completed_rounds?rankRows(view.rows):MODEL_REGISTRY.map(model=>({model_id:model.id}));for(const [i,row]of rows.entries()){const tr=el(document,'tr');tr.append(el(document,'td',view.completed_rounds?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));for(const field of ['cumulative_return','sharpe_ratio','max_drawdown']){const cell=el(document,'td',view.completed_rounds?(field==='cumulative_return'?formatReturn(row[field]):field==='sharpe_ratio'?formatSharpe(row[field]):formatDrawdown(row[field])):'Awaiting data','number'+(view.completed_rounds?'':' unavailable'));if(view.completed_rounds&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');tr.append(cell)}body.append(tr)}}
-  function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=fallback?(week?current.beta_fallback.weeks[viewId]:current.beta_fallback.all_time):(week||current.all_time);
+  function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=costView(current,week,fallback,bps);
     get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} verified settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';ranking(view);renderChart(document,get('return-chart'),get('chart-legend'),view)}
   function selectBeta(value){
     fallback=Boolean(current?.beta_fallback&&value);
@@ -151,6 +194,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     get('beta-safe')?.setAttribute('aria-pressed',String(fallback));
     performance();
   }
+  get('fee-bps')?.addEventListener('change',event=>{bps=Number(event.target.value);performance()});
   get('beta-raw')?.addEventListener('click',()=>selectBeta(false));
   get('beta-safe')?.addEventListener('click',()=>selectBeta(true));
   function usage(){
@@ -175,6 +219,8 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     get('next-release').textContent=state.next_release?formatNY(state.next_release.timestamp):state.status==='finished'?'Evaluation complete':'Awaiting schedule';get('session-label').textContent=state.next_release?.session_label||'The next market session will be confirmed by the data publisher.';get('session-note').textContent=state.next_release?.note||'Exchange holidays and session changes follow the published calendar.';
     const data=state.data_status;get('published-batches').textContent=data?`${data.published_batches.toLocaleString('en-US')}${data.expected_release_points===null?'':` / ${data.expected_release_points.toLocaleString('en-US')}`}`:'Unavailable';get('latest-release').textContent=data?.last_release_at?`${formatNY(data.last_release_at)} NY`:'Awaiting publication';get('coverage-status').textContent=data?data.coverage[0].toUpperCase()+data.coverage.slice(1):'Unavailable';
     if(get('beta-switch'))get('beta-switch').hidden=!state.beta_fallback;
+    if(!state.cost_paths)bps=0;
+    if(get('fee-bps')){get('fee-bps').disabled=!state.cost_paths;get('fee-bps').value=String(bps)}
     selectBeta(fallback);usage();clock()}
   async function refresh(){if(inflight)return;inflight=true;try{const response=await fetcher(feedUrl,{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('Feed unavailable');const next=validateState(await response.json());if(current&&((current.updated_at&&(!next.updated_at||timestamp(next.updated_at)<timestamp(current.updated_at)))||next.all_time.completed_rounds<current.all_time.completed_rounds))throw Error('Older publication rejected');render(next)}catch{get('feed-status').textContent=current?'The latest publication is unavailable. Showing the last verified aggregate results.':'Verified results are temporarily unavailable. No returns have been inferred.';if(!current){ranking({completed_rounds:0});usage();clock()}}finally{inflight=false}}
   get('performance-view').addEventListener('change',event=>{viewId=event.target.value;performance()});get('usage-week').addEventListener('change',event=>{usageId=event.target.value;usage()});
