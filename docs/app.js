@@ -97,19 +97,36 @@ function validateDistributions(rows){
   });
 }
 function svgEl(document,tag,attributes={},textValue){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attributes))node.setAttribute(key,String(value));if(textValue!==undefined)node.textContent=textValue;return node}
+const riskFreeRate=0.0437;
+export const riskFreeReturn=elapsedMs=>Math.expm1(Math.log1p(riskFreeRate)*elapsedMs/(365*86400000));
+
 export function renderChart(document,container,legend,view){
   legend.replaceChildren();container.replaceChildren();
   if(!view.completed_rounds||!view.timestamps){const empty=el(document,'div',undefined,'chart-empty');empty.append(el(document,'span','↗','empty-glyph'),el(document,'p',view.completed_rounds?'Verified settlement dates are not available yet.':'The first verified return path will appear here.'),el(document,'small','Each line will use dated, completed settlement observations.'));container.append(empty);return}
-  const width=Math.max(320,Math.min(1080,container.clientWidth||1080)),height=340,left=65,right=20,top=25,bottom=48,values=view.series.flatMap(series=>series.points.map(point=>(point.equity-1)*100));let lo=Math.min(0,...values),hi=Math.max(0,...values);const pad=Math.max((hi-lo)*.12,.1);lo-=pad;hi+=pad;
-  const times=view.timestamps.map(timestamp),first=times[0],last=times.at(-1),x=at=>left+(at-first)/(last-first)*(width-left-right),y=value=>top+(hi-value)/(hi-lo)*(height-top-bottom);
-  const svg=svgEl(document,'svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-labelledby':'return-path-title return-path-description'});svg.append(svgEl(document,'title',{id:'return-path-title'},'Verified cumulative return paths'),svgEl(document,'desc',{id:'return-path-description'},`Six model variants across ${view.completed_rounds} completed settlement intervals, from ${formatNY(first)} to ${formatNY(last)} New York time. The horizontal axis uses actual settlement dates. All paths start at zero percent.`));
+  const times=view.timestamps.map(timestamp),first=times[0],last=times.at(-1);
+  const benchmark=times.map(at=>riskFreeReturn(at-first)*100);
+  const width=Math.max(320,Math.min(1080,container.clientWidth||1080)),height=340,left=65,right=20,top=25,bottom=48,values=view.series.flatMap(series=>series.points.map(point=>(point.equity-1)*100));let lo=Math.min(0,...values),hi=Math.max(0,...values,...benchmark);const pad=Math.max((hi-lo)*.12,.1);lo-=pad;hi+=pad;
+  const x=at=>left+(at-first)/(last-first)*(width-left-right),y=value=>top+(hi-value)/(hi-lo)*(height-top-bottom);
+  const svg=svgEl(document,'svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-labelledby':'return-path-title return-path-description'});svg.append(svgEl(document,'title',{id:'return-path-title'},'Verified cumulative return paths'),svgEl(document,'desc',{id:'return-path-description'},`Six model variants across ${view.completed_rounds} completed settlement intervals, from ${formatNY(first)} to ${formatNY(last)} New York time. The horizontal axis uses actual settlement dates. All paths start at zero percent. The dashed line shows a 4.37% effective annual risk-free return.`));
   for(let i=0;i<=4;i++){const value=lo+(hi-lo)*i/4,at=y(value);svg.append(svgEl(document,'line',{x1:left,x2:width-right,y1:at,y2:at,stroke:'#e3e9e2','stroke-width':1}),svgEl(document,'text',{x:left-10,y:at+5,'text-anchor':'end',fill:'#667a73','font-size':14},`${value.toFixed(1)}%`))}
-  svg.append(svgEl(document,'line',{x1:left,x2:width-right,y1:y(0),y2:y(0),stroke:'#9aa99e','stroke-width':1,'stroke-dasharray':'4 4'}));
+  svg.append(svgEl(document,'line',{x1:left,x2:width-right,y1:y(0),y2:y(0),stroke:'#9aa99e','stroke-width':1}));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}),year=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}),date=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',...(year.format(first)!==year.format(last)?{year:'numeric'}:{})});
   const days=[...new Map(times.map(at=>[day.format(at),at])).values()],limit=Math.max(2,Math.min(6,Math.floor((width-left-right)/100))),candidates=days.length===1?[(first+last)/2]:days.map((at,i)=>i===0?first:i===days.length-1?last:at),ticks=[...new Set(Array.from({length:Math.min(limit,candidates.length)},(_,i)=>candidates[Math.round(i*(candidates.length-1)/Math.max(1,Math.min(limit,candidates.length)-1))]))];
   let previousX=-Infinity;for(const [i,at]of ticks.entries()){const position=x(at);if(i>0&&i<ticks.length-1&&(position-previousX<85||x(last)-position<85))continue;const label=svgEl(document,'text',{x:position,y:height-24,'text-anchor':i===0&&ticks.length>1?'start':i===ticks.length-1&&ticks.length>1?'end':'middle',fill:'#667a73','font-size':14,'data-axis':'date'},date.format(at));label.append(svgEl(document,'title',{},formatNY(at)+' NY'));svg.append(label);previousX=position}
   svg.append(svgEl(document,'text',{x:(left+width-right)/2,y:height-4,'text-anchor':'middle',fill:'#667a73','font-size':13},'Settlement date (New York)'));
   for(const model of MODEL_REGISTRY){const series=view.series.find(row=>row.model_id===model.id),line=svgEl(document,'polyline',{points:series.points.map(point=>`${x(times[point.step]).toFixed(3)},${y((point.equity-1)*100).toFixed(3)}`).join(' '),fill:'none',stroke:model.color,'stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'});line.append(svgEl(document,'title',{},`${model.name}: ${formatReturn(series.points.at(-1).equity-1)}`));svg.append(line);const item=el(document,'li'),key=el(document,'span',undefined,'legend-key');key.style.background=model.color;key.setAttribute('aria-hidden','true');item.append(key,el(document,'span',model.name));legend.append(item)}
+  const label='Risk-free (4.37% p.a.)',color='#334155';
+  const baseline=svgEl(document,'path',{
+    d:benchmark.map((v,i)=>(i?'L':'M')+x(times[i]).toFixed(3)+' '+y(v).toFixed(3)).join(' '),
+    fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':'7 5','vector-effect':'non-scaling-stroke'
+  });
+  baseline.append(svgEl(document,'title',{},label+' · '+benchmark.at(-1).toFixed(3)+'% cumulative'));
+  svg.append(baseline);
+  const item=el(document,'li'),key=el(document,'span',undefined,'legend-key');
+  key.style.background='repeating-linear-gradient(to right, '+color+' 0 7px, transparent 7px 12px)';
+  key.setAttribute('aria-hidden','true');
+  item.append(key,el(document,'span',label));
+  legend.append(item);
   container.append(svg);
 }
 export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.now()}={}){
