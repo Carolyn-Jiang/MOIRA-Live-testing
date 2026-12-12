@@ -10437,14 +10437,6 @@
     "last_release_at": "2026-12-11T15:30:00-05:00",
     "coverage": "partial"
   },
-  "budget": {
-    "month": "2026-12",
-    "spent_usd": 13.530945835,
-    "reserved_usd": 0.3721128,
-    "warning_usd": 20,
-    "limit_usd": 100,
-    "status": "ok"
-  },
   "beta_fallback": {
     "all_time": {
       "completed_rounds": 170,
@@ -29897,5 +29889,6 @@
         }
       }
     }
-  }
+  },
+  "settlement_published_at": "2026-12-11T15:51:18.614562-05:00"
 }
