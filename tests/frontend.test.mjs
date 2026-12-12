@@ -9,7 +9,7 @@ const initial=()=>({schema:'moira.live-testing.website/1',status:'pending',timez
     completed_rounds:0,rows:[],series:[],distributions:MODEL_REGISTRY.map(model=>({model_id:model.id,total:0,direction_counts:{LS:0,SL:0,F:0},pair_counts:[]}))}],
   data_status:{published_batches:0,expected_release_points:null,last_release_at:null,coverage:'unavailable'}});
 function verified(){const state=initial();state.status='live';state.updated_at='2026-11-02T12:31:00-05:00';state.next_release={timestamp:'2026-11-02T12:30:00-05:00',session_label:'NYSE regular session',note:'Next scheduled data publication. Exchange holidays follow the verified calendar.'};const series=MODEL_REGISTRY.map((model,i)=>({model_id:model.id,points:[{step:0,equity:1},{step:1,equity:1+(i-2)/100},{step:2,equity:1+(i-1)/100}]}));const view={completed_rounds:2,rows:series.map(row=>({model_id:row.model_id,...metrics(row.points)})),series,timestamps:['2026-11-02T10:30:00-05:00','2026-11-02T11:30:00-05:00','2026-11-02T12:30:00-05:00']};state.all_time=structuredClone(view);Object.assign(state.weeks[0],structuredClone(view));state.data_status={published_batches:3,expected_release_points:850,last_release_at:'2026-11-02T11:30:00-05:00',coverage:'partial'};return state}
-function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['fee-bps','beta-switch','beta-raw','beta-safe','decision-distribution','status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
+function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['fee-bps','beta-switch','beta-raw','beta-safe','beta-equal','decision-distribution','status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
 
 test('initial feed is an honest pending six-model roster without invented performance or usage',()=>{const state=initial();assert.equal(validateState(state),state);assert.equal(state.status,'pending');assert.deepEqual(state.all_time,{completed_rounds:0,rows:[],series:[]});assert.ok(state.weeks[0].distributions.every(row=>row.total===0));assert.equal(MODEL_REGISTRY.length,6);assert.deepEqual(MODEL_REGISTRY.map(model=>model.id),['codex','finmem','moira','moira2-top1','moira2-top3','moira2-top5']);assert.equal(MODEL_REGISTRY[0].backbone,'gpt-6.1-sol');assert.ok(MODEL_REGISTRY.slice(1).every(model=>model.backbone==='gpt-4.1-mini'))});
 
@@ -151,8 +151,8 @@ test('one-way costs refresh both chart and annualized ranks across periods and B
   dashboard.render(state);
   const selector=nodes.get('fee-bps');
   assert.equal(selector.value,'0');
-  for(const safe of [false,true]){
-    nodes.get(safe?'beta-safe':'beta-raw').events.click();
+  for(const safe of [false,true,'equal']){
+    nodes.get(safe==='equal'?'beta-equal':safe?'beta-safe':'beta-raw').events.click();
     for(const week of [null,...state.weeks.filter(w=>w.completed_rounds)]){
       nodes.get('performance-view').events.change({target:{value:week?.week_id||'all-time'}});
       for(const fee of [0,1,4,8,15]){
@@ -171,15 +171,15 @@ test('one-way costs refresh both chart and annualized ranks across periods and B
   state.cost_paths['4'].raw.codex[1]=-1;
   assert.throws(()=>validateState(state));
 });
-test('intraday curve changes leave all ten closing boards frozen and daily drawdown uses closes',()=>{
+test('intraday curve changes leave all 15 closing boards frozen and daily drawdown uses closes',()=>{
   const state=JSON.parse(readFileSync(new URL('../docs/state.json',import.meta.url)));
-  for(const safe of [true,false])for(const fee of [0,1,4,8,15]){
+  for(const safe of [true,false,'equal'])for(const fee of [0,1,4,8,15]){
     const board=closingView(state,null,safe,fee);
-    const path=state.closing_board.paths[safe?'fallback':'raw'][fee].codex;
+    const path=state.closing_board.paths[safe==='equal'?'equal':safe?'fallback':'raw'][fee].codex;
     const peakSeries=[1,...path].map(equity=>({equity}));
     assert.equal(board.rows.find(r=>r.model_id==='codex').max_drawdown,metrics(peakSeries).max_drawdown);
-    const base=safe?state.beta_fallback:state;
-    if(fee)state.cost_paths[fee][safe?'fallback':'raw'].codex.push(1.2);
+    const base=safe==='equal'?state.no_beta:safe?state.beta_fallback:state;
+    if(fee)state.cost_paths[fee][safe==='equal'?'equal':safe?'fallback':'raw'].codex.push(1.2);
     else base.all_time.series[0].points.push({step:171,equity:1.2});
     assert.deepEqual(closingView(state,null,safe,fee),board);
   }

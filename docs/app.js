@@ -37,9 +37,10 @@ function dailyMetrics(points,days){
   return result;
 }
 export function costView(state,week,safe,bps){
-  const base=safe?(week?state.beta_fallback.weeks[week.week_id]:state.beta_fallback.all_time):(week||state.all_time);
+  const alt=safe==='equal'?state.no_beta:safe?state.beta_fallback:null;
+  const base=alt?(week?alt.weeks[week.week_id]:alt.all_time):(week||state.all_time);
   if(!bps||!base.completed_rounds)return base;
-  const paths=state.cost_paths[bps][safe?'fallback':'raw'];
+  const paths=state.cost_paths[bps][safe==='equal'?'equal':safe?'fallback':'raw'];
   const start=week?state.all_time.timestamps.indexOf(base.timestamps[0]):0;
   const days=base.timestamps.map(tradingDay);
   const series=IDS.map(model_id=>{
@@ -52,7 +53,7 @@ export function costView(state,week,safe,bps){
 export function closingView(state,week,safe,bps){
   const board=state.closing_board;
   if(!board)return state.cost_paths?{completed_rounds:0,rows:[]}:costView(state,week,safe,bps);
-  const curves=board.paths[safe?'fallback':'raw'][bps];
+  const curves=board.paths[safe==='equal'?'equal':safe?'fallback':'raw'][bps];
   const ids=board.dates.map((_,i)=>i).filter(i=>!week||
     (timestamp(board.dates[i])>=timestamp(week.start)&&timestamp(board.dates[i])<timestamp(week.end)));
   if(!ids.length)return {completed_rounds:0,rows:[]};
@@ -75,7 +76,7 @@ export function validateView(view,annual=false){
   return view;
 }
 export function validateState(state){
-  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','settlement_published_at','beta_fallback','cost_paths','closing_board']);
+  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','settlement_published_at','beta_fallback','no_beta','cost_paths','closing_board']);
   if(state.schema!=='moira.live-testing.website/1'||!STATUSES.includes(state.status)||state.timezone!=='America/New_York')fail('Wrong public feed protocol');
   keys(state.period,Object.keys(PERIOD));for(const field of Object.keys(PERIOD))if(state.period[field]!==PERIOD[field])fail('Evaluation period changed');
   if(state.updated_at!==null)timestamp(state.updated_at);validateView(state.all_time,!!state.cost_paths);if(state.all_time.completed_rounds&&state.updated_at===null)fail('Verified results require a publication timestamp');
@@ -84,8 +85,8 @@ export function validateState(state){
   for(const week of state.weeks){keys(week,['week_id','label','start','end','completed_rounds','rows','series'],['distributions','timestamps']);if(typeof week.week_id!=='string'||!/^\d{4}-W\d{2}$/.test(week.week_id)||weekIds.has(week.week_id))fail('Unique calendar week required');weekIds.add(week.week_id);text(week.label,100);if(timestamp(week.start)>=timestamp(week.end))fail('Invalid reporting week');if(timestamp(week.start)<timestamp('2026-11-02T00:00:00-05:00')||timestamp(week.start)>timestamp(PERIOD.final_settlement))fail('Reporting week outside evaluation period');validateView({completed_rounds:week.completed_rounds,rows:week.rows,series:week.series,...(week.timestamps!==undefined?{timestamps:week.timestamps}:{})},!!state.cost_paths);validateDistributions(week.distributions);total+=week.completed_rounds}
   if(total!==state.all_time.completed_rounds)fail('Weekly settlements must cover the all-time record');
   if(state.all_time.timestamps!==undefined){let offset=0;for(const week of state.weeks){if(!week.completed_rounds)continue;const dates=week.timestamps;if(!dates||dates.some((at,i)=>timestamp(at)!==timestamp(state.all_time.timestamps[offset+i])))fail('Weekly dates must match the same all-time settlement intervals');if(dates.slice(1).some(at=>timestamp(at)<timestamp(week.start)||timestamp(at)>=timestamp(week.end)))fail('Weekly settlements must use their actual New York exit week');offset+=week.completed_rounds}if(state.all_time.timestamps.some(at=>timestamp(at)>timestamp(state.updated_at)))fail('Future settlement dates cannot be published')}else if(state.weeks.some(week=>week.timestamps?.length))fail('Weekly dates require the shared all-time timeline');
-  if(state.beta_fallback!==undefined){
-    const alt=state.beta_fallback;
+  for(const alt of [state.beta_fallback,state.no_beta]){
+    if(alt===undefined)continue;
     keys(alt,['all_time','weeks']);keys(alt.weeks,[...weekIds]);
     function checkPair(base,hedged){
       validateView(hedged,!!state.cost_paths);
@@ -95,10 +96,10 @@ export function validateState(state){
     for(const week of state.weeks)checkPair(week,alt.weeks[week.week_id]);
   }
   if(state.cost_paths!==undefined){
-    if(!state.beta_fallback)fail('Missing Beta results');
+    if(!state.beta_fallback||!state.no_beta)fail('Missing Beta results');
     keys(state.cost_paths,['1','4','8','15']);
     for(const scenarios of Object.values(state.cost_paths)){
-      keys(scenarios,['raw','fallback']);
+      keys(scenarios,['raw','fallback','equal']);
       for(const curves of Object.values(scenarios)){
         keys(curves,IDS);
         for(const curve of Object.values(curves)){
@@ -109,7 +110,7 @@ export function validateState(state){
   }
   if(state.closing_board!==undefined){
     const {dates,paths}=state.closing_board;
-    keys(state.closing_board,['dates','paths']);keys(paths,['raw','fallback']);
+    keys(state.closing_board,['dates','paths']);keys(paths,['raw','fallback','equal']);
     if(!Array.isArray(dates)||!dates.length||dates.length>total)fail('Missing daily closes');
     const days=new Set(state.all_time.timestamps.slice(1).map(tradingDay));
     for(const [i,d] of dates.entries()){
@@ -204,12 +205,14 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     if(get('board-date'))get('board-date').textContent=board.through?'Leaderboard · '+formatNY(board.through)+' NY':'Leaderboard · Awaiting the first close for this period';
     renderChart(document,get('return-chart'),get('chart-legend'),view)}
   function selectBeta(value){
-    fallback=Boolean(current?.beta_fallback&&value);
+    fallback=current?.beta_fallback?value:false;
     get('beta-raw')?.setAttribute('aria-pressed',String(!fallback));
-    get('beta-safe')?.setAttribute('aria-pressed',String(fallback));
+    get('beta-safe')?.setAttribute('aria-pressed',String(fallback===true));
+    get('beta-equal')?.setAttribute('aria-pressed',String(fallback==='equal'));
     performance();
   }
   get('fee-bps')?.addEventListener('change',event=>{bps=Number(event.target.value);performance()});
+  get('beta-equal')?.addEventListener('click',()=>selectBeta('equal'));
   get('beta-raw')?.addEventListener('click',()=>selectBeta(false));
   get('beta-safe')?.addEventListener('click',()=>selectBeta(true));
   function usage(){
