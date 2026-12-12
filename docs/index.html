@@ -65,8 +65,9 @@
           <p><strong>Beta - w fallback</strong> uses the same ratio from 0.5 through 2.0. Outside that range, the strategy holds one share of B per share of A. Equal share counts can have different dollar values.</p>
         </article>
         <article><h3>Net returns and drawdown</h3>
-          <p>One basis point (bp) equals 0.01%. Each non-flat decision pays the selected cost once at entry and once at exit. A flat decision pays nothing. At 4 bps per side, one round trip costs 0.08% of equity.</p>
-          <p class="formula">Net return = gross return − 2 × bps / 10,000</p>
+          <p>One basis point (bp) equals 0.01%. Consecutive decisions with the same ordered pair and direction form one position, even overnight or across weeks. We charge once to open and once to close. Continuing the position costs nothing, even if β changes. Switching pairs or reversing direction closes the old position and opens a new one. Going flat only closes the existing position.</p>
+          <p class="formula">Net return = gross return − charged sides × bps / 10,000</p>
+          <p>At 4 bps per side, holding the same position for three intervals costs 4 bps at entry, 0 at the two shared boundaries and 4 bps at exit.</p>
           <p>Cumulative return (CR) compounds net returns from an initial equity of 1. Maximum drawdown (MDD) is the largest percentage decline from a previous peak across settlement points. Weekly views restart at 1.</p>
         </article>
         <article><h3>Annualized Sharpe</h3>
