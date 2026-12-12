@@ -196,7 +196,7 @@ export function renderChart(document,container,legend,view){
   container.append(svg);
 }
 export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.now()}={}){
-  const get=id=>document.getElementById(id);let bps=0,fallback=false,current=null,viewId='all-time',usageId='',inflight=false;
+  const get=id=>document.getElementById(id);let bps=0,fallback=true,current=null,viewId='all-time',usageId='',inflight=false;
   function option(value,label){const item=el(document,'option',label);item.value=value;return item}
   function ranking(view){const body=get('rankings');body.replaceChildren();const rows=view.completed_rounds?rankRows(view.rows):MODEL_REGISTRY.map(model=>({model_id:model.id}));for(const [i,row]of rows.entries()){const tr=el(document,'tr');tr.append(el(document,'td',view.completed_rounds?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));for(const field of ['cumulative_return','sharpe_ratio','max_drawdown']){const cell=el(document,'td',view.completed_rounds?(field==='cumulative_return'?formatReturn(row[field]):field==='sharpe_ratio'?formatSharpe(row[field]):formatDrawdown(row[field])):'Awaiting data','number'+(view.completed_rounds?'':' unavailable'));if(view.completed_rounds&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');tr.append(cell)}body.append(tr)}}
   function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=costView(current,week,fallback,bps);

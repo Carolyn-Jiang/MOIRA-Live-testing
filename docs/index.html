@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for six financial agent variants.">
   <title>MOIRA Live Testing</title>
-  <link rel="stylesheet" href="style.css?v=20261212-equal">
-  <script type="module" src="app.js?v=20261212-equal"></script>
+  <link rel="stylesheet" href="style.css?v=20261212-grid">
+  <script type="module" src="app.js?v=20261212-grid"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -31,8 +31,8 @@
       <div class="view-controls"><label for="performance-view">Evaluation view<select id="performance-view"><option value="all-time">All time</option></select></label><div class="view-meta"><strong id="view-label">All time</strong><span id="settlement-count">No verified settlements yet</span></div><p id="updated-at" class="muted">Awaiting settlement publication</p></div>
       <div class="scenario-controls">
       <div id="beta-switch" class="beta-switch" role="group" aria-label="Beta hedging" hidden>
-        <button id="beta-raw" type="button" aria-pressed="true">Beta - w/o fallback</button>
-        <button id="beta-safe" type="button" aria-pressed="false">Beta - w fallback</button>
+        <button id="beta-safe" type="button" aria-pressed="true">Beta - w fallback</button>
+        <button id="beta-raw" type="button" aria-pressed="false">Beta - w/o fallback</button>
         <button id="beta-equal" type="button" aria-pressed="false">No-Beta</button>
       </div>
       <label class="cost-control">One-way cost
@@ -61,17 +61,18 @@
       <div class="section-heading"><div><p class="eyebrow">04 / METHODOLOGY</p><h2 id="method-title">How we score each strategy</h2></div>
       <p>Each scenario uses the same decisions, entry prices and exit prices. Only the hedge ratio and trading costs vary.</p></div>
       <div class="method-grid">
-        <article><h3>Position sizing</h3>
-          <p><strong>No-Beta</strong> allocates half the gross exposure to each leg. For a long A / short B position, the gross return is half the difference between their percentage returns.</p>
-          <div class="formula"><math display="block"><msub><mi>R</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>A</mi></msub><mo>−</mo><msub><mi>r</mi><mi>B</mi></msub></mrow><mn>2</mn></mfrac></math></div>
-          <h3>Beta hedging</h3>
+        <article><h3>Beta hedging</h3>
           <p>At each decision, we estimate β by ordinary least squares (OLS) using the latest 20 observations of log prices.</p>
           <div class="formula"><img src="formula-beta-ols.svg?v=2" width="225" alt="Log price of A equals alpha plus beta times the log price of B plus a residual."></div>
-          <p><strong>Beta - w/o fallback</strong> sets β<sub>eff</sub> = |β|, even for extreme values. <strong>Beta - w fallback</strong> applies this rule:</p>
+          <p><strong>Beta - w fallback</strong> (default) uses the absolute hedge ratio within the range below and equal share counts outside it.</p>
           <div class="formula"><img src="formula-beta-rule.svg?v=2" width="231" alt="With fallback, use absolute beta between 0.5 and 2 inclusive, otherwise use 1."></div>
+          <p><strong>Beta - w/o fallback</strong> sets β<sub>eff</sub> = |β|, even for extreme values.</p>
           <p>For each share of A held long, we short β<sub>eff</sub> shares of B. We size the position to 100% gross exposure at entry. A 1:1 share ratio can give unequal dollar weights.</p>
           <div class="formula"><img src="formula-beta-return.svg?v=2" width="276" alt="Long A and short B gross return equals the change in A minus effective beta times the change in B, divided by the combined gross entry value."></div>
           <p>ΔP is the exit price minus the entry price. Reversing the trade (SL) reverses the sign of the gross return.</p>
+          <h3>No-Beta sizing</h3>
+          <p><strong>No-Beta</strong> allocates half the gross exposure to each leg. For a long A / short B position, the gross return is half the difference between their percentage returns.</p>
+          <div class="formula"><math display="block"><msub><mi>R</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>A</mi></msub><mo>−</mo><msub><mi>r</mi><mi>B</mi></msub></mrow><mn>2</mn></mfrac></math></div>
         </article>
         <article><h3>Net returns and drawdown</h3>
           <p>One basis point (bp) equals 0.01%. Consecutive decisions with the same ordered pair and direction form one position, even overnight or across weeks. We charge once to open and once to close. Continuing the position costs nothing, even if β changes. Switching pairs or reversing direction closes the old position and opens a new one. Going flat only closes the existing position.</p>

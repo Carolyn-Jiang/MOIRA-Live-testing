@@ -130,6 +130,8 @@ test('Beta switch keeps the selected period and updates rankings and paths toget
     assert.deepEqual(lines(nodes.get('return-chart')),lines(chart));
   };
   dashboard.render(state);
+  check(state.beta_fallback.all_time,true);
+  nodes.get('beta-raw').events.click();
   check(state.all_time,false);
   nodes.get('beta-safe').events.click();
   check(state.beta_fallback.all_time,true);
