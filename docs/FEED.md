@@ -21,11 +21,13 @@ Codex is the reference baseline name, with `gpt-6.1-sol` as its current backbone
 
 Each week contains performance data and six model distributions with direction and pair counts. Weekly completed counts sum to the all-time count.
 
-Each metric row contains only `{model_id, cumulative_return, sharpe_ratio, max_drawdown}`. Returns and drawdowns are decimals. Sharpe is nonannualized, uses zero risk-free rate and sample standard deviation; undefined Sharpe is `null`. Drawdown is nonnegative and includes initial equity 1.
+Each metric row contains only `{model_id, cumulative_return, sharpe_ratio, max_drawdown}`. Returns and drawdowns are decimals. The current leaderboard annualizes mean daily excess return over its sample standard deviation by multiplying by √252. Daily RF is 1.0437^(1/252) − 1. Undefined Sharpe is `null`. Drawdown is nonnegative and includes initial equity 1.
 
 All-time and weekly ranking rows use descending full-precision Sharpe. Undefined Sharpe (`null`, displayed as N/A) follows every defined value, including negative values. Exact ties use the registered model order above.
 
 The optional view-level `timestamps` is shared by all six series and contains one timezone-aware timestamp per equity point. The baseline uses the first included interval’s actual `entry_at`; later points use each verified interval’s actual `exit_at`, never its action release or processing time. A weekly baseline may therefore fall in the preceding week. Weekly exit timestamps and baseline must match the corresponding all-time intervals. Empty views omit `timestamps`; legacy feeds without dates remain valid but do not render an undated chart. The chart uses elapsed calendar time and New York date labels, preserving overnight, weekend, holiday and daylight-saving gaps without inventing observations.
+
+The two `benchmarks` arrays are normalized NAVs. `sp500` tracks the S&P 500 price index. `equal_weight` is the exponential of the mean of all ten log price relatives. The chart indexes both by `all_time.timestamps`. The independent `closing_board.benchmarks` arrays track `closing_board.dates` without the initial 1, just like the six model close paths. Both benchmarks are fee-free and shared across all 15 settings. Missing observations are null and break the path. An incomplete set of closes leaves that benchmark unranked for the affected period. Raw index quotes and stock prices stay private.
 
 Each series contains only `{model_id, points}`; each point is exactly `{step, equity}`. Step 0 is equity 1, followed by every consecutive completed settlement. Weekly series are independently rebased to 1. Counts above zero require all six distinct models, the same number of settlement points and metrics consistent with those paths. Counts of zero require empty `rows` and `series`; pending models are never inferred to be flat.
 

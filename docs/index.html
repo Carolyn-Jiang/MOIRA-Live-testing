@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for six financial agent variants.">
   <title>MOIRA Live Testing</title>
-  <link rel="stylesheet" href="style.css?v=20261212-grid">
-  <script type="module" src="app.js?v=20261212-grid"></script>
+  <link rel="stylesheet" href="style.css?v=20261213-benchmarks">
+  <script type="module" src="app.js?v=20261213-benchmarks"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -42,10 +42,10 @@
         </select>
       </label></div>
       <p id="feed-status" class="feed-status" role="status" aria-live="polite">Waiting for verified results. No illustrative returns are shown.</p>
-      <div class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Model legend"></ul></div>
+      <div class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Models and benchmarks"></ul></div>
       <h3 id="board-date" aria-live="polite">Leaderboard</h3>
-      <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Model ranking by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / variant</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
-      <p class="method-note">Ranked by annualized Sharpe using daily net returns and a 4.37% annual risk-free rate. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
+      <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Models and benchmarks ranked by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / benchmark</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
+      <p class="method-note">Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the six models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
     </section>
 
     <section id="usage" class="section" aria-labelledby="usage-heading">
@@ -59,7 +59,7 @@
     <section id="calendar" class="section calendar-section" aria-labelledby="calendar-heading"><div><p class="eyebrow">03 / PUBLICATION CALENDAR</p><h2 id="calendar-heading">The market sets the pace.</h2><p>All publication and settlement times are shown in America/New_York, including daylight saving changes. Upcoming sessions and exchange holidays are supplied by the publisher’s verified market calendar.</p><a class="text-link" href="https://huggingface.co/datasets/CarolynJiang/MOIRA-Live-testing" target="_blank" rel="noopener noreferrer">Open private data repository <span aria-hidden="true">↗</span></a><p class="method-note">Hugging Face sign-in and repository permission are required. This page publishes aggregate model results and weekly decision counts only.</p></div><dl class="publication-facts"><div><dt>Published data batches</dt><dd id="published-batches">Unavailable</dd></div><div><dt>Latest data release</dt><dd id="latest-release">Awaiting publication</dd></div><div><dt>Data coverage</dt><dd id="coverage-status">Pending</dd></div></dl></section>
     <section class="section" id="method" aria-labelledby="method-title">
       <div class="section-heading"><div><p class="eyebrow">04 / METHODOLOGY</p><h2 id="method-title">How we score each strategy</h2></div>
-      <p>Each scenario uses the same decisions, entry prices and exit prices. Only the hedge ratio and trading costs vary.</p></div>
+      <p>Each scenario uses the same decisions and prices. The three reference lines stay fixed when you change position sizing or costs.</p></div>
       <div class="method-grid">
         <article><h3>Beta hedging</h3>
           <p>At each decision, we estimate β by ordinary least squares (OLS) using the latest 20 observations of log prices.</p>
@@ -74,12 +74,33 @@
           <p><strong>No-Beta</strong> allocates half the gross exposure to each leg. For a long A / short B position, the gross return is half the difference between their percentage returns.</p>
           <div class="formula"><math display="block"><msub><mi>R</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>A</mi></msub><mo>−</mo><msub><mi>r</mi><mi>B</mi></msub></mrow><mn>2</mn></mfrac></math></div>
         </article>
-        <article><h3>Net returns and drawdown</h3>
-          <p>One basis point (bp) equals 0.01%. Consecutive decisions with the same ordered pair and direction form one position, even overnight or across weeks. We charge once to open and once to close. Continuing the position costs nothing, even if β changes. Switching pairs or reversing direction closes the old position and opens a new one. Going flat only closes the existing position.</p>
-          <div class="formula"><img src="formula-net.svg?v=2" width="236" alt="Net return equals gross return minus the number of charged sides times the one-way cost in basis points divided by 10,000."></div>
-          <p>Here <i>n</i><sub>t</sub> counts charged sides and <i>c</i> is the one-way cost in basis points. At 4 bps per side, holding the same position for three intervals costs 4 bps at entry, 0 at the two shared boundaries and 4 bps at exit.</p>
-          <p>Cumulative return (CR) compounds net returns from an initial equity of 1. Maximum drawdown (MDD) is the largest percentage decline from a previous peak across daily closing NAVs. Weekly views restart at 1.</p>
-        </article>
+        <div class="method-stack">
+          <article><h3>Net returns and drawdown</h3>
+            <p>We charge once to open a position and once to close it. Keeping the same ordered pair and direction costs nothing, even across weeks or when β changes. Switching pairs or reversing direction closes one position and opens another. Going flat only closes the position.</p>
+            <div class="formula"><img src="formula-net.svg?v=2" width="236" alt="Net return equals gross return minus the number of charged sides times the one-way cost in basis points divided by 10,000."></div>
+            <p>Here <i>n</i><sub>t</sub> counts charged sides and <i>c</i> is the cost per side in basis points (1 bp = 0.01%). At 4 bps, holding for three intervals costs 4 bps at entry, zero at both shared boundaries and 4 bps at exit.</p>
+            <p>Cumulative return (CR) compounds net returns from an initial equity of 1. Maximum drawdown (MDD) measures the largest percentage drop from a previous peak in daily closing NAV. Weekly views restart at 1.</p>
+          </article>
+          <article><h3>Buy-and-hold benchmarks</h3>
+            <p><strong>Equal Weight (10)</strong> gives each of the ten stocks a 10% weight in the average log return. For each stock, we compare its price at settlement <i>t</i> with its price at the first entry in the selected period.</p>
+            <div class="formula benchmark-formula">
+              <math display="block" aria-label="Each stock’s log return is the natural log of its current price divided by its starting price.">
+                <msub><mi>ℓ</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>ln</mi>
+                <mfrac><msub><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><msub><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub></mfrac>
+              </math>
+              <math display="block" aria-label="Mean log return is the sum of the ten stocks’ log returns divided by ten.">
+                <msub><mover accent="true"><mi>ℓ</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>=</mo>
+                <mfrac><mn>1</mn><mn>10</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>10</mn></munderover>
+                <msub><mi>ℓ</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub>
+              </math>
+              <math display="block" aria-label="Cumulative return is the exponential of the mean log return minus one.">
+                <msub><mi>CR</mi><mi>t</mi></msub><mo>=</mo><msup><mi>e</mi><msub><mover accent="true"><mi>ℓ</mi><mo>¯</mo></mover><mi>t</mi></msub></msup><mo>−</mo><mn>1</mn>
+              </math>
+            </div>
+            <p>This gives the geometric mean of the ten price ratios minus one. The <strong>S&amp;P 500</strong> line tracks the Yahoo Finance price index (^GSPC) over the same period. We use the opening level at 09:30 NY and the preceding five-minute bar’s close at later settlements.</p>
+            <p>Both benchmarks use each session’s last verified settlement and exclude trading costs. For Sharpe, we subtract only the daily risk-free rate from each daily return.</p>
+          </article>
+        </div>
         <article><h3>Annualized Sharpe</h3>
           <p>We use the last settled net asset value (NAV) of each New York trading day. Daily return is the change from the prior day’s closing NAV. Overnight returns count on the exit date. The first day starts at 1.</p>
           <div class="formula"><img src="formula-sharpe.svg?v=2" width="240" alt="Daily excess return equals daily net return minus the daily risk-free rate. Annualized Sharpe equals mean daily excess return divided by its sample standard deviation, multiplied by the square root of 252."></div>
@@ -88,7 +109,7 @@
         <article><h3>Risk-free rate (RF)</h3>
           <p>RF represents the return available on a low-risk cash investment. We use the <a href="https://fred.stlouisfed.org/series/DGS3MO">three-month U.S. Treasury yield</a> as the reference for short-term U.S. dollar returns.</p>
           <div class="formula"><img src="formula-rf.svg?v=2" width="325" alt="Daily risk-free rate equals one plus 4.37 percent raised to the power of one over 252, minus one, approximately 0.01697 percent."></div>
-          <p>We hold the annual assumption fixed at 4.37% throughout the test. The dashed chart line compounds that rate over elapsed calendar time on a 365-day basis. Sharpe uses 252 trading days per year.</p>
+          <p>We hold the annual assumption fixed at 4.37% throughout the test. The dashed RF line compounds that rate over elapsed calendar time on a 365-day basis. Sharpe uses 252 trading days per year.</p>
         </article>
       </div>
       <h3>One-way cost scenarios</h3>
@@ -104,8 +125,8 @@
       <div class="section-heading"><div><p class="eyebrow">05 / UPDATE SCHEDULE</p><h2 id="updates-heading">When results update</h2></div>
         <p>All times follow New York local time. Both schedules cover three sizing methods and five one-way cost settings, for 15 scenarios.</p></div>
       <dl class="fee-guide">
-        <dt>Intraday</dt><dd><strong>Return curves.</strong> At each data release, all 15 curves incorporate newly verified settlements. The leaderboard stays at the previous close, so its cumulative return can differ from the latest point on the chart.</dd>
-        <dt>16:00 NY</dt><dd><strong>Daily leaderboard.</strong> Each trading day, including shortened sessions, we compound the day’s settled net returns into a single daily return. We update cumulative return, annualized Sharpe and maximum drawdown for all 15 scenarios using closing NAVs. Weekly action counts refresh at the same time.</dd>
+        <dt>Intraday</dt><dd><strong>Return curves.</strong> Each release updates the 15 model scenarios and the benchmark curves through the latest verified settlement. The leaderboard stays at the previous close, so its cumulative return can differ from the latest point on the chart.</dd>
+        <dt>16:00 NY</dt><dd><strong>Daily leaderboard.</strong> Each trading day, including shortened sessions, we compound the day’s settled net returns into a single daily return. We update cumulative return, annualized Sharpe and maximum drawdown for all 15 scenarios and both market benchmarks using closing NAVs. Weekly action counts refresh at the same time.</dd>
       </dl>
       <p class="method-note">On shortened sessions we use the last scheduled settlement. No extra trade or quote is taken at 16:00. If the final settlement is unverified, the previous leaderboard remains visible. No updates are scheduled on market holidays.</p>
     </section>

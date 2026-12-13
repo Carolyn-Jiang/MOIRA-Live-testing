@@ -9,7 +9,7 @@ const initial=()=>({schema:'moira.live-testing.website/1',status:'pending',timez
     completed_rounds:0,rows:[],series:[],distributions:MODEL_REGISTRY.map(model=>({model_id:model.id,total:0,direction_counts:{LS:0,SL:0,F:0},pair_counts:[]}))}],
   data_status:{published_batches:0,expected_release_points:null,last_release_at:null,coverage:'unavailable'}});
 function verified(){const state=initial();state.status='live';state.updated_at='2026-11-02T12:31:00-05:00';state.next_release={timestamp:'2026-11-02T12:30:00-05:00',session_label:'NYSE regular session',note:'Next scheduled data publication. Exchange holidays follow the verified calendar.'};const series=MODEL_REGISTRY.map((model,i)=>({model_id:model.id,points:[{step:0,equity:1},{step:1,equity:1+(i-2)/100},{step:2,equity:1+(i-1)/100}]}));const view={completed_rounds:2,rows:series.map(row=>({model_id:row.model_id,...metrics(row.points)})),series,timestamps:['2026-11-02T10:30:00-05:00','2026-11-02T11:30:00-05:00','2026-11-02T12:30:00-05:00']};state.all_time=structuredClone(view);Object.assign(state.weeks[0],structuredClone(view));state.data_status={published_batches:3,expected_release_points:850,last_release_at:'2026-11-02T11:30:00-05:00',coverage:'partial'};return state}
-function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['fee-bps','beta-switch','beta-raw','beta-safe','beta-equal','decision-distribution','status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
+function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{setProperty(name,value){this[name]=value}},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['fee-bps','beta-switch','beta-raw','beta-safe','beta-equal','decision-distribution','status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
 
 test('initial feed is an honest pending six-model roster without invented performance or usage',()=>{const state=initial();assert.equal(validateState(state),state);assert.equal(state.status,'pending');assert.deepEqual(state.all_time,{completed_rounds:0,rows:[],series:[]});assert.ok(state.weeks[0].distributions.every(row=>row.total===0));assert.equal(MODEL_REGISTRY.length,6);assert.deepEqual(MODEL_REGISTRY.map(model=>model.id),['codex','finmem','moira','moira2-top1','moira2-top3','moira2-top5']);assert.equal(MODEL_REGISTRY[0].backbone,'gpt-6.1-sol');assert.ok(MODEL_REGISTRY.slice(1).every(model=>model.backbone==='gpt-4.1-mini'))});
 
@@ -121,11 +121,14 @@ test('Beta switch keeps the selected period and updates rankings and paths toget
   const {nodes,document}=fakeDocument(),dashboard=createDashboard(document);
   const check=(view,safe)=>{
     assert.equal(nodes.get(safe?'beta-safe':'beta-raw').attributes['aria-pressed'],'true');
-    const ranked=rankRows(view.rows);
+    const week=state.weeks.find(w=>w.week_id===nodes.get('performance-view').value);
+    const ranked=rankRows(closingView(state,week,safe,0).rows);
     const trs=nodes.get('rankings').children;
     assert.deepEqual(trs.map(tr=>tr.children[2].textContent),ranked.map(row=>formatReturn(row.cumulative_return)));
     const chart=document.createElement('div');
-    renderChart(document,chart,document.createElement('ul'),view);
+    const selected=costView(state,week,safe,0);
+    assert.deepEqual(selected.series,view.series);
+    renderChart(document,chart,document.createElement('ul'),selected);
     const lines=node=>node.children[0].children.filter(n=>n.tagName==='polyline').map(n=>n.attributes.points);
     assert.deepEqual(lines(nodes.get('return-chart')),lines(chart));
   };
@@ -186,4 +189,61 @@ test('intraday curve changes leave all 15 closing boards frozen and daily drawdo
     assert.deepEqual(closingView(state,null,safe,fee),board);
   }
   assert.equal(closingView(state,{start:'2027-05-24T00:00:00-04:00',end:'2027-05-31T00:00:00-04:00'},true,4).rows.length,0);
+});
+
+test('two dashed market paths and their ranked closes are fee independent across all periods',()=>{
+  const state=JSON.parse(readFileSync(new URL('../docs/state.json',import.meta.url)));
+  const {document,nodes}=fakeDocument();
+  createDashboard(document).render(state);
+  const paths=nodes.get('return-chart').children[0].children.filter(n=>n.tagName==='path');
+  assert.deepEqual(paths.map(n=>n.attributes['data-benchmark']),['rf','sp500','equal_weight']);
+  assert.ok(paths.every(n=>n.attributes['stroke-dasharray']));
+  assert.equal(nodes.get('chart-legend').children.length,9);
+  const rows=nodes.get('rankings').children;
+  assert.equal(rows.length,8);
+  const colored=rows.filter(r=>r.className==='benchmark');
+  assert.equal(colored.length,2);
+  const colors=new Set(colored.map(r=>r.style['--benchmark-color']));
+  assert.equal(colors.size,2);
+  assert.deepEqual(colors,new Set(paths.slice(1).map(n=>n.attributes.stroke)));
+  for(const week of [null,...state.weeks.filter(w=>w.completed_rounds)]){
+    const baseline=costView(state,week,true,0).benchmarks;
+    const reference=closingView(state,week,true,0).rows.slice(6);
+    for(const mode of [false,true,'equal'])for(const fee of [0,1,4,8,15]){
+      const v=costView(state,week,mode,fee);
+      assert.deepEqual(v.benchmarks,baseline);
+      for(const [key,values] of Object.entries(v.benchmarks)){
+        const start=state.all_time.timestamps.indexOf(v.timestamps[0]);
+        const curve=state.benchmarks[key];
+        if(curve[start]!=null)assert.equal(values[0],1);
+        assert.equal(values.length,v.timestamps.length);
+        if(curve[start]!=null&&curve[start+values.length-1]!=null)
+          assert.equal(values.at(-1),curve[start+values.length-1]/curve[start]);
+      }
+      assert.deepEqual(closingView(state,week,mode,fee).rows.slice(6),reference);
+    }
+  }
+});
+
+test('benchmark Sharpe uses only daily RF, and live gaps never turn into flat returns',()=>{
+  const s=JSON.parse(readFileSync(new URL('../docs/state.json',import.meta.url)));
+  const daily=s.closing_board.benchmarks.equal_weight;
+  daily.fill(1);daily[0]=1.1;
+  const excess=daily.map((v,i)=>v/(i?daily[i-1]:1)-1-(1.0437**(1/252)-1));
+  const avg=excess.reduce((x,y)=>x+y)/daily.length;
+  const sd=Math.sqrt(excess.reduce((x,y)=>x+(y-avg)**2,0)/(daily.length-1));
+  const board=()=>closingView(s,null,'equal',15).rows.find(r=>r.model_id==='equal_weight');
+  assert.ok(Math.abs(board().sharpe_ratio-avg/sd*Math.sqrt(252))<1e-10);
+  const prior=board();
+  s.benchmarks.equal_weight[2]=null;
+  const {nodes,document}=fakeDocument();
+  createDashboard(document).render(s);
+  const path=nodes.get('return-chart').children[0].children.find(n=>n.attributes['data-benchmark']==='equal_weight');
+  assert.ok(path.attributes.d.split('M').length>=3);
+  assert.deepEqual(board(),prior);
+  daily[1]=null;
+  assert.equal(board().sharpe_ratio,null);
+  assert.equal(board().cumulative_return,null);
+  s.benchmarks.sp500.pop();
+  assert.throws(()=>validateState(s));
 });
