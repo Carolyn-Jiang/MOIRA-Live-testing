@@ -263,7 +263,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
       tr.append(el(document,'td',available?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));
       for(const [field,format] of [['cumulative_return',formatReturn],['sharpe_ratio',formatSharpe],['max_drawdown',formatDrawdown]]){
         const cell=el(document,'td',available?format(row[field]):'Awaiting data','number'+(available?'':' unavailable'));
-        if(!comparison&&available&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');
+        if(available&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');
         tr.append(cell);
       }
       body.append(tr);

@@ -203,6 +203,13 @@ test('two dashed market paths and their ranked closes are fee independent across
   assert.equal(rows.length,8);
   const colored=rows.filter(r=>r.className==='benchmark');
   assert.equal(colored.length,2);
+  for(const row of colored){
+    const [, ,cr,sharpe,mdd]=row.children;
+    assert.equal(cr.className,cr.textContent==='Awaiting data'?'number unavailable':
+      cr.textContent.startsWith('-')?'number negative':'number positive');
+    assert.equal(sharpe.className,mdd.className);
+    assert.equal(sharpe.className,cr.className==='number unavailable'?'number unavailable':'number');
+  }
   const colors=new Set(colored.map(r=>r.style['--benchmark-color']));
   assert.equal(colors.size,2);
   assert.deepEqual(colors,new Set(paths.slice(1).map(n=>n.attributes.stroke)));
