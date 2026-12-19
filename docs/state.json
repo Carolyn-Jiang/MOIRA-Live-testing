@@ -5,8 +5,8 @@
   "updated_at": "2026-12-18T16:03:01.205484-05:00",
   "period": {
     "start": "2026-11-02T09:30:00-05:00",
-    "last_release": "2027-05-21T15:30:00-04:00",
-    "final_settlement": "2027-05-24T10:30:00-04:00"
+    "last_release": "2027-10-29T15:30:00-04:00",
+    "final_settlement": "2027-11-01T10:30:00-04:00"
   },
   "next_release": {
     "timestamp": "2026-12-21T09:30:00-05:00",
@@ -12196,7 +12196,7 @@
   ],
   "data_status": {
     "published_batches": 202,
-    "expected_release_points": 830,
+    "expected_release_points": 1496,
     "last_release_at": "2026-12-18T15:30:00-05:00",
     "coverage": "partial"
   },

@@ -13,7 +13,7 @@ const BENCHMARKS=[
 ];
 const COMPARISONS=new Map(BENCHMARKS.map(item=>[item.id,item]));
 const RANK_ORDER=[...IDS,...COMPARISONS.keys()];
-export const PERIOD=Object.freeze({start:'2026-11-02T09:30:00-05:00',last_release:'2027-05-21T15:30:00-04:00',final_settlement:'2027-05-24T10:30:00-04:00'});
+export const PERIOD=Object.freeze({start:'2026-11-02T09:30:00-05:00',last_release:'2027-10-29T15:30:00-04:00',final_settlement:'2027-11-01T10:30:00-04:00'});
 export const feedUrl=new URL('state.json',import.meta.url).href;
 const STATUSES=['scheduled','live','pending','finished'];
 const COVERAGE=['complete','partial','unavailable'];
