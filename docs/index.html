@@ -7,7 +7,7 @@
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for seven financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=20261219-frozen"></script>
+  <script type="module" src="app.js?v=20261219-original"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -45,7 +45,7 @@
       <div id="return-curves" class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Models and benchmarks"></ul></div>
       <h3 id="board-date" aria-live="polite">Leaderboard</h3>
       <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Models and benchmarks ranked by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / benchmark</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
-      <p class="method-note"><strong>Frozen Top-5</strong> keeps its initial policy and updates memory at settlement. Its first seven weeks (Nov 2–Dec 18, 2026) are a historical replay. Live decisions begin Dec 21. Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the seven models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
+      <p class="method-note">The first seven weeks (Nov 2–Dec 18, 2026) include historical replays for Moira and Top 5 (No weekly retraining). Both follow the live schedule from Dec 21. Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the seven models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
     </section>
 
     <section id="usage" class="section" aria-labelledby="usage-heading">
