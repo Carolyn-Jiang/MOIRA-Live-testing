@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for six financial agent variants.">
+  <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for seven financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=20261213-names"></script>
+  <script type="module" src="app.js?v=20261219-frozen"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -17,7 +17,7 @@
   </header>
   <main id="top" class="wrap">
     <section class="hero" aria-labelledby="page-heading">
-      <div class="hero-intro"><p class="eyebrow">SIX AGENT VARIANTS · ONE MARKET CLOCK</p><h1 id="page-heading">MOIRA<br><span>Live Testing</span></h1><p class="hero-copy">A forward test of market-neutral trading agents. Follow verified cumulative returns, risk and weekly decisions across a shared evaluation period.</p><div class="hero-tags"><span>6 model variants</span><span>New York time</span><span>Verified settlements only</span></div></div>
+      <div class="hero-intro"><p class="eyebrow">SEVEN AGENT VARIANTS · ONE MARKET CLOCK</p><h1 id="page-heading">MOIRA<br><span>Live Testing</span></h1><p class="hero-copy">A forward test of market-neutral trading agents. Follow verified cumulative returns, risk and weekly decisions across a shared evaluation period.</p><div class="hero-tags"><span>7 model variants</span><span>New York time</span><span>Verified settlements only</span></div></div>
       <aside class="session-card" aria-labelledby="next-heading"><div class="status-line"><span id="status-badge" class="status-badge">Pending</span><span class="live-dot" aria-hidden="true"></span></div><p class="eyebrow" id="next-heading">NEXT DATA RELEASE</p><p id="next-release" class="next-time">Awaiting schedule</p><p id="session-label" class="session-label">The next market session will be confirmed by the data publisher.</p><p id="session-note" class="muted">Exchange holidays and session changes follow the published calendar.</p><div class="clock-line"><span>NEW YORK NOW</span><time id="ny-clock">—</time></div></aside>
     </section>
     <section class="milestones" aria-label="Evaluation period">
@@ -45,7 +45,7 @@
       <div id="return-curves" class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Models and benchmarks"></ul></div>
       <h3 id="board-date" aria-live="polite">Leaderboard</h3>
       <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Models and benchmarks ranked by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / benchmark</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
-      <p class="method-note">Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the six models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
+      <p class="method-note"><strong>Frozen Top-5</strong> keeps its initial policy and updates memory at settlement. Its first seven weeks (Nov 2–Dec 18, 2026) are a historical replay. Live decisions begin Dec 21. Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the seven models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
     </section>
 
     <section id="usage" class="section" aria-labelledby="usage-heading">
@@ -132,6 +132,6 @@
       <p class="method-note">On shortened sessions we use the last scheduled settlement. No extra trade or quote is taken at 16:00. If the final settlement is unverified, the previous leaderboard remains visible. No updates are scheduled on market holidays.</p>
     </section>
   </main>
-  <footer class="wrap"><span>MOIRA Live Testing</span><p>Six models. One transparent record.</p><a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap"><span>MOIRA Live Testing</span><p>Seven models. One transparent record.</p><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
