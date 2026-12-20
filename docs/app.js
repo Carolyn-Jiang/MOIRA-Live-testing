@@ -5,7 +5,7 @@ export const MODEL_REGISTRY=Object.freeze([
   {id:'moira2-top1',name:'Moira 2.0 · Top K = 1',backbone:'gpt-4.1-mini',color:'#7e619b'},
   {id:'moira2-top3',name:'Moira 2.0 · Top K = 3',backbone:'gpt-4.1-mini',color:'#ce7656'},
   {id:'moira2-top5',name:'Moira 2.0 · Top K = 5',backbone:'gpt-4.1-mini',color:'#61734b'},
-  {id:'frozen-top5',name:'Top 5 (No weekly retraining)',backbone:'gpt-6-luna',color:'#ad416c'}
+  {id:'frozen-top5',name:'Top 5 (No weekly retraining)',backbone:'gpt-4.1-mini',color:'#ad416c'}
 ]);
 const IDS=MODEL_REGISTRY.map(model=>model.id),BY_ID=new Map(MODEL_REGISTRY.map(model=>[model.id,model]));
 const BENCHMARKS=[
