@@ -13967,13 +13967,21 @@
         },
         {
           "model_id": "moira2-top1",
-          "total": 0,
+          "total": 30,
           "direction_counts": {
-            "LS": 0,
-            "SL": 0,
-            "F": 0
+            "LS": 10,
+            "SL": 9,
+            "F": 11
           },
-          "pair_counts": []
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "moira2-top3",
@@ -14002,13 +14010,21 @@
         },
         {
           "model_id": "moira2-top5",
-          "total": 0,
+          "total": 30,
           "direction_counts": {
-            "LS": 0,
-            "SL": 0,
-            "F": 0
+            "LS": 15,
+            "SL": 6,
+            "F": 9
           },
-          "pair_counts": []
+          "pair_counts": [
+            {
+              "symbols": [
+                "JPM",
+                "WMT"
+              ],
+              "count": 30
+            }
+          ]
         },
         {
           "model_id": "frozen-top5",
