@@ -41,12 +41,11 @@
           <option value="4">4 bps</option><option value="8">8 bps</option><option value="15">15 bps</option>
         </select>
       </label></div>
-      <p class="feed-status">Top-1 and Top-5 decisions for Dec 14–18, 2026 were replayed using archived inputs after retraining on Dec 7–11. Returns follow the original entry and exit schedule.</p>
       <p id="feed-status" class="feed-status" role="status" aria-live="polite">Waiting for verified results. No illustrative returns are shown.</p>
       <div id="return-curves" class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Models and benchmarks"></ul></div>
       <h3 id="board-date" aria-live="polite">Leaderboard</h3>
       <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Models and benchmarks ranked by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / benchmark</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
-      <p class="method-note">The first seven weeks (Nov 2–Dec 18, 2026) include historical replays for Moira and Top 5 (No weekly retraining). Both follow the live schedule from Dec 21. Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the seven models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
+      <p class="method-note">Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the seven models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
     </section>
 
     <section id="usage" class="section" aria-labelledby="usage-heading">
@@ -55,7 +54,7 @@
       <div class="table-panel"><table><caption class="sr-only">Accepted decisions by model, direction and ordered pair</caption>
       <thead><tr><th>Model</th><th>Decisions</th><th>LS</th><th>SL</th><th>Flat</th><th>Ordered pairs</th></tr></thead>
       <tbody id="decision-distribution"></tbody></table></div>
-      <p class="method-note">Counts include live and retrospective decisions, grouped by their New York release week. Percentages use each model’s accepted decisions. LS goes long the first symbol and short the second. SL reverses those legs. Flat decisions count toward pair usage.</p>
+      <p class="method-note">Decisions are grouped by release week in New York time. Percentages use each model’s accepted decisions. LS goes long the first symbol and short the second. SL reverses those legs. Flat decisions count toward pair usage.</p>
     </section>
     <section id="calendar" class="section calendar-section" aria-labelledby="calendar-heading"><div><p class="eyebrow">03 / PUBLICATION CALENDAR</p><h2 id="calendar-heading">The market sets the pace.</h2><p>All publication and settlement times are shown in America/New_York, including daylight saving changes. Upcoming sessions and exchange holidays are supplied by the publisher’s verified market calendar.</p><a class="text-link" href="https://huggingface.co/datasets/CarolynJiang/MOIRA-Live-testing" target="_blank" rel="noopener noreferrer">Open private data repository <span aria-hidden="true">↗</span></a><p class="method-note">Hugging Face sign-in and repository permission are required. This page publishes aggregate model results and weekly decision counts only.</p></div><dl class="publication-facts"><div><dt>Published data batches</dt><dd id="published-batches">Unavailable</dd></div><div><dt>Latest data release</dt><dd id="latest-release">Awaiting publication</dd></div><div><dt>Data coverage</dt><dd id="coverage-status">Pending</dd></div></dl></section>
     <section class="section" id="method" aria-labelledby="method-title">
@@ -117,7 +116,7 @@
       <dl class="fee-guide">
         <dt>0 bps</dt><dd><strong>Zero-cost baseline.</strong> Models commission-free retail trading such as eligible U.S. stock trades at <a href="https://www.schwab.com/pricing">Charles Schwab</a>, <a href="https://www.fidelity.com/trading/commissions">Fidelity</a>, <a href="https://cdn.robinhood.com/assets/robinhood/legal/Robinhood_Product_Features_Disclosures.pdf#page=3">Robinhood</a> or <a href="https://www.interactivebrokers.com/support/faq/content/commission-structure-ibkr-lite-76128825">IBKR Lite</a>. This idealized case also excludes spreads and slippage, which can still occur in practice.</dd>
         <dt>1 bp</dt><dd><strong>Highly liquid stocks.</strong> For the most liquid S&amp;P 500 constituents, we assume almost all cost comes from crossing half the bid–ask spread.</dd>
-        <dt>4 bps</dt><dd><strong>Standard backtest benchmark.</strong> Our base case for professional execution combines commissions and fees with slippage and market impact.</dd>
+        <dt>4 bps</dt><dd><strong>Standard execution costs.</strong> Our base case for professional execution combines commissions and fees with slippage and market impact.</dd>
         <dt>8 bps</dt><dd><strong>Small orders.</strong> A $1–$2 minimum commission can materially increase the effective rate on a $1,000–$2,000 order. For example, $1 on $1,250 equals 8 bps.</dd>
         <dt>15 bps</dt><dd><strong>Stress test.</strong> Simulates volatile conditions near the open or close, or short sales in less liquid small- and mid-cap stocks.</dd>
       </dl>
