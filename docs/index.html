@@ -7,7 +7,7 @@
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for seven financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=20261223-spr"></script>
+  <script type="module" src="app.js?v=20261223-complete"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -56,7 +56,7 @@
       <tbody id="decision-distribution"></tbody></table></div>
       <p class="method-note">Decisions are grouped by release week in New York time. Percentages use each model’s accepted decisions. LS goes long the first symbol and short the second. SL reverses those legs. Flat decisions count toward pair usage.</p>
     </section>
-    <section id="calendar" class="section calendar-section" aria-labelledby="calendar-heading"><div><p class="eyebrow">03 / PUBLICATION CALENDAR</p><h2 id="calendar-heading">The market sets the pace.</h2><p>All publication and settlement times are shown in America/New_York, including daylight saving changes. Upcoming sessions and exchange holidays are supplied by the publisher’s verified market calendar.</p><a class="text-link" href="https://huggingface.co/datasets/CarolynJiang/MOIRA-Live-testing" target="_blank" rel="noopener noreferrer">Open private data repository <span aria-hidden="true">↗</span></a><p class="method-note">Hugging Face sign-in and repository permission are required. This page publishes aggregate model results and weekly decision counts only.</p></div><dl class="publication-facts"><div><dt>Published data batches</dt><dd id="published-batches">Unavailable</dd></div><div><dt>Latest data release</dt><dd id="latest-release">Awaiting publication</dd></div><div><dt>Data coverage</dt><dd id="coverage-status">Pending</dd></div></dl></section>
+    <section id="calendar" class="section calendar-section" aria-labelledby="calendar-heading"><div><p class="eyebrow">03 / PUBLICATION CALENDAR</p><h2 id="calendar-heading">The market sets the pace.</h2><p>All publication and settlement times are shown in America/New_York, including daylight saving changes. Upcoming sessions and exchange holidays are supplied by the publisher’s verified market calendar.</p><a class="text-link" href="https://huggingface.co/datasets/CarolynJiang/MOIRA-Live-testing" target="_blank" rel="noopener noreferrer">Open private data repository <span aria-hidden="true">↗</span></a><p class="method-note">Hugging Face sign-in and repository permission are required. This page publishes aggregate model results and weekly decision counts only.</p></div><dl class="publication-facts"><div><dt>Data batches including recovered records</dt><dd id="published-batches">Unavailable</dd></div><div><dt>Latest data release</dt><dd id="latest-release">Awaiting publication</dd></div><div><dt>Data coverage</dt><dd id="coverage-status">Pending</dd></div></dl></section>
     <section class="section" id="method" aria-labelledby="method-title">
       <div class="section-heading"><div><p class="eyebrow">04 / METHODOLOGY</p><h2 id="method-title">How we score each strategy</h2></div>
       <p>Each scenario uses the same decisions and prices. The three reference lines stay fixed when you change position sizing or costs.</p></div>
@@ -139,7 +139,7 @@
       <tr><th scope="row">FinMem</th><td>Friday 16:00</td><td>Yes</td><td>No</td><td>No</td></tr>
       <tr><th scope="row">MOIRA, FP-5</th><td>15:30 on alert</td><td>Yes</td><td>Yes</td><td>No</td></tr>
       <tr><th scope="row">SPR-1, SPR-3, SPR-5</th><td>15:30 on alert</td><td>Yes</td><td>No</td><td>Yes</td></tr></tbody></table></div>
-      <p class="method-note">Codex is the general-purpose reference. The other six agents specialize in trading. For December 21–22, their results incorporate reconstructed decisions at the next available chart point. Codex retains its original six decisions.</p>
+      <p class="method-note">Codex is the general-purpose reference. The other six agents specialize in trading. For December 21–22, each agent’s results include six reconstructed decisions. The batch count includes six recovered observations outside the original Hugging Face releases.</p>
     </section>
   </main>
   <footer class="wrap"><span>MOIRA Live Testing</span><p>Seven models. One transparent record.</p><a href="#top">Back to top ↑</a></footer>
