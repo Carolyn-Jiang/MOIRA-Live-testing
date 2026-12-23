@@ -7,7 +7,7 @@
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for seven financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=20261219-original"></script>
+  <script type="module" src="app.js?v=20261223-spr"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -130,6 +130,16 @@
         <dt>16:00 NY</dt><dd><strong><a href="#usage">Weekly decisions</a>.</strong> Each trading day, this section updates alongside the leaderboard. It shows each model’s week-to-date pair usage and action distribution. During the trading day, these figures stay at the previous close while the return curves update.</dd>
       </dl>
       <p class="method-note">On shortened sessions we use the last scheduled settlement. No extra trade or quote is taken at 16:00. If the final settlement is unverified, the previous leaderboard remains visible. No updates are scheduled on market holidays.</p>
+    </section>
+    <section class="section" id="agent-types" aria-labelledby="types-title">
+      <p class="eyebrow">06 / Agent types</p><h2 id="types-title">How agents use feedback</h2>
+      <p>SPR stands for Scheduled Policy Revision. FP stands for Frozen Policy. The number after each abbreviation gives the retrieval limit.</p>
+      <div style="overflow-x:auto"><table style="width:100%;min-width:640px"><thead><tr><th>Agents</th><th>Pair review (New York)</th><th>Memory feedback</th><th>Frozen policy</th><th>Periodic retraining</th></tr></thead>
+      <tbody><tr style="border-bottom:1px dashed currentColor"><th scope="row">Codex</th><td>Each release</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">FinMem</th><td>Friday 16:00</td><td>Yes</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">MOIRA, FP-5</th><td>15:30 on alert</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">SPR-1, SPR-3, SPR-5</th><td>15:30 on alert</td><td>Yes</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+      <p class="method-note">Codex is the general-purpose reference. The other six agents specialize in trading. For December 21–22, their results incorporate reconstructed decisions at the next available chart point. Codex retains its original six decisions.</p>
     </section>
   </main>
   <footer class="wrap"><span>MOIRA Live Testing</span><p>Seven models. One transparent record.</p><a href="#top">Back to top ↑</a></footer>
