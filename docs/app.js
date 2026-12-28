@@ -5,15 +5,17 @@ export const MODEL_REGISTRY=Object.freeze([
   {id:'moira2-top1',name:'SPR-1',backbone:'gpt-4.1-mini',color:'#7e619b'},
   {id:'moira2-top3',name:'SPR-3',backbone:'gpt-4.1-mini',color:'#ce7656'},
   {id:'moira2-top5',name:'SPR-5',backbone:'gpt-4.1-mini',color:'#61734b'},
-  {id:'frozen-top5',name:'FP-5 (Frozen Policy)',backbone:'gpt-4.1-mini',color:'#ad416c'}
+  {id:'frozen-top5',name:'FP-5 (Frozen Policy)',backbone:'gpt-4.1-mini',color:'#ad416c'},
+  {id:'spr5-mini',name:'SPR-5 Mini',backbone:'gpt-5.4-mini',color:'#008c99'},
+  {id:'spr5-nano',name:'SPR-5 Nano',backbone:'gpt-5.4-nano',color:'#8c551e'}
 ]);
-const IDS=MODEL_REGISTRY.map(model=>model.id),BY_ID=new Map(MODEL_REGISTRY.map(model=>[model.id,model]));
+const IDS=MODEL_REGISTRY.slice(0,7).map(model=>model.id),BY_ID=new Map(MODEL_REGISTRY.map(model=>[model.id,model]));
 const BENCHMARKS=[
   {id:'sp500',name:'S&P 500',backbone:'Price index',color:'#164bb0',dash:'10 4'},
   {id:'equal_weight',name:'Equal Weight (10)',backbone:'Buy and hold · Mean log return',color:'#a41961',dash:'4 4'}
 ];
 const COMPARISONS=new Map(BENCHMARKS.map(item=>[item.id,item]));
-const RANK_ORDER=[...IDS,...COMPARISONS.keys()];
+const RANK_ORDER=[...MODEL_REGISTRY.map(m=>m.id),...COMPARISONS.keys()];
 export const PERIOD=Object.freeze({start:'2026-11-02T09:30:00-05:00',last_release:'2027-10-29T15:30:00-04:00',final_settlement:'2027-11-01T10:30:00-04:00'});
 export const feedUrl=new URL('state.json',import.meta.url).href;
 const STATUSES=['scheduled','live','pending','finished'];
@@ -61,7 +63,7 @@ function validateBenchmarks(paths,length,initial){
        (initial&&curve[0]!==1&&curve.some(v=>v!==null)))fail('Invalid benchmark path');
   }
 }
-export function costView(state,week,safe,bps){
+function baseCost(state,week,safe,bps){
   const alt=safe==='equal'?state.no_beta:safe?state.beta_fallback:null;
   const base=alt?(week?alt.weeks[week.week_id]:alt.all_time):(week||state.all_time);
   if(!base.completed_rounds)return base;
@@ -77,7 +79,7 @@ export function costView(state,week,safe,bps){
   const rows=series.map(({model_id,points})=>({model_id,...dailyMetrics(points,days)}));
   return {...base,series,rows,benchmarks};
 }
-export function closingView(state,week,safe,bps){
+function baseClosing(state,week,safe,bps){
   const board=state.closing_board;
   if(!board)return state.cost_paths?{completed_rounds:0,rows:[]}:costView(state,week,safe,bps);
   const curves=board.paths[safe==='equal'?'equal':safe?'fallback':'raw'][bps];
@@ -106,8 +108,61 @@ export function validateView(view,annual=false,ids=IDS){
   for(const series of view.series){keys(series,['model_id','points']);if(!Array.isArray(series.points)||series.points.length!==view.completed_rounds+1)fail('Each completed interval needs an equity point');for(const [i,point]of series.points.entries()){keys(point,['step','equity']);if(point.step!==i)fail('Consecutive local settlement steps required');number(point.equity);if(point.equity<=0||(i===0&&point.equity!==1))fail('Every view starts at equity one')};const actual=annual?dailyMetrics(series.points,days):metrics(series.points),row=view.rows.find(row=>row.model_id===series.model_id);for(const field of ['cumulative_return','max_drawdown'])if(!near(row[field],actual[field]))fail('Metrics differ from the published aggregate path');if((actual.sharpe_ratio===null)!==(row.sharpe_ratio===null)||(actual.sharpe_ratio!==null&&!near(actual.sharpe_ratio,row.sharpe_ratio)))fail('Sharpe differs from completed interval returns')}
   return view;
 }
+const additionalIDs=['spr5-mini','spr5-nano'];
+function validateAdditional(state){
+  const data=state.additional;
+  if(!data)return;
+  keys(data,['timestamps','closed','paths','weekly']);
+  const times=data.timestamps, original=state.all_time.timestamps;
+  if(!Array.isArray(times)||times.length<2||times.length>original.length||times[0]!=='2026-12-28T10:30:00-05:00'||times[1]!=='2026-12-28T11:30:00-05:00'||times.some((t,i)=>original[original.length-times.length+i]!==t))fail('Inconsistent start of new agents');
+  count(data.closed);
+  const close=state.closing_board?.dates.at(-1);
+  if(data.closed!==(close?Math.max(0,times.findLastIndex(t=>timestamp(t)<=timestamp(close))):0))fail('Incorrect agent close');
+  keys(data.paths,['raw','equal','fallback']);
+  for(const mode of Object.values(data.paths)){
+    keys(mode,['0','1','4','8','15']);
+    for(const group of Object.values(mode)){
+      keys(group,additionalIDs);
+      for(const path of Object.values(group)){
+        if(!Array.isArray(path)||path.length!==times.length||path[0]!==1||path.some(x=>!Number.isFinite(x)||x<=0))fail('Invalid new agent NAV');
+      }
+    }
+  }
+  keys(data.weekly,[],state.weeks.map(w=>w.week_id));
+  for(const rows of Object.values(data.weekly))validateDistributions(rows,additionalIDs);
+}
+function added(state,week,safe,bps,closing){
+  const data=state.additional;
+  if(!data)return [];
+  const t=data.timestamps;
+  const selected=t.map((_,i)=>i).filter(i=>i>0&&(!week||(timestamp(t[i])>=timestamp(week.start)&&timestamp(t[i])<timestamp(week.end))));
+  if(!selected.length)return [];
+  const ids=closing?selected.filter(i=>i<=data.closed&&(i===data.closed||tradingDay(t[i])!==tradingDay(t[i+1]))):selected;
+  const paths=data.paths[safe==='equal'?'equal':safe?'fallback':'raw'][bps];
+  const origin=selected[0]-1;
+  const offset=state.all_time.timestamps.length-t.length-(week?state.all_time.timestamps.indexOf(week.timestamps[0]):0);
+  return additionalIDs.map(model_id=>{
+    if(!ids.length)return {model_id,cumulative_return:null,max_drawdown:null,sharpe_ratio:null};
+    const indices=[origin,...ids],points=indices.map(i=>({step:i+offset,equity:paths[model_id][i]/paths[model_id][origin]}));
+    return closing?{model_id,...dailyMetrics(points,indices.map(i=>tradingDay(t[i])))}:{model_id,points};
+  });
+}
+export function costView(state,week,safe,bps){
+  const view=baseCost(state,week,safe,bps);
+  const more=added(state,week,safe,bps,false);
+  if(!more.length)return view;
+  return {...view,series:[...view.series,...more],rows:[...view.rows,...more.map(({model_id,points})=>({model_id,...dailyMetrics(points,points.map(p=>tradingDay(view.timestamps[p.step])))}))]};
+}
+export function closingView(state,week,safe,bps){
+  const view=baseClosing(state,week,safe,bps);
+  const more=added(state,week,safe,bps,true);
+  if(!more.length)return view;
+  const rows=view.rows?.length?view.rows:[...IDS,...COMPARISONS.keys()].map(model_id=>({model_id,cumulative_return:null,max_drawdown:null,sharpe_ratio:null}));
+  return {...view,rows:[...rows,...more]};
+}
+
 export function validateState(state){
-  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','settlement_published_at','beta_fallback','no_beta','cost_paths','closing_board','benchmarks']);
+  keys(state,['schema','status','timezone','updated_at','period','next_release','all_time','weeks'],['data_status','settlement_published_at','beta_fallback','no_beta','cost_paths','closing_board','benchmarks','additional']);
   if(state.schema!=='moira.live-testing.website/1'||!STATUSES.includes(state.status)||state.timezone!=='America/New_York')fail('Wrong public feed protocol');
   keys(state.period,Object.keys(PERIOD));for(const field of Object.keys(PERIOD))if(state.period[field]!==PERIOD[field])fail('Evaluation period changed');
   // Pre-baseline standalone projections have six rows and no scenario paths.
@@ -172,7 +227,7 @@ export function validateState(state){
     const published=timestamp(state.settlement_published_at);
     if(!total||published>timestamp(state.updated_at)||published<timestamp(PERIOD.start))fail('Invalid settlement publication time');
   }
-  return state;
+  validateAdditional(state);return state;
 }
 export const rankRows=rows=>[...rows].sort((a,b)=>
   (a.sharpe_ratio===null)-(b.sharpe_ratio===null)||
@@ -184,7 +239,7 @@ export const formatDrawdown=value=>value===0?'0%':`${(value*100).toFixed(2)}%`;
 export function formatNY(value){return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value))}
 
 function el(document,tag,textValue,className){const node=document.createElement(tag);if(textValue!==undefined)node.textContent=textValue;if(className)node.className=className;return node}
-function modelCell(document,id){const model=BY_ID.get(id)??COMPARISONS.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',model.name));cell.append(label,el(document,'small',model.backbone,'model-subtitle'));return cell}
+function modelCell(document,id){const model=BY_ID.get(id)??COMPARISONS.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',model.name));cell.append(label,el(document,'small',model.backbone+(additionalIDs.includes(id)?' · since Dec 28, 2026':''),'model-subtitle'));return cell}
 function validateDistributions(rows,ids){
   if(!Array.isArray(rows)||rows.length!==ids.length)fail('Seven model distributions required');
   const symbols=new Set(['NVDA','GOOG','META','MSFT','JPM','AMZN','AAPL','AMD','WMT','TSLA']);
@@ -219,7 +274,7 @@ export function renderChart(document,container,legend,view){
   const levels=references.flatMap(item=>item.values.filter(Number.isFinite));
   const width=Math.max(320,Math.min(1080,container.clientWidth||1080)),height=340,left=65,right=20,top=25,bottom=48,values=view.series.flatMap(series=>series.points.map(point=>(point.equity-1)*100));let lo=Math.min(0,...values,...levels),hi=Math.max(0,...values,...levels);const pad=Math.max((hi-lo)*.12,.1);lo-=pad;hi+=pad;
   const x=at=>left+(at-first)/(last-first)*(width-left-right),y=value=>top+(hi-value)/(hi-lo)*(height-top-bottom);
-  const svg=svgEl(document,'svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-labelledby':'return-path-title return-path-description'});svg.append(svgEl(document,'title',{id:'return-path-title'},'Verified cumulative return paths'),svgEl(document,'desc',{id:'return-path-description'},`Seven model variants across ${view.completed_rounds} completed settlement intervals, from ${formatNY(first)} to ${formatNY(last)} New York time. The horizontal axis uses actual settlement dates. All paths start at zero percent. Dashed references include the 4.37% annual risk-free return${view.benchmarks?', S&P 500 and Equal Weight (10)':''}.`));
+  const svg=svgEl(document,'svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-labelledby':'return-path-title return-path-description'});svg.append(svgEl(document,'title',{id:'return-path-title'},'Verified cumulative return paths'),svgEl(document,'desc',{id:'return-path-description'},`Model variants across ${view.completed_rounds} completed settlement intervals, from ${formatNY(first)} to ${formatNY(last)} New York time. The horizontal axis uses actual settlement dates. All paths start at zero percent. Dashed references include the 4.37% annual risk-free return${view.benchmarks?', S&P 500 and Equal Weight (10)':''}.`));
   for(let i=0;i<=4;i++){const value=lo+(hi-lo)*i/4,at=y(value);svg.append(svgEl(document,'line',{x1:left,x2:width-right,y1:at,y2:at,stroke:'#e3e9e2','stroke-width':1}),svgEl(document,'text',{x:left-10,y:at+5,'text-anchor':'end',fill:'#667a73','font-size':14},`${value.toFixed(1)}%`))}
   svg.append(svgEl(document,'line',{x1:left,x2:width-right,y1:y(0),y2:y(0),stroke:'#9aa99e','stroke-width':1}));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}),year=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}),date=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',...(year.format(first)!==year.format(last)?{year:'numeric'}:{})});
@@ -255,7 +310,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
   function ranking(view){
     const body=get('rankings');
     body.replaceChildren();
-    const rows=view.completed_rounds?rankRows(view.rows):MODEL_REGISTRY.map(model=>({model_id:model.id}));
+    const rows=view.rows?.length?rankRows(view.rows):MODEL_REGISTRY.slice(0,7).map(model=>({model_id:model.id}));
     for(const [i,row] of rows.entries()){
       const comparison=COMPARISONS.get(row.model_id),available=row.cumulative_return!=null;
       const tr=el(document,'tr');
@@ -293,10 +348,13 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     const body=get('decision-distribution');
     body.replaceChildren();
     get('usage-status').textContent=week?.distributions?'Count (% of model decisions)':'Awaiting verified decision counts.';
-    for(const row of week?.distributions||[]){
-      const share=n=>row.total?n+' ('+(100*n/row.total).toFixed(1)+'%)':String(n);
+    const extras=current?.additional;
+    const wait=extras&&week&&timestamp(week.end)>timestamp(extras.timestamps[1]);
+    const pending=wait?additionalIDs.map(model_id=>({model_id,total:null,direction_counts:{},pair_counts:[]})):[];
+    for(const row of [...(week?.distributions||[]),...(extras?.weekly?.[week?.week_id]||pending)]){
+      const share=n=>row.total===null?'—':row.total?n+' ('+(100*n/row.total).toFixed(1)+'%)':String(n);
       const tr=el(document,'tr');
-      tr.append(modelCell(document,row.model_id),el(document,'td',String(row.total)));
+      tr.append(modelCell(document,row.model_id),el(document,'td',row.total===null?'—':String(row.total)));
       for(const key of ['LS','SL','F'])tr.append(el(document,'td',share(row.direction_counts[key])));
       const cell=el(document,'td');
       for(const entry of row.pair_counts)cell.append(el(document,'div',entry.symbols.join('/')+' · '+share(entry.count)));
@@ -305,7 +363,13 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     }
   }
   function clock(){const node=get('ny-clock');node.textContent=formatNY(now());node.dateTime=new Date(now()).toISOString()}
-  function render(state){const oldView=viewId,oldUsage=usageId;current=state;const selector=get('performance-view'),usageSelector=get('usage-week');selector.replaceChildren(option('all-time','All time'),...state.weeks.map(week=>option(week.week_id,week.label)));viewId=state.weeks.some(week=>week.week_id===oldView)?oldView:'all-time';selector.value=viewId;usageId=state.weeks.some(week=>week.week_id===oldUsage)?oldUsage:state.weeks.at(-1)?.week_id||'';usageSelector.replaceChildren(...(state.weeks.length?state.weeks.map(week=>option(week.week_id,week.label)):[option('','Awaiting reporting weeks')]));usageSelector.value=usageId;usageSelector.disabled=!state.weeks.length;
+  function render(state){
+    if(state.additional){
+      for(const [id,label] of [['agent-summary','NINE AGENT VARIANTS · ONE MARKET CLOCK'],['agent-total','9 agents + 2 benchmarks'],['spr-list','SPR-1, SPR-3, SPR-5, SPR-5 Mini, SPR-5 Nano']]){
+        if(get(id))get(id).textContent=label;
+      }
+    }
+    const oldView=viewId,oldUsage=usageId;current=state;const selector=get('performance-view'),usageSelector=get('usage-week');selector.replaceChildren(option('all-time','All time'),...state.weeks.map(week=>option(week.week_id,week.label)));viewId=state.weeks.some(week=>week.week_id===oldView)?oldView:'all-time';selector.value=viewId;usageId=state.weeks.some(week=>week.week_id===oldUsage)?oldUsage:state.weeks.at(-1)?.week_id||'';usageSelector.replaceChildren(...(state.weeks.length?state.weeks.map(week=>option(week.week_id,week.label)):[option('','Awaiting reporting weeks')]));usageSelector.value=usageId;usageSelector.disabled=!state.weeks.length;
     const badge=get('status-badge');badge.textContent=state.status[0].toUpperCase()+state.status.slice(1);badge.dataset.status=state.status;get('updated-at').textContent=state.settlement_published_at?`Settlement published ${formatNY(state.settlement_published_at)} NY`:'Awaiting settlement publication';get('feed-status').textContent=state.all_time.completed_rounds?'Verified aggregate results. Views refresh automatically once a minute.':'Waiting for verified results. No illustrative returns are shown.';
     get('next-release').textContent=state.next_release?formatNY(state.next_release.timestamp):state.status==='finished'?'Evaluation complete':'Awaiting schedule';get('session-label').textContent=state.next_release?.session_label||'The next market session will be confirmed by the data publisher.';get('session-note').textContent=state.next_release?.note||'Exchange holidays and session changes follow the published calendar.';
     const data=state.data_status;get('published-batches').textContent=data?`${(data.published_batches+state.all_time.timestamps.filter(t=>["2026-12-21T09:30:00-05:00", "2026-12-21T10:30:00-05:00", "2026-12-21T11:30:00-05:00", "2026-12-21T12:30:00-05:00", "2026-12-22T11:30:00-05:00", "2026-12-22T12:30:00-05:00"].includes(t)).length).toLocaleString('en-US')}${data.expected_release_points===null?'':` / ${data.expected_release_points.toLocaleString('en-US')}`}`:'Unavailable';get('latest-release').textContent=data?.last_release_at?`${formatNY(data.last_release_at)} NY`:'Awaiting publication';get('coverage-status').textContent=data?data.coverage[0].toUpperCase()+data.coverage.slice(1):'Unavailable';

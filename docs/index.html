@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for seven financial agent variants.">
+  <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for the participating financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=20261223-complete"></script>
+  <script type="module" src="app.js?v=20261228-nine"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -17,7 +17,7 @@
   </header>
   <main id="top" class="wrap">
     <section class="hero" aria-labelledby="page-heading">
-      <div class="hero-intro"><p class="eyebrow">SEVEN AGENT VARIANTS · ONE MARKET CLOCK</p><h1 id="page-heading">MOIRA<br><span>Live Testing</span></h1><p class="hero-copy">A forward test of market-neutral trading agents. Follow verified cumulative returns, risk and weekly decisions across a shared evaluation period.</p><div class="hero-tags"><span>7 model variants</span><span>New York time</span><span>Verified settlements only</span></div></div>
+      <div class="hero-intro"><p class="eyebrow" id="agent-summary">SEVEN AGENT VARIANTS · ONE MARKET CLOCK</p><h1 id="page-heading">MOIRA<br><span>Live Testing</span></h1><p class="hero-copy">A forward test of market-neutral trading agents. Follow verified cumulative returns, risk and weekly decisions across a shared evaluation period.</p><div class="hero-tags"><span id="agent-total">7 model variants</span><span>New York time</span><span>Verified settlements only</span></div></div>
       <aside class="session-card" aria-labelledby="next-heading"><div class="status-line"><span id="status-badge" class="status-badge">Pending</span><span class="live-dot" aria-hidden="true"></span></div><p class="eyebrow" id="next-heading">NEXT DATA RELEASE</p><p id="next-release" class="next-time">Awaiting schedule</p><p id="session-label" class="session-label">The next market session will be confirmed by the data publisher.</p><p id="session-note" class="muted">Exchange holidays and session changes follow the published calendar.</p><div class="clock-line"><span>NEW YORK NOW</span><time id="ny-clock">—</time></div></aside>
     </section>
     <section class="milestones" aria-label="Evaluation period">
@@ -45,7 +45,7 @@
       <div id="return-curves" class="chart-panel"><div class="chart-header"><h3>Cumulative return</h3><span>Starting equity · 1.00 · New York dates</span></div><div id="return-chart" class="chart-container"><div class="chart-empty"><span class="empty-glyph" aria-hidden="true">↗</span><p>The first verified return path will appear here.</p><small>Each line will use completed settlement observations.</small></div></div><ul id="chart-legend" class="chart-legend" aria-label="Models and benchmarks"></ul></div>
       <h3 id="board-date" aria-live="polite">Leaderboard</h3>
       <div class="table-panel"><table class="ranking-table"><caption class="sr-only">Models and benchmarks ranked by annualized Sharpe for the selected evaluation view</caption><thead><tr><th scope="col">Rank</th><th scope="col">Model / benchmark</th><th scope="col" class="number">Cumulative return</th><th scope="col" class="number" aria-sort="descending">Annualized Sharpe</th><th scope="col" class="number">Max drawdown</th></tr></thead><tbody id="rankings"><tr><td colspan="5">Waiting for verified results.</td></tr></tbody></table></div>
-      <p class="method-note">Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the seven models. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
+      <p class="method-note">Ranked by annualized Sharpe using daily returns and a 4.37% annual risk-free rate. Trading costs apply only to the trading agents. N/A appears last. <a href="#method">How we calculate returns and risk</a></p>
     </section>
 
     <section id="usage" class="section" aria-labelledby="usage-heading">
@@ -136,12 +136,12 @@
       <p>SPR stands for Scheduled Policy Revision. FP stands for Frozen Policy. The number after each abbreviation gives the retrieval limit.</p>
       <div style="overflow-x:auto"><table style="width:100%;min-width:640px"><thead><tr><th>Agents</th><th>Pair review (New York)</th><th>Memory feedback</th><th>Frozen policy</th><th>Periodic retraining</th></tr></thead>
       <tbody><tr style="border-bottom:1px dashed currentColor"><th scope="row">Codex</th><td>Each release</td><td>No</td><td>No</td><td>No</td></tr>
-      <tr><th scope="row">FinMem</th><td>Friday 16:00</td><td>Yes</td><td>No</td><td>No</td></tr>
-      <tr><th scope="row">MOIRA, FP-5</th><td>15:30 on alert</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-      <tr><th scope="row">SPR-1, SPR-3, SPR-5</th><td>15:30 on alert</td><td>Yes</td><td>No</td><td>Yes</td></tr></tbody></table></div>
-      <p class="method-note">Codex is the general-purpose reference. The other six agents specialize in trading. For December 21–22, each agent’s results include six reconstructed decisions. The batch count includes six recovered observations outside the original Hugging Face releases.</p>
+      <tr><th scope="row">FinMem</th><td>Friday 16:00 or sixth consecutive FLAT</td><td>Yes</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">MOIRA, FP-5</th><td>15:30 on alert or sixth consecutive FLAT</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row"><span id="spr-list">SPR-1, SPR-3, SPR-5</span></th><td>15:30 on alert or sixth consecutive FLAT</td><td>Yes</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+      <p class="method-note">Codex is the general-purpose reference. The remaining agents specialize in trading. For December 21–22, each original agent’s results include six reconstructed decisions. The batch count includes six recovered observations outside the original Hugging Face releases.</p>
     </section>
   </main>
-  <footer class="wrap"><span>MOIRA Live Testing</span><p>Seven models. One transparent record.</p><a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap"><span>MOIRA Live Testing</span><p>Live agents. One transparent record.</p><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
