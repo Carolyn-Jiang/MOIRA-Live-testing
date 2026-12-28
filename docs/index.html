@@ -7,7 +7,7 @@
   <meta name="description" content="Verified forward-test returns, risk metrics and weekly pair and action distributions for the participating financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=20261228-nine"></script>
+  <script type="module" src="app.js?v=20261228-fpview"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -27,7 +27,11 @@
     </section>
 
     <section id="performance" class="section" aria-labelledby="performance-heading">
-      <div class="section-heading"><div><p class="eyebrow">01 / SHARED PERFORMANCE</p><h2 id="performance-heading">Returns, in perspective.</h2></div><p>Compare the same verified intervals.<br>Weekly views start again at 0%.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">01 / SHARED PERFORMANCE</p><h2 id="performance-heading">Returns, in perspective.</h2></div><p>Compare the same settlement intervals.<br>Weekly views start again at 0%.</p></div>
+      <div class="view-controls" style="margin-bottom:1rem">
+        <label>Results source<select id="results-source"><option value="adjusted" selected>Adjusted · FP-5 retest</option><option value="live">Original live test</option></select></label>
+        <div class="view-meta" id="results-note" aria-live="polite">Loading results…</div>
+      </div>
       <div class="view-controls"><label for="performance-view">Evaluation view<select id="performance-view"><option value="all-time">All time</option></select></label><div class="view-meta"><strong id="view-label">All time</strong><span id="settlement-count">No verified settlements yet</span></div><p id="updated-at" class="muted">Awaiting settlement publication</p></div>
       <div class="scenario-controls">
       <div id="beta-switch" class="beta-switch" role="group" aria-label="Beta hedging" hidden>
