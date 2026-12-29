@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {withRetest,closingView,costView,riskFreeReturn,MODEL_REGISTRY,PERIOD,feedUrl,validateState,validateView,metrics,rankRows,formatReturn,formatSharpe,formatDrawdown,formatNY,renderChart,createDashboard} from '../docs/app.js';
+import {closingView,costView,riskFreeReturn,MODEL_REGISTRY,PERIOD,feedUrl,validateState,validateView,metrics,rankRows,formatReturn,formatSharpe,formatDrawdown,formatNY,renderChart,createDashboard} from '../docs/app.js';
 
 const core=MODEL_REGISTRY.slice(0,7);
 const marketRows=rows=>rows.filter(r=>['sp500','equal_weight'].includes(r.model_id));
@@ -263,8 +263,7 @@ test('benchmark Sharpe uses only daily RF, and live gaps never turn into flat re
 // The seven original agents and the two later entrants have different start dates.
 function dualDashboard(fetcher){
   const {nodes,document}=fakeDocument();
-  for(const id of ['results-source','results-note','board-date'])nodes.set(id,document.createElement('div'));
-  nodes.get('results-source').value='adjusted';
+  for(const id of ['board-date'])nodes.set(id,document.createElement('div'));
   const dashboard=createDashboard(document,{fetcher});
   function choose(id,value){
     const field=nodes.get(id);
@@ -274,57 +273,6 @@ function dualDashboard(fetcher){
   const fp=()=>nodes.get('rankings').children.find(tr=>tr.children[1].children[0].children[1].textContent==='FP-5 (Frozen Policy)').children[2].textContent;
   return {nodes,dashboard,choose,fp};
 }
-
-test('original and adjusted views preserve the feed and all subsequent interval returns for all 15 settings',()=>{
-  const live=validateState(loadFeed()),before=structuredClone(live);
-  const adjusted=validateState(withRetest(live)),id='frozen-top5';
-  assert.notEqual(adjusted,live);
-  assert.deepEqual(adjusted.additional,live.additional);
-  assert.deepEqual(adjusted.weeks.slice(1),live.weeks.slice(1));
-  for(const mode of [true,false,'equal'])for(const fee of [0,1,4,8,15]){
-    const src=costView(live,null,mode,fee),dst=costView(adjusted,null,mode,fee);
-    const board=closingView(adjusted,null,mode,fee);
-    assert.deepEqual(board.rows.filter(r=>r.model_id!==id),closingView(live,null,mode,fee).rows.filter(r=>r.model_id!==id));
-    assert.deepEqual(src.benchmarks,dst.benchmarks);
-    for(const series of src.series){
-      const target=dst.series.find(s=>s.model_id===series.model_id);
-      if(series.model_id!==id){assert.deepEqual(target,series);continue}
-      const a=series.points,b=target.points;
-      const w1=closingView(adjusted,adjusted.weeks[0],mode,fee).rows.find(r=>r.model_id===id);
-      assert.ok(Math.abs(b[28].equity-1-w1.cumulative_return)<1e-12);
-      assert.notEqual(a[28].equity,b[28].equity);
-      for(let i=29;i<a.length;i++)
-        assert.ok(Math.abs(a[i].equity/a[i-1].equity-b[i].equity/b[i-1].equity)<1e-12);
-    }
-  }
-  assert.deepEqual(live,before);
-});
-
-test('source selector preserves week, fees, hedge and counts across refreshes and stale feeds',async()=>{
-  let feed=loadFeed();
-  const {nodes,dashboard,choose,fp}=dualDashboard(async()=>({ok:true,json:async()=>feed}));
-  await dashboard.refresh();
-  choose('performance-view','2026-W45');choose('usage-week','2026-W45');choose('fee-bps','4');
-  const counts=()=>nodes.get('decision-distribution').children[6].children.slice(2,5).map(c=>parseInt(c.textContent));
-  for(const source of ['adjusted','live','adjusted']){
-    const adjusted=source==='adjusted';
-    choose('results-source',source);
-    await dashboard.refresh();
-    assert.equal(fp(),adjusted?'+1.05%':'-7.41%');
-    assert.deepEqual(counts(),adjusted?[4,9,17]:[9,15,6]);
-    assert.equal(nodes.get('results-source').value,source);
-    assert.equal(nodes.get('beta-safe').attributes['aria-pressed'],'true');
-    assert.equal(nodes.get('fee-bps').value,'4');
-    assert.equal(nodes.get('performance-view').value,'2026-W45');
-    assert.equal(nodes.get('usage-week').value,'2026-W45');
-    assert.equal(nodes.get('feed-status').textContent,'');
-    const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
-    const option=html.match(new RegExp('<option value="'+source+'"[^>]*>([^<]+)</option>'));
-    assert.match(option[1],adjusted?/FP-5 retest/:/Original live test/);
-  }
-  feed=initial();await dashboard.refresh();assert.equal(fp(),'+1.05%');
-  choose('results-source','live');assert.equal(fp(),'-7.41%');
-});
 
 test('first full publication after a pending feed restores default beta with fallback',()=>{
   const {dashboard,nodes}=dualDashboard();
@@ -371,16 +319,16 @@ test('intraday publication refreshes curves, then 16:00 refreshes both boards wi
     }
   }
   for(const [id,path] of Object.entries(close.closing_board.benchmarks))path.push(close.benchmarks[id][i]);
-  for(const source of ['live','adjusted']){
+  {
     let feed=intraday;
     const {nodes,dashboard,choose,fp}=dualDashboard(async()=>({ok:true,json:async()=>feed}));
-    await dashboard.refresh();choose('results-source',source);choose('fee-bps','4');
+    await dashboard.refresh();choose('fee-bps','4');
     const stamp=nodes.get('updated-at').textContent;
     const curves=()=>nodes.get('return-chart').children[0].children.filter(n=>n.tagName==='polyline').map(n=>n.attributes.points);
     const table=()=>nodes.get('rankings').children.map(tr=>tr.children.slice(2).map(td=>td.textContent));
     const before=table(),paths=curves();
     assert.equal(paths.length,9);
-    assert.equal(fp(),source==='live'?'-14.83%':'-7.05%');
+    assert.equal(fp(),'-14.83%');
     assert.equal(before.filter(row=>row[0]==='Awaiting data').length,2);
     feed=updated;await dashboard.refresh();
     assert.notDeepEqual(curves(),paths);assert.deepEqual(table(),before);
@@ -390,7 +338,7 @@ test('intraday publication refreshes curves, then 16:00 refreshes both boards wi
     assert.equal(nodes.get('updated-at').textContent,stamp);
     assert.match(nodes.get('board-date').textContent,/Dec 28, 2026, 16:00 NY/);
     assert.equal(table().filter(row=>row[0]==='Awaiting data').length,0);
-    const expected=source==='live'?close:withRetest(close);
+    const expected=close;
     assert.deepEqual(table().map(x=>x[0]),rankRows(closingView(expected,null,true,4).rows).map(r=>formatReturn(r.cumulative_return)));
   }
 });
@@ -399,8 +347,7 @@ test('backbones follow each selector independently in both views',async()=>{
   const {nodes,dashboard,choose}=dualDashboard(async()=>({ok:true,json:loadFeed}));
   await dashboard.refresh();
   const labels=(id,i)=>nodes.get(id).children.map(tr=>tr.children[i].children[1].textContent);
-  for(const source of ['live','adjusted']){
-    choose('results-source',source);
+  {
     choose('usage-week','2026-W45');
     for(const period of ['all-time','2026-W45','2026-W53']){
       choose('performance-view',period);
