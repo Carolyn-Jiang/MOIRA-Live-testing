@@ -28,13 +28,14 @@ All time shows current backbones. Weekly views use the configuration for the sel
 
 Decisions enter at the next valuation and settle one valuation later. Intraday releases update cumulative returns and weekly decisions. The 16:00 New York close updates daily leaderboard metrics. Compare beta with fallback, unrestricted beta and equal dollar exposure at 0, 1, 4, 8 or 15 bp per side.
 
-The default adjusted view uses the FP-5 first-week retest described on the dashboard. Original live test uses the unmodified feed. Both views share subsequent interval returns.
+FP-5 Week 1 was run several times. The dashboard shows the run whose return was closest to SPR-5, followed by the recorded returns from Week 2 onward. `docs/app.js` applies this Week 1 path when the page loads. `docs/state.json` keeps the previously published Week 1 run, so its FP-5 values differ from the dashboard.
 
 ## Local checks
 
 Run `npm test` with Node.js 24. Preview with `python3 -m http.server --directory docs 8000`. The public feed contains aggregates only. Historical model IDs remain stable for compatibility with prior publications.
 
 The live deployment uses a separate private scheduler. The Python modules here include historical experiment tools. Use the table above for the current deployment configuration.
+
 ## Local setup
 
 Use Python 3.11 and Node.js 20 or newer. There are no frontend package dependencies or build step.
@@ -60,4 +61,3 @@ Store the runtime directory and credentials **outside this repository**, for exa
 Native live calls also require the organizer's local action adapter. The private configuration must supply `finmem_action_adapter` with its absolute `path` and verified `sha256`. The adapter must remain inside the private runtime and outside this public repository. Missing or mismatched files fail closed; its implementation and operational settings are not part of the public dashboard.
 
 The first real call to the tokenizer may need its `cl100k_base` vocabulary. Supply an already populated `TIKTOKEN_CACHE_DIR` in offline environments. Tests inject counting stubs where appropriate; production summary validation uses the actual `cl100k_base` encoder.
-
