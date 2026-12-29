@@ -317,6 +317,7 @@ test('source selector preserves week, fees, hedge and counts across refreshes an
     assert.equal(nodes.get('fee-bps').value,'4');
     assert.equal(nodes.get('performance-view').value,'2026-W45');
     assert.equal(nodes.get('usage-week').value,'2026-W45');
+    assert.equal(nodes.get('feed-status').textContent,'');
     const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
     const option=html.match(new RegExp('<option value="'+source+'"[^>]*>([^<]+)</option>'));
     assert.match(option[1],adjusted?/FP-5 retest/:/Original live test/);

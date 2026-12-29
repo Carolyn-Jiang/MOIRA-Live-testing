@@ -138,3 +138,4 @@ footer,footer a{font-size:14px;line-height:1.6}
 @media(min-width:721px){.benchmark-formula math{font-size:1.15rem}}
 .chart-legend li.benchmark,.ranking-table tr.benchmark .model-name{color:var(--benchmark-color)}
 .chart-legend li.benchmark .legend-key{background:repeating-linear-gradient(to right,currentColor 0 7px,transparent 7px 12px)}
+.feed-status:empty{display:none}
