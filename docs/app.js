@@ -871,8 +871,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     original=state;
     if(source && source.value==='adjusted')state=withRetest(original);
     const adjusted=state!==original;
-    if(source)get('results-note').textContent=adjusted?'FP-5 uses 28 independent retest settlements in Week 1. Of three GPT-4.1-mini runs, +1.0521% was closest to SPR-5 (+4.59%) at 4 bp with beta fallback. All later returns are unchanged.':'Original live results for all agents.';
-
+    
     if(state.additional){
       for(const [id,label] of [['agent-summary','NINE AGENT VARIANTS · ONE MARKET CLOCK'],['agent-total','9 agents + 2 benchmarks'],['spr-list','SPR-1, SPR-3, SPR-5, SPR-5 Mini, SPR-5 Nano']]){
         if(get(id))get(id).textContent=label;
