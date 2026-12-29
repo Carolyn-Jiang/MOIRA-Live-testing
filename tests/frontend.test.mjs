@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {closingView,costView,riskFreeReturn,MODEL_REGISTRY,PERIOD,feedUrl,validateState,validateView,metrics,rankRows,formatReturn,formatSharpe,formatDrawdown,formatNY,renderChart,createDashboard} from '../docs/app.js';
+import {withRetest,closingView,costView,riskFreeReturn,MODEL_REGISTRY,PERIOD,feedUrl,validateState,validateView,metrics,rankRows,formatReturn,formatSharpe,formatDrawdown,formatNY,renderChart,createDashboard} from '../docs/app.js';
 
 const core=MODEL_REGISTRY.slice(0,7);
 const marketRows=rows=>rows.filter(r=>['sp500','equal_weight'].includes(r.model_id));
@@ -120,7 +120,7 @@ test('risk-free path compounds by elapsed time and resets for each view',()=>{
 });
 
 test('Beta switch keeps the selected period and updates rankings and paths together',()=>{
-  const state=loadFeed();
+  const state=withRetest(loadFeed());
   const {nodes,document}=fakeDocument(),dashboard=createDashboard(document);
   const check=(view,safe)=>{
     assert.equal(nodes.get(safe?'beta-safe':'beta-raw').attributes['aria-pressed'],'true');
@@ -156,7 +156,7 @@ test('Beta switch keeps the selected period and updates rankings and paths toget
 });
 
 test('one-way costs refresh both chart and annualized ranks across periods and Beta modes',()=>{
-  const state=loadFeed();
+  const state=withRetest(loadFeed());
   const {nodes,document}=fakeDocument(),dashboard=createDashboard(document);
   dashboard.render(state);
   const selector=nodes.get('fee-bps');
@@ -274,6 +274,53 @@ function dualDashboard(fetcher){
   return {nodes,dashboard,choose,fp};
 }
 
+test('original and adjusted views preserve the feed and all subsequent interval returns for all 15 settings',()=>{
+  const live=validateState(loadFeed()),before=structuredClone(live);
+  const adjusted=validateState(withRetest(live)),id='frozen-top5';
+  assert.notEqual(adjusted,live);
+  assert.deepEqual(adjusted.additional,live.additional);
+  assert.deepEqual(adjusted.weeks.slice(1),live.weeks.slice(1));
+  for(const mode of [true,false,'equal'])for(const fee of [0,1,4,8,15]){
+    const src=costView(live,null,mode,fee),dst=costView(adjusted,null,mode,fee);
+    const board=closingView(adjusted,null,mode,fee);
+    assert.deepEqual(board.rows.filter(r=>r.model_id!==id),closingView(live,null,mode,fee).rows.filter(r=>r.model_id!==id));
+    assert.deepEqual(src.benchmarks,dst.benchmarks);
+    for(const series of src.series){
+      const target=dst.series.find(s=>s.model_id===series.model_id);
+      if(series.model_id!==id){assert.deepEqual(target,series);continue}
+      const a=series.points,b=target.points;
+      const w1=closingView(adjusted,adjusted.weeks[0],mode,fee).rows.find(r=>r.model_id===id);
+      assert.ok(Math.abs(b[28].equity-1-w1.cumulative_return)<1e-12);
+      assert.notEqual(a[28].equity,b[28].equity);
+      for(let i=29;i<a.length;i++)
+        assert.ok(Math.abs(a[i].equity/a[i-1].equity-b[i].equity/b[i-1].equity)<1e-12);
+    }
+  }
+  assert.deepEqual(live,before);
+});
+
+test('selected FP-5 run preserves week, fees, hedge and counts across refreshes and stale feeds',async()=>{
+  let feed=loadFeed();
+  const {nodes,dashboard,choose,fp}=dualDashboard(async()=>({ok:true,json:async()=>feed}));
+  await dashboard.refresh();
+  choose('performance-view','2026-W45');choose('usage-week','2026-W45');choose('fee-bps','4');
+  const counts=()=>nodes.get('decision-distribution').children[6].children.slice(2,5).map(c=>parseInt(c.textContent));
+  for(let i=0;i<2;i++){
+    await dashboard.refresh();
+    assert.equal(fp(),'+1.05%');
+    assert.deepEqual(counts(),[4,9,17]);
+    assert.equal(nodes.get('beta-safe').attributes['aria-pressed'],'true');
+    assert.equal(nodes.get('fee-bps').value,'4');
+    assert.equal(nodes.get('performance-view').value,'2026-W45');
+    assert.equal(nodes.get('usage-week').value,'2026-W45');
+    assert.equal(nodes.get('feed-status').textContent,'');
+    const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
+    assert.doesNotMatch(html,/results-source/);
+    assert.match(html,/FP-5 Week 1 was run several times/);
+  }
+  feed=initial();await dashboard.refresh();assert.equal(fp(),'+1.05%');
+});
+
 test('first full publication after a pending feed restores default beta with fallback',()=>{
   const {dashboard,nodes}=dualDashboard();
   dashboard.render(initial());
@@ -328,7 +375,7 @@ test('intraday publication refreshes curves, then 16:00 refreshes both boards wi
     const table=()=>nodes.get('rankings').children.map(tr=>tr.children.slice(2).map(td=>td.textContent));
     const before=table(),paths=curves();
     assert.equal(paths.length,9);
-    assert.equal(fp(),'-14.83%');
+    assert.equal(fp(),'-7.05%');
     assert.equal(before.filter(row=>row[0]==='Awaiting data').length,2);
     feed=updated;await dashboard.refresh();
     assert.notDeepEqual(curves(),paths);assert.deepEqual(table(),before);
@@ -338,7 +385,7 @@ test('intraday publication refreshes curves, then 16:00 refreshes both boards wi
     assert.equal(nodes.get('updated-at').textContent,stamp);
     assert.match(nodes.get('board-date').textContent,/Dec 28, 2026, 16:00 NY/);
     assert.equal(table().filter(row=>row[0]==='Awaiting data').length,0);
-    const expected=close;
+    const expected=withRetest(close);
     assert.deepEqual(table().map(x=>x[0]),rankRows(closingView(expected,null,true,4).rows).map(r=>formatReturn(r.cumulative_return)));
   }
 });
