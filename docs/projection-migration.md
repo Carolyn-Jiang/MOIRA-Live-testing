@@ -74,7 +74,7 @@ publication time as conservative measured availability. Their audit explicitly
 says `legacy_input_summary_protocol`: these decisions used the original
 ticker-level summaries, not newly generated per-article summaries. Original
 sealed records, source observation/manifest hashes and file proofs remain
-private in the new book. The three Moira 2.0 action gaps stay pending until the
+private in the new book. The three SPR action gaps stay pending until the
 separately authorized point-in-time replay fills them.
 
 For native usage, completed accepted-attempt windows are bounded by the next

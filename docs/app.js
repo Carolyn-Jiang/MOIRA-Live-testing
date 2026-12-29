@@ -1,11 +1,11 @@
 export const MODEL_REGISTRY=Object.freeze([
   {id:'codex',name:'Codex',backbone:'gpt-6.1-sol',color:'#176c54'},
-  {id:'finmem',name:'FinMem',backbone:'gpt-4.1-mini',color:'#a3772e'},
-  {id:'moira',name:'MOIRA',backbone:'gpt-4.1-mini',color:'#527c9c'},
-  {id:'moira2-top1',name:'SPR-1',backbone:'gpt-4.1-mini',color:'#7e619b'},
-  {id:'moira2-top3',name:'SPR-3',backbone:'gpt-4.1-mini',color:'#ce7656'},
-  {id:'moira2-top5',name:'SPR-5',backbone:'gpt-4.1-mini',color:'#61734b'},
-  {id:'frozen-top5',name:'FP-5 (Frozen Policy)',backbone:'gpt-4.1-mini',color:'#ad416c'},
+  {id:'finmem',name:'FinMem',backbone:'gpt-6-luna',color:'#a3772e'},
+  {id:'moira',name:'MOIRA',backbone:'gpt-6-luna',color:'#527c9c'},
+  {id:'moira2-top1',name:'SPR-1',backbone:'gpt-6-luna',color:'#7e619b'},
+  {id:'moira2-top3',name:'SPR-3',backbone:'gpt-6-luna',color:'#ce7656'},
+  {id:'moira2-top5',name:'SPR-5',backbone:'gpt-6-luna',color:'#61734b'},
+  {id:'frozen-top5',name:'FP-5 (Frozen Policy)',backbone:'gpt-6-luna',color:'#ad416c'},
   {id:'spr5-mini',name:'SPR-5 Mini',backbone:'gpt-5.4-mini',color:'#008c99'},
   {id:'spr5-nano',name:'SPR-5 Nano',backbone:'gpt-5.4-nano',color:'#8c551e'}
 ]);
@@ -239,7 +239,11 @@ export const formatDrawdown=value=>value===0?'0%':`${(value*100).toFixed(2)}%`;
 export function formatNY(value){return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value))}
 
 function el(document,tag,textValue,className){const node=document.createElement(tag);if(textValue!==undefined)node.textContent=textValue;if(className)node.className=className;return node}
-function modelCell(document,id){const model=BY_ID.get(id)??COMPARISONS.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',model.name));cell.append(label,el(document,'small',model.backbone+(additionalIDs.includes(id)?' · since Dec 28, 2026':''),'model-subtitle'));return cell}
+function backboneFor(model,week){
+  if(model.backbone==='gpt-6-luna' && week?.start?.slice(0,10)<'2026-12-28')return 'gpt-4.1-mini';
+  return model.backbone;
+}
+function modelCell(document,id,week){const model=BY_ID.get(id)??COMPARISONS.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',model.name));cell.append(label,el(document,'small',backboneFor(model,week),'model-subtitle'));return cell}
 function validateDistributions(rows,ids){
   if(!Array.isArray(rows)||rows.length!==ids.length)fail('Seven model distributions required');
   const symbols=new Set(['NVDA','GOOG','META','MSFT','JPM','AMZN','AAPL','AMD','WMT','TSLA']);
@@ -808,7 +812,7 @@ export function withRetest(feed) {
 export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.now()}={}){
   const get=id=>document.getElementById(id);let bps=0,fallback=true,current=null,viewId='all-time',usageId='',inflight=false;
   function option(value,label){const item=el(document,'option',label);item.value=value;return item}
-  function ranking(view){
+  function ranking(view,week){
     const body=get('rankings');
     body.replaceChildren();
     const rows=view.rows?.length?rankRows(view.rows):MODEL_REGISTRY.slice(0,7).map(model=>({model_id:model.id}));
@@ -819,7 +823,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
         tr.className='benchmark';
         tr.style.setProperty('--benchmark-color',comparison.color);
       }
-      tr.append(el(document,'td',available?String(i+1):'—','rank-cell'),modelCell(document,row.model_id));
+      tr.append(el(document,'td',available?String(i+1):'—','rank-cell'),modelCell(document,row.model_id,week));
       for(const [field,format] of [['cumulative_return',formatReturn],['sharpe_ratio',formatSharpe],['max_drawdown',formatDrawdown]]){
         const cell=el(document,'td',available?format(row[field]):'Awaiting data','number'+(available?'':' unavailable'));
         if(available&&field==='cumulative_return')cell.className+=' '+(row[field]<0?'negative':'positive');
@@ -830,7 +834,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
   }
   function performance(){if(!current)return;const week=current.weeks.find(week=>week.week_id===viewId),view=costView(current,week,fallback,bps);
     get('view-label').textContent=week?week.label:'All time';get('settlement-count').textContent=view.completed_rounds?`${view.completed_rounds.toLocaleString('en-US')} settlement${view.completed_rounds===1?'':'s'}`:'No verified settlements yet';const board=closingView(current,week,fallback,bps);
-    ranking(board);
+    ranking(board,week);
     if(get('board-date'))get('board-date').textContent=board.through?'Leaderboard · '+formatNY(board.through)+' NY':'Leaderboard · Awaiting the first close for this period';
     renderChart(document,get('return-chart'),get('chart-legend'),view)}
   function selectBeta(value){
@@ -855,7 +859,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     for(const row of [...(week?.distributions||[]),...(extras?.weekly?.[week?.week_id]||pending)]){
       const share=n=>row.total===null?'—':row.total?n+' ('+(100*n/row.total).toFixed(1)+'%)':String(n);
       const tr=el(document,'tr');
-      tr.append(modelCell(document,row.model_id),el(document,'td',row.total===null?'—':String(row.total)));
+      tr.append(modelCell(document,row.model_id,week),el(document,'td',row.total===null?'—':String(row.total)));
       for(const key of ['LS','SL','F'])tr.append(el(document,'td',share(row.direction_counts[key])));
       const cell=el(document,'td');
       for(const entry of row.pair_counts)cell.append(el(document,'div',entry.symbols.join('/')+' · '+share(entry.count)));

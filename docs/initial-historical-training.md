@@ -1,4 +1,4 @@
-# Initial Moira 2.0 training
+# Initial SPR training
 
 The explicitly selected initialization archive is the 29 actual releases from
 19–23 October 2026, plus their immutable delayed-execution prices. It is a

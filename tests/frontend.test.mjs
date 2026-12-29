@@ -14,7 +14,7 @@ const initial=()=>({schema:'moira.live-testing.website/1',status:'pending',timez
 function verified(){const state=initial();state.status='live';state.updated_at='2026-11-02T12:31:00-05:00';state.next_release={timestamp:'2026-11-02T12:30:00-05:00',session_label:'NYSE regular session',note:'Next scheduled data publication. Exchange holidays follow the verified calendar.'};const series=core.map((model,i)=>({model_id:model.id,points:[{step:0,equity:1},{step:1,equity:1+(i-2)/100},{step:2,equity:1+(i-1)/100}]}));const view={completed_rounds:2,rows:series.map(row=>({model_id:row.model_id,...metrics(row.points)})),series,timestamps:['2026-11-02T10:30:00-05:00','2026-11-02T11:30:00-05:00','2026-11-02T12:30:00-05:00']};state.all_time=structuredClone(view);Object.assign(state.weeks[0],structuredClone(view));state.data_status={published_batches:3,expected_release_points:1496,last_release_at:'2026-11-02T11:30:00-05:00',coverage:'partial'};return state}
 function fakeDocument(){const nodes=new Map();function element(tagName='div'){return {tagName,children:[],style:{setProperty(name,value){this[name]=value}},dataset:{},attributes:{},events:{},textContent:'',append(...children){this.children.push(...children)},replaceChildren(...children){this.children=[...children]},setAttribute(key,value){this.attributes[key]=value},addEventListener(event,handler){this.events[event]=handler}}}for(const id of ['fee-bps','beta-switch','beta-raw','beta-safe','beta-equal','decision-distribution','status-badge','next-release','session-label','session-note','ny-clock','performance-view','view-label','settlement-count','updated-at','feed-status','return-chart','chart-legend','rankings','usage-week','usage-status','published-batches','latest-release','coverage-status'])nodes.set(id,element());return {nodes,document:{getElementById:id=>nodes.get(id)||null,createElement:element,createElementNS:(_ns,tag)=>element(tag)}}}
 
-test('initial feed is an honest pending seven-model roster without invented performance or usage',()=>{const state=initial();assert.equal(validateState(state),state);assert.equal(state.status,'pending');assert.deepEqual(state.all_time,{completed_rounds:0,rows:[],series:[]});assert.ok(state.weeks[0].distributions.every(row=>row.total===0));assert.equal(MODEL_REGISTRY.length,9);assert.deepEqual(core.map(model=>model.id),['codex','finmem','moira','moira2-top1','moira2-top3','moira2-top5','frozen-top5']);assert.deepEqual(MODEL_REGISTRY.slice(7).map(m=>[m.id,m.backbone]),[['spr5-mini','gpt-5.4-mini'],['spr5-nano','gpt-5.4-nano']]);assert.equal(MODEL_REGISTRY[0].backbone,'gpt-6.1-sol');assert.ok(core.slice(1).every(model=>model.backbone==='gpt-4.1-mini'))});
+test('initial feed is an honest pending seven-model roster without invented performance or usage',()=>{const state=initial();assert.equal(validateState(state),state);assert.equal(state.status,'pending');assert.deepEqual(state.all_time,{completed_rounds:0,rows:[],series:[]});assert.ok(state.weeks[0].distributions.every(row=>row.total===0));assert.equal(MODEL_REGISTRY.length,9);assert.deepEqual(core.map(model=>model.id),['codex','finmem','moira','moira2-top1','moira2-top3','moira2-top5','frozen-top5']);assert.deepEqual(MODEL_REGISTRY.slice(7).map(m=>[m.id,m.backbone]),[['spr5-mini','gpt-5.4-mini'],['spr5-nano','gpt-5.4-nano']]);assert.equal(MODEL_REGISTRY[0].backbone,'gpt-6.1-sol');assert.ok(core.slice(1).every(model=>model.backbone==='gpt-6-luna'))});
 
 test('the current published aggregate feed remains valid as actual data and usage advance',()=>{const state=JSON.parse(readFileSync(new URL('../docs/state.json',import.meta.url),'utf8'));assert.equal(validateState(state),state)});
 
@@ -389,5 +389,25 @@ test('intraday publication refreshes curves, then 16:00 refreshes both boards wi
     assert.equal(table().filter(row=>row[0]==='Awaiting data').length,0);
     const expected=source==='live'?close:withRetest(close);
     assert.deepEqual(table().map(x=>x[0]),rankRows(closingView(expected,null,true,4).rows).map(r=>formatReturn(r.cumulative_return)));
+  }
+});
+
+test('backbones follow each selector independently in both views',async()=>{
+  const {nodes,dashboard,choose}=dualDashboard(async()=>({ok:true,json:loadFeed}));
+  await dashboard.refresh();
+  const labels=(id,i)=>nodes.get(id).children.map(tr=>tr.children[i].children[1].textContent);
+  for(const source of ['live','adjusted']){
+    choose('results-source',source);
+    choose('usage-week','2026-W45');
+    for(const period of ['all-time','2026-W45','2026-W53']){
+      choose('performance-view',period);
+      const values=labels('rankings',1);
+      assert.equal(values.filter(x=>x===(period==='2026-W45'?'gpt-4.1-mini':'gpt-6-luna')).length,6);
+      assert.ok(values.includes('gpt-6.1-sol'));
+      for(const size of ['mini','nano']) assert.equal(values.includes('gpt-5.4-'+size),period!=='2026-W45');
+      assert.equal(labels('decision-distribution',0).filter(x=>x==='gpt-4.1-mini').length,6);
+    }
+    choose('usage-week','2026-W53');
+    assert.deepEqual(labels('decision-distribution',0).slice(-2),['gpt-5.4-mini','gpt-5.4-nano']);
   }
 });
