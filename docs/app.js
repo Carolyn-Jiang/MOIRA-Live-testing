@@ -889,7 +889,7 @@ export function createDashboard(document,{fetcher=globalThis.fetch,now=()=>Date.
     if(get('beta-switch'))get('beta-switch').hidden=!state.beta_fallback;
     if(!state.cost_paths)bps=0;
     if(get('fee-bps')){get('fee-bps').disabled=!state.cost_paths;get('fee-bps').value=String(bps)}
-    if(adjusted)get('feed-status').textContent='Adjusted results · FP-5 Week 1 retest. Views refresh automatically once a minute.';
+
     selectBeta(state.beta_fallback && !previousBeta ? true : fallback);usage();clock()}
   async function refresh(){if(inflight)return;inflight=true;try{const response=await fetcher(feedUrl,{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('Feed unavailable');const next=validateState(await response.json());if(current&&((current.updated_at&&(!next.updated_at||timestamp(next.updated_at)<timestamp(current.updated_at)))||next.all_time.completed_rounds<current.all_time.completed_rounds))throw Error('Older publication rejected');render(next)}catch{get('feed-status').textContent=current?'The latest publication is unavailable. Showing the last available results.':'Verified results are temporarily unavailable. No returns have been inferred.';if(!current){ranking({completed_rounds:0});usage();clock()}}finally{inflight=false}}
   get('performance-view').addEventListener('change',event=>{viewId=event.target.value;performance()});get('usage-week').addEventListener('change',event=>{usageId=event.target.value;usage()});
