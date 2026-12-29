@@ -243,7 +243,7 @@ function backboneFor(model,week){
   if(model.backbone==='gpt-6-luna' && week?.start?.slice(0,10)<'2026-12-28')return 'gpt-4.1-mini';
   return model.backbone;
 }
-function modelCell(document,id,week){const model=BY_ID.get(id)??COMPARISONS.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',model.name));cell.append(label,el(document,'small',backboneFor(model,week),'model-subtitle'));return cell}
+function modelCell(document,id,week){const model=BY_ID.get(id)??COMPARISONS.get(id),cell=el(document,'td'),label=el(document,'span',undefined,'model-name'),dot=el(document,'span',undefined,'model-dot');dot.style.background=model.color;dot.setAttribute('aria-hidden','true');label.append(dot,el(document,'span',additionalIDs.includes(id)?'SPR-5':model.name));cell.append(label,el(document,'small',backboneFor(model,week),'model-subtitle'));return cell}
 function validateDistributions(rows,ids){
   if(!Array.isArray(rows)||rows.length!==ids.length)fail('Seven model distributions required');
   const symbols=new Set(['NVDA','GOOG','META','MSFT','JPM','AMZN','AAPL','AMD','WMT','TSLA']);
