@@ -34,30 +34,10 @@ FP-5 Week 1 was run several times. The dashboard shows the run whose return was 
 
 Run `npm test` with Node.js 24. Preview with `python3 -m http.server --directory docs 8000`. The public feed contains aggregates only. Historical model IDs remain stable for compatibility with prior publications.
 
-The live deployment uses a separate private scheduler. The Python modules here include historical experiment tools. Use the table above for the current deployment configuration.
+## Research code
 
-## Local setup
+Use [protocol](protocol/README.md) for the nine-agent experiment. Run the offline checks from that directory with Python 3.11 or later and its own requirements file.
 
-Use Python 3.11 and Node.js 20 or newer. There are no frontend package dependencies or build step.
+[Pair selection memory](protocol/pair_selection.py) keeps each SPR agent's reviews separate from reflection retrieval. [Decision and revision logic](protocol/agents.py) supplies selection history at pair review and uses independent training copies. No private records are included.
 
-```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
-
-The native Moira/FinMem implementation is a **separate Git checkout**. Its actual source repository and exact revision are recorded in [native-framework.lock.json](native-framework.lock.json). Do not substitute a different framework version merely because its API looks similar.
-
-```sh
-git clone https://github.com/Carolyn-Jiang/pair-trading-fix.git ../pair-trading-fix
-git -C ../pair-trading-fix checkout --detach c856a3cf5102284d8e84cffdc72d527356b1e9be
-export PAIR_TRADING_FIX_ROOT="$(cd ../pair-trading-fix && pwd)"
-.venv/bin/python scripts/verify_native.py --framework-dir "$PAIR_TRADING_FIX_ROOT"
-```
-
-The verifier makes no network or model request. Native imports require the exact clean commit and matching hashes for 44 source/configuration files. Native code is not copied into the public data feed. The framework repository's license and notices continue to apply.
-
-Store the runtime directory and credentials **outside this repository**, for example in an adjacent private directory with owner-only permissions. Supported bootstrap rejects an in-repository runtime directory. `config.json` in that private directory records absolute local paths to the framework, retained seed material and key file. Configure `OPENAI_API_KEY` only in the local private key file; authenticate GitHub/Hugging Face locally. Never put API credentials in `docs/`, Git history, a browser request, a dataset file or the chat.
-
-Native live calls also require the organizer's local action adapter. The private configuration must supply `finmem_action_adapter` with its absolute `path` and verified `sha256`. The adapter must remain inside the private runtime and outside this public repository. Missing or mismatched files fail closed; its implementation and operational settings are not part of the public dashboard.
-
-The first real call to the tokenizer may need its `cl100k_base` vocabulary. Supply an already populated `TIKTOKEN_CACHE_DIR` in offline environments. Tests inject counting stubs where appropriate; production summary validation uses the actual `cl100k_base` encoder.
+The deployed scheduler runs separately. The earlier native tools under `live_testing/` are for historical compatibility only. Their registry and setup do not configure the dashboard or the current research package.

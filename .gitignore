@@ -10,3 +10,21 @@ node_modules/
 *.log
 *.parquet
 *.jsonl
+
+# Protocol is source-only. Save operational data outside the checkout.
+protocol/*
+!protocol/*.py
+!protocol/README.md
+!protocol/requirements.txt
+**/checkpoints/
+**/selection_memory/
+**/pair_memory/
+**/experiment_logs/
+**/ongoing/
+**/private/
+*.checkpoint
+*.jsonl.*
+*.sqlite*
+*.pkl
+*.npz
+.env.*
