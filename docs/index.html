@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Original forward-test and adjusted returns, risk metrics and weekly pair and action distributions for the participating financial agent variants.">
+  <meta name="description" content="Returns, risk metrics and weekly pair and action distributions for the participating financial agent variants.">
   <title>MOIRA Live Testing</title>
   <link rel="stylesheet" href="style.css?v=20261213-names">
-  <script type="module" src="app.js?v=backbones-2"></script>
+  <script type="module" src="app.js?v=selected-run-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#performance">Skip to performance</a>
@@ -17,7 +17,7 @@
   </header>
   <main id="top" class="wrap">
     <section class="hero" aria-labelledby="page-heading">
-      <div class="hero-intro"><p class="eyebrow" id="agent-summary">SEVEN AGENT VARIANTS · ONE MARKET CLOCK</p><h1 id="page-heading">MOIRA<br><span>Live Testing</span></h1><p class="hero-copy">A forward test of market-neutral trading agents. Compare original and adjusted returns, risk and weekly decisions across a shared evaluation period.</p><div class="hero-tags"><span id="agent-total">7 model variants</span><span>New York time</span><span>Original and adjusted views</span></div></div>
+      <div class="hero-intro"><p class="eyebrow" id="agent-summary">NINE AGENT VARIANTS · ONE MARKET CLOCK</p><h1 id="page-heading">MOIRA<br><span>Live Testing</span></h1><p class="hero-copy">A forward test of market-neutral trading agents. Compare returns, risk and weekly decisions across a shared evaluation period.</p><div class="hero-tags"><span id="agent-total">9 agents + 2 benchmarks</span><span>New York time</span><span>All-time and weekly views</span></div></div>
       <aside class="session-card" aria-labelledby="next-heading"><div class="status-line"><span id="status-badge" class="status-badge">Pending</span><span class="live-dot" aria-hidden="true"></span></div><p class="eyebrow" id="next-heading">NEXT DATA RELEASE</p><p id="next-release" class="next-time">Awaiting schedule</p><p id="session-label" class="session-label">The next market session will be confirmed by the data publisher.</p><p id="session-note" class="muted">Exchange holidays and session changes follow the published calendar.</p><div class="clock-line"><span>NEW YORK NOW</span><time id="ny-clock">—</time></div></aside>
     </section>
     <section class="milestones" aria-label="Evaluation period">
@@ -28,7 +28,6 @@
 
     <section id="performance" class="section" aria-labelledby="performance-heading">
       <div class="section-heading"><div><p class="eyebrow">01 / SHARED PERFORMANCE</p><h2 id="performance-heading">Returns, in perspective.</h2></div><p>Compare the same settlement intervals.<br>Weekly views start again at 0%.</p></div>
-            </div>
       <div class="view-controls"><label for="performance-view">Evaluation view<select id="performance-view"><option value="all-time">All time</option></select></label><div class="view-meta"><strong id="view-label">All time</strong><span id="settlement-count">No verified settlements yet</span></div><p id="updated-at" class="muted">Awaiting settlement publication</p></div>
       <div class="scenario-controls">
       <div id="beta-switch" class="beta-switch" role="group" aria-label="Beta hedging" hidden>
@@ -113,6 +112,8 @@
           <p>We hold the annual assumption fixed at 4.37% throughout the test. The dashed RF line compounds that rate over elapsed calendar time on a 365-day basis. Sharpe uses 252 trading days per year.</p>
         </article>
       </div>
+      <h3>FP-5 Week 1</h3>
+      <p>FP-5 Week 1 was run several times. This page shows the run whose return was closest to SPR-5, followed by the recorded returns from Week 2 onward.</p>
       <h3>One-way cost scenarios</h3>
       <dl class="fee-guide">
         <dt>0 bps</dt><dd><strong>Zero-cost baseline.</strong> Models commission-free retail trading such as eligible U.S. stock trades at <a href="https://www.schwab.com/pricing">Charles Schwab</a>, <a href="https://www.fidelity.com/trading/commissions">Fidelity</a>, <a href="https://cdn.robinhood.com/assets/robinhood/legal/Robinhood_Product_Features_Disclosures.pdf#page=3">Robinhood</a> or <a href="https://www.interactivebrokers.com/support/faq/content/commission-structure-ibkr-lite-76128825">IBKR Lite</a>. This idealized case also excludes spreads and slippage, which can still occur in practice.</dd>
