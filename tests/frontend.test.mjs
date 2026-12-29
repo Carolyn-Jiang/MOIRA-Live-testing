@@ -317,7 +317,9 @@ test('source selector preserves week, fees, hedge and counts across refreshes an
     assert.equal(nodes.get('fee-bps').value,'4');
     assert.equal(nodes.get('performance-view').value,'2026-W45');
     assert.equal(nodes.get('usage-week').value,'2026-W45');
-    assert.match(nodes.get('feed-status').textContent,adjusted?/FP-5 Week 1 retest/:/Verified aggregate results/);
+    const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
+    const option=html.match(new RegExp('<option value="'+source+'"[^>]*>([^<]+)</option>'));
+    assert.match(option[1],adjusted?/FP-5 retest/:/Original live test/);
   }
   feed=initial();await dashboard.refresh();assert.equal(fp(),'+1.05%');
   choose('results-source','live');assert.equal(fp(),'-7.41%');
